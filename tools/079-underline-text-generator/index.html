@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Underline Text Generator - Copy &amp; Paste Underlined Text</title>
+  <meta name="description" content="Underline any text in one click. Copy and paste seven Unicode underline styles — single, double, wavy, dotted and bold — plus the HTML &lt;u&gt; tag for web pages.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#tool">Skip to the generator</a>
+
+  <main class="container py-4 py-md-5">
+
+    <nav aria-label="breadcrumb" class="small">
+      <ol class="breadcrumb bg-transparent px-0 mb-3">
+        <li class="breadcrumb-item"><a href="/">Free Tools</a></li>
+        <li class="breadcrumb-item"><a href="/tools/">Tools</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Underline Text Generator</li>
+      </ol>
+    </nav>
+
+    <header class="mb-4">
+      <h1 class="h2 font-weight-bold mb-2">Underline Text Generator</h1>
+      <p class="lead text-muted mb-0">
+        Type a word, a caption or a whole sentence and get it back with a line drawn underneath —
+        ready to copy and paste into social posts, chat, email subjects and documents that
+        refuse to give you an underline button.
+      </p>
+    </header>
+
+    <section id="tool" class="card tool-card mb-4" aria-labelledby="toolHeading">
+      <div class="card-body p-4">
+        <h2 id="toolHeading" class="h5 mb-3">Underline your text</h2>
+
+        <label for="sourceText" class="field-label">Your text</label>
+        <textarea id="sourceText" class="form-control source-input" rows="3" maxlength="300"
+          placeholder="e.g. Final notice before Friday"
+          aria-describedby="sourceHelp"></textarea>
+        <small id="sourceHelp" class="form-text text-muted">
+          Up to 300 characters. Emoji and spaces stay as they are — the line goes under the letters.
+        </small>
+
+        <div class="d-flex flex-wrap align-items-center mt-3">
+          <button type="button" id="sampleBtn" class="btn btn-sm btn-outline-theme mr-2 mb-2">Try a sample</button>
+          <button type="button" id="clearBtn" class="btn btn-sm btn-outline-secondary mr-2 mb-2">Clear</button>
+          <button type="button" id="copyAllBtn" class="btn btn-sm btn-theme mr-2 mb-2">Copy all styles</button>
+          <span id="charCount" class="small text-muted ml-auto mb-2" aria-live="polite">0 / 300 characters</span>
+        </div>
+
+        <div id="emptyState" class="empty-state mt-3" role="status">
+          Start typing above and your underlined versions will appear here.
+        </div>
+
+        <div id="results" class="results mt-2" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="card coverage-card mb-5" aria-labelledby="chartHeading">
+      <div class="card-body p-4">
+        <h2 id="chartHeading" class="h6 text-uppercase text-muted mb-3">What gets underlined</h2>
+        <p class="small text-muted mb-3" id="chartIntro">
+          Combining underline marks attach to the character before them. Letters and digits take
+          the line cleanly; spaces and emoji usually do not. Here is how your text splits up.
+        </p>
+        <div class="chart-row">
+          <span class="chart-label">Letters &amp; digits</span>
+          <div class="chart-track"><div id="barLetters" class="chart-bar bar-letters" style="width:0%"></div></div>
+          <span id="countLetters" class="chart-value">0</span>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">Spaces</span>
+          <div class="chart-track"><div id="barSpaces" class="chart-bar bar-spaces" style="width:0%"></div></div>
+          <span id="countSpaces" class="chart-value">0</span>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">Symbols &amp; emoji</span>
+          <div class="chart-track"><div id="barOther" class="chart-bar bar-other" style="width:0%"></div></div>
+          <span id="countOther" class="chart-value">0</span>
+        </div>
+        <p class="small text-muted mb-0 mt-3" id="coverageNote">
+          Underline coverage: <strong id="coveragePct">0%</strong> of characters.
+        </p>
+      </div>
+    </section>
+
+    <article class="article">
+      <p class="last-updated small text-muted">Last updated: 30 November 2026</p>
+
+      <h2>Underlined text you can paste anywhere</h2>
+      <p>
+        Almost every app has a bold button and most have an italic one. Underline is the odd one
+        out. Instagram bios, Facebook comments, TikTok captions, X posts, LinkedIn headlines,
+        YouTube titles and Discord messages all render text as plain characters — there is no
+        formatting toolbar to click, so the only underline you can get is the one baked into the
+        characters themselves. That is exactly what this generator produces.
+      </p>
+      <p>
+        Type your words once and the tool returns several versions: a single underline, a double
+        underline, a wavy one, a dotted one, plus combinations with bold, italic and strikethrough.
+        Each version is real text, not an image, so you can copy it, paste it, search for it and
+        edit it like anything else. The page also gives you the HTML <code>&lt;u&gt;</code> snippet
+        for the cases where you do control the markup.
+      </p>
+
+      <h2>How the underline text generator works</h2>
+      <p>
+        Unicode includes a family of combining marks — characters that have no width of their own
+        and instead attach to whatever letter sits before them. The single underline style uses
+        <em>combining low line</em> (U+0332). Double underline uses U+0333, wavy uses U+0330 and
+        dotted uses a dot below each character. The generator walks through your string, keeps the
+        original letter, and appends the matching mark, which is why the line follows every letter
+        instead of sitting in one long bar under the whole word.
+      </p>
+      <p>
+        The bold and italic styles take a different route: they first swap each Latin letter for
+        its mathematical bold or italic counterpart, then add the underline mark on top. That means
+        those two styles only affect A–Z, a–z and 0–9 — accented letters and non-Latin scripts fall
+        back to their normal shape, which is still readable, just less consistent.
+      </p>
+
+      <h2>Where underlined Unicode works, and where it breaks</h2>
+      <p>
+        Because these are ordinary characters, they survive anywhere text survives: comment boxes,
+        chat apps, form fields, spreadsheets, SMS and even file names. The catch is that the
+        <em>rendering</em> is up to the app. iOS and Android draw combining marks slightly
+        differently, some fonts ignore the double underline entirely, and a handful of platforms
+        strip unusual characters when you save a profile. If a style looks wrong on your phone,
+        try another one — wavy and single are the most widely supported.
+      </p>
+      <p>
+        Two places where you should not rely on this: formal documents and email. Word and Google
+        Docs have a real underline button, and plain-text email clients may show stray marks after
+        each letter. Use the native formatting there and keep Unicode underlines for social
+        platforms.
+      </p>
+
+      <h2>Seven styles, one paste</h2>
+      <ul>
+        <li><strong>Single</strong> — the everyday option for emphasis in captions and comments.</li>
+        <li><strong>Double</strong> — heavier and rarer; good for headings and prices.</li>
+        <li><strong>Wavy</strong> — reads as playful or warning-like, depending on context.</li>
+        <li><strong>Dotted</strong> — light and decorative, useful for short labels.</li>
+        <li><strong>Bold + underline</strong> — the loudest combination that still looks clean.</li>
+        <li><strong>Italic + underline</strong> — softer emphasis for quotes and titles.</li>
+        <li><strong>Strike + underline</strong> — a deliberate contradiction, handy for jokes and edits.</li>
+      </ul>
+
+      <h2>Pro tips from daily use</h2>
+      <p>
+        Underline one or two words, not a whole paragraph — a fully underlined block turns into a
+        grey smear at small sizes. Leave a space at the end of the phrase before pasting next to
+        other text, because the last mark can crowd whatever follows it. On Instagram, keep the
+        underlined line inside your first 125 characters so it still shows before the "more" cut.
+        And if you are pasting into a system that has a real underline button, use that instead —
+        copy-paste text is searchable, but native formatting is cleaner for screen readers.
+      </p>
+
+      <h2>Common mistakes</h2>
+      <p>
+        The most frequent one is underlining a string that already contains emoji. Emoji are
+        multi-part characters, and a combining mark placed after one may attach to the wrong piece
+        or be dropped entirely — the chart above shows you exactly how much of your text is
+        letters, spaces and symbols so you can spot it before you paste. The second mistake is
+        using the strikethrough-plus-underline style for anything serious: readers assume struck
+        text is cancelled. The third is assuming the underline will survive a hashtag — most
+        platforms split hashtags on unusual characters, so keep tags plain.
+      </p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <h3>How do I underline text without a formatting button?</h3>
+        <p>
+          Paste your text into the box above, copy one of the generated styles and paste it where
+          you want it. The underline is part of the characters, so no formatting is needed.
+        </p>
+        <h3>Does underlined text work on Instagram, Facebook and X?</h3>
+        <p>
+          Yes for captions, comments and bios. All three accept Unicode characters. Profile names
+          are stricter and may reject unusual marks.
+        </p>
+        <h3>Why do my underlines look uneven?</h3>
+        <p>
+          Each letter carries its own mark, so the line height follows the letter's shape. Fonts
+          with different ascenders and descenders make the line wobble. That is normal.
+        </p>
+        <h3>Can I underline text in an email subject line?</h3>
+        <p>
+          You can paste it, but many mail clients render combining marks poorly or strip them.
+          Treat it as decoration you can live without.
+        </p>
+        <h3>Is underlined Unicode text accessible?</h3>
+        <p>
+          Not very. Screen readers may announce the extra marks or ignore them, and the underline
+          carries no semantic meaning. For web pages, use the <code>&lt;u&gt;</code> tag or CSS
+          instead, and keep the meaning in the words.
+        </p>
+        <h3>Will underlined text hurt my SEO?</h3>
+        <p>
+          Search engines index the base letters, so a heading in underlined Unicode still reads
+          normally. Do not use it for page titles or meta descriptions — keep those plain.
+        </p>
+      </div>
+
+      <h2>About the author</h2>
+      <p class="author-bio">
+        Written by the AfreTools editorial team, a small group of developers and writers who build
+        free browser-based utilities and test them across iOS, Android, Windows and macOS before
+        publishing. Every character table on this page is checked against the Unicode Standard
+        (combining diacritical marks block, U+0300–U+036F).
+      </p>
+
+      <p class="disclaimer small text-muted">
+        <strong>Disclaimer:</strong> This tool is provided for convenience and general information.
+        Character rendering varies by device, browser and app, and we cannot guarantee how a
+        platform will display or store the text you paste. No data you type is sent to a server —
+        everything runs in your browser.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container py-4 small text-muted">
+      Built with vanilla JavaScript. Part of the <a href="/">AfreTools</a> collection.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

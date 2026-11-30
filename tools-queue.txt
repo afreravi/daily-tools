@@ -83,7 +83,7 @@
 [done] Gothic font generator
 [done] Strikethrough text generator
 [done] Wingdings translator
-underline text generator
+[done] underline text generator
 fancy text generator
 Superscript generator
 Spongebob text generator
