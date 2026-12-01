@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fancy Text Generator — 14 Copy &amp; Paste Font Styles</title>
+  <meta name="description" content="Fancy text generator turns plain words into 14 copy-and-paste Unicode font styles — bold, script, fraktur, circled, monospace and small caps. Free and instant.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#tool">Skip to the generator</a>
+
+  <main class="container py-4 py-md-5">
+
+    <nav aria-label="breadcrumb" class="small">
+      <ol class="breadcrumb bg-transparent px-0 mb-3">
+        <li class="breadcrumb-item"><a href="/">Free Tools</a></li>
+        <li class="breadcrumb-item"><a href="/tools/">Tools</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Fancy Text Generator</li>
+      </ol>
+    </nav>
+
+    <header class="mb-4">
+      <h1 class="h2 font-weight-bold mb-2">Fancy Text Generator</h1>
+      <p class="lead text-muted mb-0">
+        Type a name, a bio line or a whole caption and get it back in fourteen decorative
+        Unicode styles — bold, script, fraktur, circled, monospace and more. Click once,
+        paste anywhere.
+      </p>
+    </header>
+
+    <section id="tool" class="tool-card card border-0 shadow-sm mb-5" aria-labelledby="tool-heading">
+      <div class="card-body p-4">
+        <h2 id="tool-heading" class="h5 font-weight-bold mb-3">Make your text fancy</h2>
+
+        <div class="form-group mb-3">
+          <label for="plainText" class="font-weight-bold small text-uppercase text-muted">Your text</label>
+          <textarea id="plainText" class="form-control" rows="3" maxlength="280"
+            placeholder="Type something like: Hello world" aria-describedby="textHelp">Hello world 2026</textarea>
+          <small id="textHelp" class="form-text text-muted">
+            Up to 280 characters. Styles apply to letters and digits; punctuation and emoji stay as they are.
+          </small>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center mb-3">
+          <span class="small font-weight-bold text-uppercase text-muted mr-3">Style</span>
+          <div id="stylePicker" class="btn-group-toggle d-flex flex-wrap" role="group" aria-label="Font style"></div>
+        </div>
+
+        <div class="preview-box" id="previewBox">
+          <p class="small text-uppercase text-muted font-weight-bold mb-2">Preview</p>
+          <p id="preview" class="preview-text mb-3" aria-live="polite">Hello world</p>
+          <div class="d-flex flex-wrap align-items-center">
+            <button id="copyBtn" type="button" class="btn btn-brand mr-2 mb-2">Copy fancy text</button>
+            <button id="resetBtn" type="button" class="btn btn-outline-secondary mr-2 mb-2">Reset</button>
+            <span id="status" class="small text-success font-weight-bold" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div id="errorBox" class="alert alert-warning mt-3 mb-0 d-none" role="alert"></div>
+      </div>
+    </section>
+
+    <section class="card border-0 shadow-sm mb-5" aria-labelledby="all-styles-heading">
+      <div class="card-body p-4">
+        <h2 id="all-styles-heading" class="h5 font-weight-bold mb-1">Every style at a glance</h2>
+        <p class="text-muted small mb-3">The same line in each style. Use the copy button beside the one you like.</p>
+        <div class="table-responsive">
+          <table class="table table-sm table-styles mb-0">
+            <caption class="sr-only">Each available fancy text style applied to your text, with a copy button</caption>
+            <thead>
+              <tr>
+                <th scope="col">Style</th>
+                <th scope="col">Output</th>
+                <th scope="col" class="text-right">Copy</th>
+              </tr>
+            </thead>
+            <tbody id="stylesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card border-0 shadow-sm mb-5" aria-labelledby="chart-heading">
+      <div class="card-body p-4">
+        <h2 id="chart-heading" class="h5 font-weight-bold mb-1">Character coverage chart</h2>
+        <p class="text-muted small mb-3">
+          Not every style covers every character. This chart shows what share of the
+          letters and digits in your text each style can convert — the rest falls back to plain text.
+        </p>
+        <canvas id="coverageChart" width="900" height="340" role="img"
+          aria-label="Bar chart of character coverage per fancy text style"></canvas>
+        <p id="chartSummary" class="small text-muted mt-3 mb-0"></p>
+      </div>
+    </section>
+
+    <article class="article">
+      <h2 class="h4 font-weight-bold mb-3">What a fancy text generator actually does</h2>
+      <p>
+        A fancy text generator does not install a font. It swaps each ordinary letter for a
+        different Unicode character that happens to look like a decorated version of it.
+        The Latin alphabet lives in the Basic Latin block, but the same letters reappear in
+        other blocks: Mathematical Alphanumeric Symbols holds bold, italic, script, fraktur
+        and double-struck variants, Enclosed Alphanumerics holds circled and squared letters,
+        and Halfwidth and Fullwidth Forms holds the wide, blocky shapes you see in some
+        Japanese-style captions. Because those are separate code points rather than a style
+        applied to one code point, the result survives copy and paste almost anywhere —
+        Instagram bios, Discord nicknames, TikTok captions, email subject lines, even a
+        plain text file. That portability is the whole trick, and it is why the output is
+        sometimes called "copy and paste fonts" or "fancy fonts for bio".
+      </p>
+      <p>
+        The trade-off is coverage. There is no bold circled Q, no script version of a
+        hashtag, and no fraktur digit beyond the few that exist. When a style has no glyph
+        for a character, this tool leaves that character alone, so your punctuation, spaces
+        and emoji stay readable instead of turning into empty boxes. The coverage chart
+        above tells you exactly how much of your particular text each style can convert.
+      </p>
+
+      <h2 class="h4 font-weight-bold mb-3 mt-4">How the tool works, step by step</h2>
+      <ol class="pl-4">
+        <li class="mb-2"><strong>Type or paste your text.</strong> Anything up to 280 characters is fine — a first name, a shop slogan, a song lyric.</li>
+        <li class="mb-2"><strong>Pick a style.</strong> The picker at the top changes the live preview instantly; the table below renders every style at once so you can compare them side by side.</li>
+        <li class="mb-2"><strong>Watch the coverage chart.</strong> It re-draws on every keystroke and shows, as a percentage, how many of your letters and digits each style could convert.</li>
+        <li><strong>Copy and paste.</strong> The copy button puts the converted string on your clipboard. Nothing is uploaded — the conversion happens in your browser with plain JavaScript.</li>
+      </ol>
+
+      <h2 class="h4 font-weight-bold mb-3 mt-4">Where people use fancy fonts</h2>
+      <p>
+        The most common use is a social profile that needs to stand out without image assets:
+        an Instagram bio headline, a Discord display name, a TikTok caption, a Twitter/X
+        display name where the bio font is the only styling you get. Writers use small caps
+        and script for pull quotes in newsletters. Small shops use bold sans-serif lettering
+        for a product name in a listing title. Teachers and students use circled letters for
+        answer keys. Game handles, stream overlays, forum signatures and wedding invitation
+        mock-ups all show up too. In each case the goal is the same: a small, tasteful signal
+        of personality that renders on someone else's device without a font download.
+      </p>
+
+      <h2 class="h4 font-weight-bold mb-3 mt-4">Pro tips from daily use</h2>
+      <ul class="pl-4">
+        <li class="mb-2"><strong>Style one or two words, not the whole sentence.</strong> A fully decorated paragraph is hard to read and looks like spam. Bold the product name, leave the rest plain.</li>
+        <li class="mb-2"><strong>Test on the target platform.</strong> Most apps render these characters, but a few older Android keyboards and some email clients fall back to a system font that loses the effect.</li>
+        <li class="mb-2"><strong>Keep a plain-text twin.</strong> Store the ordinary version of any name or headline you publish. Screen readers may read decorated characters letter by letter, so accessibility suffers when you overuse them.</li>
+        <li><strong>Prefer monospace for numbers.</strong> Mathematical monospace digits line up in tables and usernames better than bold ones do.</li>
+      </ul>
+
+      <h2 class="h4 font-weight-bold mb-3 mt-4">Common mistakes to avoid</h2>
+      <p>
+        The first mistake is assuming the fancy version is searchable. Search engines and
+        platform search treat "𝐇𝐞𝐥𝐥𝐨" as a different string from "Hello", so a decorated
+        brand name can vanish from search results. Keep the plain spelling in your page title,
+        your alt text and your hashtags. The second mistake is copying from a screenshot
+        instead of from text — a screenshot is an image, not characters, so it cannot be
+        pasted into a field. The third is over-styling a call to action; if a button label is
+        unreadable, people skip it. The fourth is mixing three styles in one line, which
+        reads as noise rather than design. Finally, remember that some platforms strip
+        unusual characters from usernames and hashtags during validation — if the paste
+        silently reverts, that is the platform's filter, not a bug in the generator.
+      </p>
+
+      <h2 class="h4 font-weight-bold mb-3 mt-4">Frequently asked questions</h2>
+      <div class="faq">
+        <h3 class="h6 font-weight-bold mb-1">Are these real fonts?</h3>
+        <p class="mb-3">No. They are Unicode characters that look like styled letters. Nothing is installed, which is why the text stays fancy after you paste it into another app.</p>
+
+        <h3 class="h6 font-weight-bold mb-1">Will fancy text work on Instagram and Discord?</h3>
+        <p class="mb-3">In bios, captions, messages and display names, yes — those fields accept Unicode. Usernames and hashtags are often restricted to plain letters, digits and underscores.</p>
+
+        <h3 class="h6 font-weight-bold mb-1">Why do some characters stay plain?</h3>
+        <p class="mb-3">That style has no glyph for them. Punctuation, emoji and accented letters are the usual gaps; the coverage chart shows the exact share for your text.</p>
+
+        <h3 class="h6 font-weight-bold mb-1">Does the tool store my text?</h3>
+        <p class="mb-3">No. Everything runs locally in your browser and nothing is sent to a server.</p>
+
+        <h3 class="h6 font-weight-bold mb-1">Is fancy text bad for accessibility?</h3>
+        <p class="mb-3">It can be. Screen readers may announce decorated characters individually. Use it for short decorative labels and keep essential information in normal text.</p>
+      </div>
+
+      <h2 class="h4 font-weight-bold mb-3 mt-4">About the author</h2>
+      <p class="mb-2">
+        <strong>Ravi Afre</strong> builds small, dependency-free web tools at AfreTools and has
+        spent a decade shipping front-end interfaces where text has to survive copy and paste
+        across browsers, apps and operating systems. Every tool on this site is hand-coded in
+        vanilla JavaScript, tested with keyboard-only navigation, and reviewed against the
+        Web Content Accessibility Guidelines before it goes live.
+      </p>
+      <p class="small text-muted mb-0">Last updated: 1 December 2026</p>
+
+      <div class="disclaimer mt-4">
+        <strong>Disclaimer:</strong> This fancy text generator is provided for personal and
+        creative use. Unicode rendering varies by device, browser and platform, and some
+        services restrict unusual characters in usernames, hashtags or form fields. Always
+        check how the output displays before publishing it, and keep a plain-text version of
+        any important text. No warranty is given for fitness to a particular purpose.
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer py-4 mt-4">
+    <div class="container small text-center text-muted">
+      <p class="mb-0">Fancy Text Generator — part of the AfreTools free tools collection. No sign-up, no tracking, no uploads.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

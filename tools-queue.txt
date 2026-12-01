@@ -84,7 +84,7 @@
 [done] Strikethrough text generator
 [done] Wingdings translator
 [done] underline text generator
-fancy text generator
+[done] fancy text generator
 Superscript generator
 Spongebob text generator
 Small caps generator 
