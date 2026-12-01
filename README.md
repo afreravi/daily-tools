@@ -117,3 +117,4 @@ Full build rules live in [GUIDELINES.md](GUIDELINES.md): Bootstrap 4.6, light th
 | 077 | strikethrough-text-generator | Cross out any line with ten copy-and-paste Unicode strike styles, live preview, coverage chart and a `<del>` snippet for the web. |
 | 078 | wingdings-translator | Wingdings translator turns text into copy-and-paste dingbat symbols and decodes them back, with a live coverage chart. |
 | 079 | underline-text-generator | Underline text generator turns any line into seven copy-and-paste Unicode underline styles — single, double, wavy, dotted, bold and more. |
+| 080 | fancy-text-generator | Fancy text generator converts any line into 14 copy-and-paste Unicode styles — bold, script, fraktur, circled, monospace and small caps — with a live coverage chart. |
