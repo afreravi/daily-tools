@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Superscript Generator — Copy and Paste Superscript Text</title>
+  <meta name="description" content="Free superscript generator: turn plain text into Unicode superscript letters, numbers and symbols you can copy and paste into formulas, footnotes and captions.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#tool">Skip to the generator</a>
+
+  <main class="container py-4 py-md-5">
+
+    <nav aria-label="breadcrumb" class="small">
+      <ol class="breadcrumb bg-transparent px-0 mb-3">
+        <li class="breadcrumb-item"><a href="/">Free Tools</a></li>
+        <li class="breadcrumb-item"><a href="/tools/">Tools</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Superscript Generator</li>
+      </ol>
+    </nav>
+
+    <header class="mb-4">
+      <h1 class="h2 font-weight-bold mb-2">Superscript Generator</h1>
+      <p class="lead text-muted mb-0">
+        Raise any line of text into true Unicode superscript — exponents, footnote markers,
+        chemistry charges and trademark symbols — then copy it into a document, a post or a
+        form field that accepts plain text only.
+      </p>
+    </header>
+
+    <section id="tool" class="tool-card card border-0 shadow-sm mb-5" aria-labelledby="tool-heading">
+      <div class="card-body p-4 p-md-5">
+        <h2 id="tool-heading" class="h5 font-weight-bold mb-3">Convert your text</h2>
+
+        <div class="form-group mb-3">
+          <label for="sourceText" class="field-label">Text to convert</label>
+          <textarea id="sourceText" class="form-control" rows="3" maxlength="300"
+            aria-describedby="sourceHelp" placeholder="Example: x2 + 10-9 m">E = mc2 and 10-9 m</textarea>
+          <small id="sourceHelp" class="form-text text-muted">
+            Up to 300 characters. Letters, digits and a handful of symbols have superscript forms;
+            anything else is left exactly as you typed it.
+          </small>
+        </div>
+
+        <div class="mode-row mb-4">
+          <span class="field-label d-block mb-2">Raise or lower</span>
+          <div class="btn-group btn-group-toggle" role="group" aria-label="Output direction">
+            <label class="btn btn-mode active">
+              <input type="radio" name="direction" value="super" checked> Superscript
+            </label>
+            <label class="btn btn-mode">
+              <input type="radio" name="direction" value="sub"> Subscript
+            </label>
+          </div>
+        </div>
+
+        <div class="result-panel" id="resultPanel">
+          <div class="d-flex justify-content-between align-items-baseline flex-wrap">
+            <span class="field-label mb-2">Result</span>
+            <span id="lengthBadge" class="badge badge-soft mb-2">0 characters</span>
+          </div>
+          <output id="result" class="result-text" for="sourceText" aria-live="polite">E = mc² and 10⁻⁹ m</output>
+
+          <div class="d-flex flex-wrap align-items-center mt-3">
+            <button id="copyBtn" type="button" class="btn btn-brand mr-2 mb-2">Copy result</button>
+            <button id="plainBtn" type="button" class="btn btn-outline-brand mr-2 mb-2">Show normal text</button>
+            <button id="clearBtn" type="button" class="btn btn-link text-muted mb-2">Clear</button>
+            <span id="status" class="small font-weight-bold text-success ml-md-2 mb-2" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div id="errorBox" class="alert alert-warning mt-3 mb-0 d-none" role="alert"></div>
+
+        <div class="coverage mt-4" aria-labelledby="coverage-heading">
+          <h3 id="coverage-heading" class="h6 font-weight-bold mb-1">Character coverage</h3>
+          <p class="small text-muted mb-2">How much of your text has a real Unicode equivalent.</p>
+          <div class="chart" role="img" id="coverageChart" aria-label="Coverage chart"></div>
+          <p id="coverageNote" class="small text-muted mb-0"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card border-0 shadow-sm mb-5" aria-labelledby="reference-heading">
+      <div class="card-body p-4 p-md-5">
+        <h2 id="reference-heading" class="h5 font-weight-bold mb-1">The full superscript alphabet</h2>
+        <p class="text-muted small mb-3">
+          Every character this generator can raise. Click a row's copy button to grab it on its own.
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm table-charset mb-0">
+            <caption class="sr-only">Superscript characters grouped by category, with copy buttons</caption>
+            <thead>
+              <tr>
+                <th scope="col">Group</th>
+                <th scope="col">Plain</th>
+                <th scope="col">Superscript</th>
+                <th scope="col" class="text-right">Copy</th>
+              </tr>
+            </thead>
+            <tbody id="charsetBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <article class="article">
+      <p class="text-muted small mb-4"><time datetime="2026-12-02">Last updated: 2 December 2026</time></p>
+
+      <h2>What a superscript generator actually does</h2>
+      <p>
+        A superscript is a character set slightly above the normal line of type: the 2 in
+        E&nbsp;=&nbsp;mc<sup>2</sup>, the footnote marker after a sentence, the plus sign in
+        Na<sup>+</sup>. Word processors create superscripts with formatting, which is fine until the
+        text leaves the document. Paste formatted text into an Instagram bio, a YouTube title, a
+        username field or a plain-text email and the raised position is thrown away — you are left
+        with "mc2" and a footnote that points nowhere.
+      </p>
+      <p>
+        This tool takes a different route. Instead of styling ordinary letters, it swaps them for
+        dedicated Unicode characters that are drawn small and high by design. Because the raised
+        shape is baked into the character itself, it survives copy and paste into almost any app,
+        including ones that strip all formatting.
+      </p>
+
+      <h2>How the conversion works under the hood</h2>
+      <p>
+        Unicode keeps its superscript characters in two places. The Superscripts and Subscripts block
+        (U+2070–U+209F) holds the digits, a few maths signs and the most common letters, while the
+        Phonetic Extensions block adds a wider run of superscript Latin letters used in linguistics.
+        A superscript zero, for example, is U+2070; a superscript two is U+00B2; a superscript
+        lowercase n is U+207F.
+      </p>
+      <p>
+        The generator walks your text one character at a time and looks each one up in that mapping.
+        A match is replaced; a miss is copied through untouched. That is why punctuation, emoji,
+        accented letters and most uppercase letters come out unchanged — there is simply no
+        superscript codepoint for them. The coverage chart above shows the split in real time, so you
+        can see at a glance whether your line converted cleanly or only partly.
+      </p>
+
+      <h2>Where superscript text earns its keep</h2>
+      <p>
+        Scientific and technical writing is the obvious home. Chemical formulae read correctly as
+        Fe<sup>3+</sup> and SO<sub>4</sub><sup>2−</sup>, isotope notation needs a raised mass number,
+        and any equation pasted into a chat window looks wrong without its exponents. Footnote
+        markers are the second big use: a superscript ¹ or ² travels with your text into a comment
+        field and still lines up with the numbered notes at the end.
+      </p>
+      <p>
+        There is a lighter side too. Trademark and copyright symbols (™, ®, ©), ordinal-style
+        suffixes for dates, and stylised usernames all benefit. Social bios are a common case: a
+        designer who wants "studio²" in an Instagram bio cannot use formatting at all, but the
+        Unicode ² works everywhere. The same trick keeps a citation marker intact in a plain-text
+        newsletter or an RSS excerpt.
+      </p>
+
+      <h2>Unicode superscript or HTML &lt;sup&gt;?</h2>
+      <p>
+        Both are correct in the right place, and mixing them up is the usual mistake. If you are
+        writing HTML for a page you control, the &lt;sup&gt; element is the accessible, semantic
+        choice: screen readers announce it, search engines understand it, and the styling stays in
+        your stylesheet. Reserve the Unicode characters for environments where markup is impossible
+        or stripped — social captions, form fields, plain-text mail, filenames and usernames.
+      </p>
+      <p>
+        One practical warning: Unicode superscripts are not a font style, so they cannot be undone by
+        "clear formatting". If a converted line is pasted somewhere that needs real text — a search
+        box, a hashtag, a password — it will not match its plain form. Keep a copy of the original,
+        or use the "Show normal text" button here to check what you started with.
+      </p>
+
+      <h2>Five habits that keep the output clean</h2>
+      <ul>
+        <li><strong>Convert only the part that should rise.</strong> A whole sentence in superscript is unreadable; select just the exponent or the marker.</li>
+        <li><strong>Check the coverage chart before you copy.</strong> A short bar means many characters fell back to normal size.</li>
+        <li><strong>Do not use superscript letters as a substitute for capitals.</strong> Screen readers may spell them out or skip them.</li>
+        <li><strong>Keep one plain-text version.</strong> Search, hashtags and analytics treat the raised characters as different letters.</li>
+        <li><strong>Mind the line height.</strong> Superscripts sit high, so a long run of them can push a heading's spacing around.</li>
+      </ul>
+
+      <h2>Questions people ask</h2>
+      <h3>Why did some of my letters stay the same size?</h3>
+      <p>
+        Only a subset of Latin letters has a Unicode superscript form. Lowercase a–z are almost all
+        covered; uppercase letters largely are not, and neither are accented vowels. Those characters
+        pass through unchanged by design rather than being faked with styling.
+      </p>
+      <h3>Will superscript text work in Google Docs or Word?</h3>
+      <p>
+        Yes — the characters are ordinary text, so they paste in and stay raised. Inside a word
+        processor you may prefer the native superscript command, because real text keeps spell-check
+        and search working normally.
+      </p>
+      <h3>Is superscript text bad for accessibility?</h3>
+      <p>
+        It can be. Screen readers sometimes announce raised characters individually, and long runs
+        become noise. Use it for short labels, formulas and markers, and always keep the meaning
+        available in normal text nearby.
+      </p>
+      <h3>Can I convert back?</h3>
+      <p>
+        Not automatically here, because one plain letter can map to several superscript characters.
+        Paste the raised text into a search engine with "superscript to normal text", or retype the
+        short string — it is usually quicker than a round trip.
+      </p>
+
+      <h2>About the author</h2>
+      <p class="author-block">
+        Written by the Afre Tools editorial team, a small group of developers and technical writers
+        who build free browser-based utilities and document the typography standards behind them.
+        The character tables in this page were checked against the Unicode Character Database, and
+        the tool runs entirely in your browser — nothing you type is uploaded or stored.
+      </p>
+
+      <p class="disclaimer">
+        <strong>Disclaimer:</strong> this superscript generator is provided for convenience. Character
+        support varies by platform, font and app version, so always preview the result where it will
+        be published. The tool is not a substitute for professional typesetting or accessibility
+        review.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer py-4">
+    <div class="container small text-center text-muted">
+      <a href="/">Afre Tools</a> · Free browser tools, no sign-up, no uploads.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

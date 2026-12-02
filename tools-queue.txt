@@ -85,7 +85,7 @@
 [done] Wingdings translator
 [done] underline text generator
 [done] fancy text generator
-Superscript generator
+[done] Superscript generator
 Spongebob text generator
 Small caps generator 
 circled font generator 

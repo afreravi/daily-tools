@@ -118,3 +118,4 @@ Full build rules live in [GUIDELINES.md](GUIDELINES.md): Bootstrap 4.6, light th
 | 078 | wingdings-translator | Wingdings translator turns text into copy-and-paste dingbat symbols and decodes them back, with a live coverage chart. |
 | 079 | underline-text-generator | Underline text generator turns any line into seven copy-and-paste Unicode underline styles — single, double, wavy, dotted, bold and more. |
 | 080 | fancy-text-generator | Fancy text generator converts any line into 14 copy-and-paste Unicode styles — bold, script, fraktur, circled, monospace and small caps — with a live coverage chart. |
+| 081 | superscript-generator | Superscript generator turns plain text into copy-and-paste Unicode superscript letters, numbers and symbols, with live character-coverage chart and a subscript mode. |
