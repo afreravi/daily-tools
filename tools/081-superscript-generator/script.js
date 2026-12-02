@@ -99,6 +99,10 @@
   }
 
   function update() {
+    var modes = document.querySelectorAll('.btn-mode');
+    for (var m = 0; m < modes.length && m < directionInputs.length; m++) {
+      modes[m].classList.toggle('active', directionInputs[m].checked);
+    }
     var raw = source.value;
     var map = currentMap();
     var res = convert(raw, map);
