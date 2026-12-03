@@ -129,7 +129,7 @@
         bar.style.height = '86px';
         bar.title = ch + ' (uppercase)';
       } else if (ch >= 'a' && ch <= 'z') {
-        bar.style.height = '46px';
+        bar.style.height = '30px';
         bar.title = ch + ' (lowercase)';
       } else {
         bar.className += ' is-gap';

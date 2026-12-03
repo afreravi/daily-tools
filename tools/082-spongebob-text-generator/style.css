@@ -163,6 +163,19 @@ h1, h2, h3, .h2, .h5, .h6 { letter-spacing: -.012em; }
 .rhythm-bar.is-gap { background: var(--brand-edge); width: 3px; }
 
 /* Meter */
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin: 0 .25rem 0 .7rem;
+  vertical-align: middle;
+}
+.legend-dot:first-child { margin-left: 0; }
+.legend-up { background: var(--brand); }
+.legend-low { background: var(--brand-light); }
+.legend-gap { background: var(--brand-edge); }
+
 .meter {
   display: flex;
   height: 26px;
