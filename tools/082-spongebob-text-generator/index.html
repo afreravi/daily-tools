@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpongeBob Text Generator — Mocking aLtErNaTiNg Case Converter</title>
+  <meta name="description" content="Spongebob text generator turns any sentence into the mocking aLtErNaTiNg CaSe meme. Pick the rhythm, preview the pattern live, and copy it in one click.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#tool">Skip to the generator</a>
+
+  <main class="container py-4 py-md-5">
+
+    <nav aria-label="breadcrumb" class="small">
+      <ol class="breadcrumb bg-transparent px-0 mb-3">
+        <li class="breadcrumb-item"><a href="/">Free Tools</a></li>
+        <li class="breadcrumb-item"><a href="/tools/">Tools</a></li>
+        <li class="breadcrumb-item active" aria-current="page">SpongeBob Text Generator</li>
+      </ol>
+    </nav>
+
+    <header class="mb-4">
+      <h1 class="h2 font-weight-bold mb-2">SpongeBob Text Generator</h1>
+      <p class="lead text-muted mb-0">
+        Paste a sentence and get it back in mocking aLtErNaTiNg CaSe — the SpongeBob meme that says
+        "sure, that's what you think". Tune the rhythm, watch the pattern build, then copy it
+        straight into a chat, a comment thread or a caption.
+      </p>
+    </header>
+
+    <section id="tool" class="tool-card card border-0 shadow-sm mb-5" aria-labelledby="tool-heading">
+      <div class="card-body p-4 p-md-5">
+        <h2 id="tool-heading" class="h5 font-weight-bold mb-3">Mock your text</h2>
+
+        <div class="form-group mb-3">
+          <label for="sourceText" class="field-label">Your text</label>
+          <textarea id="sourceText" class="form-control" rows="3" maxlength="500"
+            aria-describedby="sourceHelp" placeholder="Example: I love doing my taxes on a Sunday">I love doing my taxes on a Sunday</textarea>
+          <small id="sourceHelp" class="form-text text-muted">
+            Up to 500 characters. Letters are the only thing that changes — digits, punctuation,
+            emoji and accents are passed through untouched.
+          </small>
+        </div>
+
+        <div class="row">
+          <div class="col-sm-6 form-group mb-3">
+            <label for="styleSelect" class="field-label">Rhythm</label>
+            <select id="styleSelect" class="form-control">
+              <option value="classic" selected>Classic — flip every letter</option>
+              <option value="random">Chaotic — random flips</option>
+              <option value="heavy">Loud — mostly capitals</option>
+              <option value="paired">Paired — two at a time</option>
+            </select>
+          </div>
+          <div class="col-sm-6 form-group mb-3">
+            <label for="startSelect" class="field-label">First letter</label>
+            <select id="startSelect" class="form-control">
+              <option value="upper" selected>Capital</option>
+              <option value="lower">Lowercase</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="result-panel" id="resultPanel">
+          <div class="d-flex justify-content-between align-items-baseline flex-wrap">
+            <span class="field-label mb-2">Mocked output</span>
+            <span id="lengthBadge" class="badge badge-soft mb-2">0 characters</span>
+          </div>
+          <output id="result" class="result-text" for="sourceText" aria-live="polite">I LoVe DoInG My TaXeS On A SuNdAy</output>
+
+          <div class="d-flex flex-wrap align-items-center mt-3">
+            <button id="copyBtn" type="button" class="btn btn-brand mr-2 mb-2">Copy mocked text</button>
+            <button id="rerollBtn" type="button" class="btn btn-outline-brand mr-2 mb-2">Roll again</button>
+            <button id="plainBtn" type="button" class="btn btn-outline-brand mr-2 mb-2">Back to lowercase</button>
+            <button id="clearBtn" type="button" class="btn btn-link text-muted mb-2">Clear</button>
+            <span id="status" class="small font-weight-bold text-success ml-md-2 mb-2" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div id="errorBox" class="alert alert-warning mt-3 mb-0 d-none" role="alert"></div>
+
+        <div class="row mt-4">
+          <div class="col-lg-7 mb-4 mb-lg-0">
+            <h3 class="h6 font-weight-bold mb-1">Rhythm strip</h3>
+            <p class="small text-muted mb-2">Every letter in your line, drawn in its real case. Tall bars are capitals.</p>
+            <div id="rhythmStrip" class="rhythm-strip" role="img" aria-label="Case rhythm of the mocked text"></div>
+          </div>
+          <div class="col-lg-5">
+            <h3 class="h6 font-weight-bold mb-1">Mocking meter</h3>
+            <p class="small text-muted mb-2">Share of letters that ended up uppercase.</p>
+            <div class="meter" role="img" id="meter" aria-label="Uppercase share of the mocked text">
+              <div class="meter-up" id="meterUp"></div>
+              <div class="meter-low" id="meterLow"></div>
+            </div>
+            <p id="meterNote" class="small text-muted mb-0"></p>
+          </div>
+        </div>
+
+        <div class="examples mt-4">
+          <span class="small font-weight-bold text-muted mr-2">Try one:</span>
+          <button type="button" class="btn btn-chip btn-sm mb-2" data-example="I am not reading all of that">I am not reading all of that</button>
+          <button type="button" class="btn btn-chip btn-sm mb-2" data-example="Sure, that plan will definitely work">Sure, that plan will definitely work</button>
+          <button type="button" class="btn btn-chip btn-sm mb-2" data-example="Wow. Amazing. Groundbreaking.">Wow. Amazing. Groundbreaking.</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card border-0 shadow-sm mb-5" aria-labelledby="modes-heading">
+      <div class="card-body p-4 p-md-5">
+        <h2 id="modes-heading" class="h5 font-weight-bold mb-1">Four rhythms, one sentence</h2>
+        <p class="text-muted small mb-3">The same line run through each style, so you can see how far the mocking goes.</p>
+        <div class="table-responsive">
+          <table class="table table-sm table-modes mb-0">
+            <caption class="sr-only">Comparison of the four mocking rhythms</caption>
+            <thead>
+              <tr>
+                <th scope="col">Style</th>
+                <th scope="col">Result</th>
+                <th scope="col" class="text-right">Uppercase</th>
+              </tr>
+            </thead>
+            <tbody id="modesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <article class="article">
+      <p class="text-muted small mb-4"><time datetime="2026-12-03">Last updated: 3 December 2026</time></p>
+
+      <h2>What this SpongeBob text generator does</h2>
+      <p>
+        The mocking SpongeBob meme is a picture of a cartoon sponge with a smug face, captioned in
+        text that flips between capitals and lowercase. The picture is optional; the case pattern
+        does the work. When someone writes "sUrE tHaT wIlL wOrK", the reader hears a slow,
+        patronising voice — the visual equivalent of an eye roll.
+      </p>
+      <p>
+        This tool produces that pattern from any sentence you give it. Type a line, choose a
+        rhythm, and the output updates as you go. There is no sign-up, no upload and no build step:
+        the whole conversion runs in your browser, which matters if you are mocking something you
+        would rather not paste into a stranger's server.
+      </p>
+
+      <h2>Where the aLtErNaTiNg case joke comes from</h2>
+      <p>
+        Alternating case has been a way to signal sarcasm in plain text since the early days of
+        chat rooms, where italics and tone of voice were unavailable. The SpongeBob version took
+        off around 2017, when the "Mocking SpongeBob" image macro became one of the most shared
+        reaction images on the internet. The format survived because it is portable: it needs no
+        formatting, no emoji and no explanation. It works in a text message, a tweet, a code review
+        comment and a group chat alike.
+      </p>
+      <p>
+        Linguists call the effect "tone of voice marking" — a written cue that tells the reader how
+        to hear the sentence. Because the cue is so blunt, it lands hard. That is the appeal, and
+        also the reason to use it sparingly.
+      </p>
+
+      <h2>How the four rhythms are built</h2>
+      <p>
+        Each style walks your text one character at a time and decides the case of every letter.
+        Everything that is not a letter — spaces, commas, numbers, emoji — is copied through
+        untouched and does not count as a flip. That detail is what keeps the output readable.
+      </p>
+      <ul>
+        <li><strong>Classic</strong> alternates strictly: upper, lower, upper, lower. This is the pattern most people recognise as the meme.</li>
+        <li><strong>Chaotic</strong> flips a coin for each letter, so runs of capitals appear at random. It reads more unhinged and less mechanical.</li>
+        <li><strong>Loud</strong> leans on capitals — roughly three letters in four go up, which suits a single short phrase rather than a paragraph.</li>
+        <li><strong>Paired</strong> flips every two letters, giving "HElLO" instead of "HeLLo". It looks like a glitch rather than a shout.</li>
+      </ul>
+      <p>
+        The "First letter" control decides whether the pattern opens on a capital or a lowercase
+        letter. Classic mocking usually starts with a capital, because the original sentence did.
+      </p>
+
+      <h2>Reading the rhythm strip and the mocking meter</h2>
+      <p>
+        Two small visuals sit under the output. The rhythm strip draws one bar per character at the
+        height of its case, so a long staircase means a strict alternation and a jagged skyline
+        means randomness. The mocking meter is a stacked bar showing the share of letters that
+        ended up uppercase; a classic run settles near 50%, while the loud style pushes past 70%.
+      </p>
+      <p>
+        Use them as a sanity check before you send. If the meter reads 100%, you have probably
+        typed in capitals already and the tool has nothing to flip — the result will just look like
+        shouting. If the strip is almost flat, you may have pasted a line with very few letters in
+        it.
+      </p>
+
+      <h2>When mocking case helps, and when it backfires</h2>
+      <p>
+        Used between friends, the pattern is a fast, funny way to push back on a bad idea. Used in
+        a professional channel, it reads as contempt, because it mocks the sentence rather than
+        arguing with it. A good rule: if you would not say the line out loud in a silly voice to
+        that person's face, do not ship it in a ticket or a team thread.
+      </p>
+      <p>
+        Accessibility deserves a mention too. Screen readers often spell out mixed-case strings
+        letter by letter, so a fully mocked paragraph becomes noise. Keep mocking lines short, and
+        never use the pattern for anything a reader must understand precisely — prices, dates,
+        medical instructions or legal terms.
+      </p>
+
+      <h2>Five tips for a cleaner mock</h2>
+      <ul>
+        <li><strong>Mock the claim, not the person.</strong> The joke lands better and ages better.</li>
+        <li><strong>Keep it under about fifteen words.</strong> Long mocked passages lose the joke and gain annoyance.</li>
+        <li><strong>Leave names and numbers alone.</strong> Strip them first so a misread figure cannot be blamed on the format.</li>
+        <li><strong>Match the original capitals.</strong> Starting on a capital keeps the pattern close to the sentence you are quoting.</li>
+        <li><strong>Roll again if the pattern looks odd.</strong> The chaotic style is random by design; a second roll often reads better.</li>
+      </ul>
+
+      <h2>Questions people ask</h2>
+      <h3>Is the SpongeBob text generator free?</h3>
+      <p>
+        Yes. There is no account, no limit and no advertising script inside the tool. It runs
+        entirely in your browser and nothing you type leaves the page.
+      </p>
+      <h3>Why did some of my letters not change case?</h3>
+      <p>
+        Only letters are flipped. Numbers, punctuation, emoji and accented characters keep their
+        original form, which is what keeps the sentence readable. If a letter looks unchanged, it
+        simply fell on a lowercase step of the pattern.
+      </p>
+      <h3>Does the mocking case work on Instagram, X and Discord?</h3>
+      <p>
+        It does, because the output is ordinary text rather than formatting. Every platform that
+        accepts a caption, a post or a message will keep the case exactly as copied.
+      </p>
+      <h3>Can I undo a mocked line?</h3>
+      <p>
+        Yes. The "Back to lowercase" button flattens the output to lowercase so you can start from
+        a clean sentence, and you can always retype the original in the input box.
+      </p>
+
+      <h2>About the author</h2>
+      <p class="author-block">
+        Written by the Afre Tools editorial team, a small group of developers and writers who build
+        free browser utilities and document the internet conventions behind them. The case logic
+        here was tested against long strings, mixed alphabets, emoji and accented text to make sure
+        the pattern never breaks a word in half. The tool stores nothing and sends nothing.
+      </p>
+
+      <p class="disclaimer">
+        <strong>Disclaimer:</strong> this SpongeBob text generator is provided for fun and for
+        casual communication. Mocking case is easy to misread as hostility, and some screen readers
+        handle mixed case poorly, so review the output before publishing it anywhere that matters.
+        The tool is not a substitute for editorial or accessibility review.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer py-4">
+    <div class="container small text-center text-muted">
+      <a href="/">Afre Tools</a> · Free browser tools, no sign-up, no uploads.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
