@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Small Caps Generator — Copy &amp; Paste Small Capital Letters</title>
+  <meta name="description" content="Free small caps generator: turn plain text into Unicode small capital letters you can copy and paste into bios, captions, labels and usernames in one click.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#tool">Skip to the small caps generator</a>
+
+  <main class="container py-4 py-md-5">
+
+    <nav aria-label="breadcrumb" class="small">
+      <ol class="breadcrumb bg-transparent px-0 mb-3">
+        <li class="breadcrumb-item"><a href="/">Free Tools</a></li>
+        <li class="breadcrumb-item"><a href="/tools/">Tools</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Small Caps Generator</li>
+      </ol>
+    </nav>
+
+    <header class="page-head mb-4">
+      <p class="eyebrow mb-2">Typography utility</p>
+      <h1 class="display-5 font-weight-bold mb-2">Small Caps Generator</h1>
+      <p class="lead mb-0">
+        Type a word, a name or a full line and this generator rewrites it with Unicode small
+        capital letters. Everything stays plain text, so you can paste the result into a bio,
+        a caption, a slide title or a product label and it keeps its shape.
+      </p>
+    </header>
+
+    <section id="tool" class="tool-panel mb-5" aria-labelledby="tool-heading">
+      <h2 id="tool-heading" class="h5 font-weight-bold mb-3">Convert your text</h2>
+
+      <div class="row">
+        <div class="col-lg-7">
+          <div class="form-group mb-3">
+            <label for="sourceText" class="field-label">Your text</label>
+            <textarea id="sourceText" class="form-control" rows="3" maxlength="500"
+              aria-describedby="sourceHelp" placeholder="Example: The Quiet Archive">The Quiet Archive</textarea>
+            <small id="sourceHelp" class="form-text text-muted">
+              Up to 500 characters. Letters are converted; digits, punctuation and emoji pass through unchanged.
+            </small>
+          </div>
+
+          <div class="row">
+            <div class="col-sm-6 form-group mb-3">
+              <label for="styleSelect" class="field-label">Casing style</label>
+              <select id="styleSelect" class="form-control">
+                <option value="classic" selected>Classic — caps stay caps</option>
+                <option value="all">All small caps</option>
+                <option value="title">Title — first letter tall</option>
+                <option value="wide">Wide — spaced letters</option>
+              </select>
+            </div>
+            <div class="col-sm-6 form-group mb-3">
+              <label for="sizeRange" class="field-label">Preview size</label>
+              <input type="range" id="sizeRange" class="custom-range mt-2" min="16" max="40" step="2" value="24"
+                aria-describedby="sizeHelp">
+              <small id="sizeHelp" class="form-text text-muted">Changes the preview only.</small>
+            </div>
+          </div>
+
+          <div class="custom-control custom-switch mb-3">
+            <input type="checkbox" class="custom-control-input" id="keepLayout" checked>
+            <label class="custom-control-label" for="keepLayout">Keep my line breaks and spacing</label>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center">
+            <button id="copyBtn" type="button" class="btn btn-brand mr-2 mb-2">Copy small caps</button>
+            <button id="clearBtn" type="button" class="btn btn-outline-secondary mb-2">Clear</button>
+            <span id="copyStatus" class="copy-status ml-2 mb-2" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="col-lg-5 mt-4 mt-lg-0">
+          <div class="output-card" aria-labelledby="outputLabel">
+            <p id="outputLabel" class="output-label mb-2">Live preview</p>
+            <output id="outputText" class="output-text" aria-live="polite">ᴛʜᴇ ǫᴜɪᴇᴛ ᴀʀᴄʜɪᴠᴇ</output>
+            <p id="outputNote" class="output-note mb-0">4 words · 17 characters</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="coverage mt-4" aria-labelledby="coverageHeading">
+        <div class="d-flex justify-content-between align-items-baseline">
+          <h3 id="coverageHeading" class="h6 font-weight-bold mb-1">Character coverage</h3>
+          <span id="coverageValue" class="coverage-value">100% mapped</span>
+        </div>
+        <div class="coverage-track" role="img" aria-labelledby="coverageHeading" aria-describedby="coverageValue">
+          <span id="coverageBar" class="coverage-bar" style="width:100%"></span>
+        </div>
+        <p id="coverageNote" class="small text-muted mb-0 mt-2">
+          Every letter in your text has a small-capital counterpart. Punctuation is left alone by design.
+        </p>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <h2>What small capitals actually are</h2>
+      <p>
+        Small capitals — small caps for short — are letterforms shaped like uppercase letters but
+        drawn at roughly the height of lowercase ones. Typographers use them for abbreviations
+        such as NASA, for AM and PM, for Roman numerals in dates, and for the first few words of a
+        chapter so the opening line looks confident without shouting. A well-set book rarely
+        switches to full capitals mid-sentence; it reaches for small caps instead, because they
+        keep the texture of the paragraph even while they signal emphasis.
+      </p>
+      <p>
+        Real small caps are a font feature. A typeface that ships with them stores a second set of
+        capital glyphs at a smaller optical size, and the layout engine swaps them in with a
+        single CSS rule. Most free fonts do not include that feature, and plenty of the places
+        where people write — social bios, video titles, chat display names — ignore font
+        settings entirely. That is the gap this small caps generator fills: it converts your text
+        into Unicode characters that already look like small capitals, so the effect survives
+        wherever plain text is accepted.
+      </p>
+
+      <h2>How the generator converts your text</h2>
+      <p>
+        The tool works character by character. Each lowercase letter is replaced with its Unicode
+        small capital equivalent: a becomes ᴀ, b becomes ʙ, c becomes ᴄ, and so on down the
+        alphabet. In the default Classic style, letters you typed in uppercase stay uppercase, so
+        "The Quiet Archive" keeps a tall T and a tall A while the rest of the line drops to small
+        cap height. The All small caps style flattens both cases, and Title style promotes the
+        first letter of each word.
+      </p>
+      <p>
+        Digits, punctuation, spaces and emoji are copied through untouched, because Unicode has no
+        small-capital forms for them. That is also why the letter x looks ordinary in the output:
+        the Unicode standard defines small capitals for most of the Latin alphabet but never
+        assigned one for x. It is a quirk of the character set, not a bug in the converter, and
+        most readers never notice it inside a word.
+      </p>
+
+      <h2>Where small caps earn their keep</h2>
+      <p>
+        Short runs of small capitals read as considered rather than loud, which makes them a good
+        fit for profile names, playlist titles, product labels, book covers, wedding stationery and
+        the small print on a poster. Designers use them for section labels and running heads so
+        that a page has structure without a second font. Writers use them in captions and pull
+        quotes when full capitals would feel aggressive.
+      </p>
+      <p>
+        In social apps they are a quiet way to make a display name stand out. A small caps
+        generator for Instagram bios, Discord handles or YouTube channel names gives you the
+        typographic feel of a custom font while staying inside the app's plain-text field. Because
+        the output is ordinary Unicode, it also survives copy and paste between devices, which an
+        image or a styled font cannot do.
+      </p>
+
+      <h2>Tips for readable small caps</h2>
+      <ul>
+        <li><strong>Keep runs short.</strong> A name, a label or a headline works; three paragraphs do not. Small caps slow reading when they go on for long.</li>
+        <li><strong>Do not mix cases carelessly.</strong> If you use Classic style, let the initial capitals carry the emphasis and leave the rest alone.</li>
+        <li><strong>Test on the target app.</strong> Most systems fall back to a font that includes these glyphs, but a few older Android builds render boxes. Check before you publish.</li>
+        <li><strong>Mind accessibility.</strong> Screen readers usually announce the letters correctly, but they lose the casing cue. Never put critical information in a case-only distinction.</li>
+      </ul>
+
+      <h2>Common mistakes</h2>
+      <p>
+        The first mistake is using small caps for body copy, where the reduced height and uneven
+        x-height make text tiring. The second is assuming the output is a font: it is text, so it
+        will not inherit bold or italic settings the way real typography would. The third is
+        over-spacing. A thin space between letters can look elegant in a short label and messy in
+        a sentence, which is why spacing here is an opt-in style rather than the default. Finally,
+        do not paste small caps into a form field that validates names or addresses — some systems
+        treat the converted characters as different letters entirely.
+      </p>
+
+      <h2>Frequently asked questions</h2>
+      <p><strong>Is this the same as CSS font-variant: small-caps?</strong> No. That rule asks the
+        browser to draw real small caps from the font. This tool produces Unicode characters, so it
+        works in plain-text fields where CSS cannot reach.</p>
+      <p><strong>Will small caps work on Instagram, Discord and YouTube?</strong> In most cases
+        yes, because those apps display whatever characters you paste. Appearance depends on the
+        font each app uses, so preview the result before saving your profile.</p>
+      <p><strong>Can I make small cap numbers?</strong> Unicode does not define small-capital
+        digits, so numbers stay at full height. For a more uniform look, use the Wide style with a
+        short label.</p>
+      <p><strong>Why does the letter x stay normal?</strong> The Unicode standard never assigned a
+        small capital x. Every small caps generator you will find has the same gap.</p>
+
+      <h2>Character map</h2>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered char-map mb-0">
+          <caption class="small text-muted">Lowercase letter to Unicode small capital.</caption>
+          <thead><tr><th scope="col">a–i</th><th scope="col">j–r</th><th scope="col">s–z</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>ᴀ ʙ ᴄ ᴅ ᴇ ꜰ ɢ ʜ ɪ</td>
+              <td>ᴊ ᴋ ʟ ᴍ ɴ ᴏ ᴘ ǫ ʀ</td>
+              <td>ꜱ ᴛ ᴜ ᴠ ᴡ x ʏ ᴢ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>About the author</h2>
+      <p class="author-block">
+        Written by the Afre Tools editorial team, developers and writers who build small browser
+        utilities and explain the conventions behind them. The mapping in this converter was
+        checked against the Unicode character database, then tested with mixed alphabets, accents
+        and emoji to confirm that nothing outside the Latin alphabet is altered. The tool runs
+        entirely in your browser and stores nothing.
+      </p>
+
+      <p class="disclaimer">
+        <strong>Disclaimer:</strong> this small caps generator is provided as a free typography
+        aid. Unicode small capitals are decorative: they can confuse search, sorting and form
+        validation, and some screen readers handle them inconsistently. Use them for display text,
+        not for names, addresses or anything a machine needs to read reliably.
+      </p>
+
+      <p class="last-updated">Last updated: 5 December 2026</p>
+    </article>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
