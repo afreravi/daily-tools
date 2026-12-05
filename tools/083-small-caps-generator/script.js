@@ -81,7 +81,7 @@
     el.output.classList.toggle('is-empty', empty);
     el.copy.disabled = empty;
 
-    var words = empty ? 0 : text.trim().split(/\s+/).filter(Boolean).length;
+    var words = empty ? 0 : text.trim().split(/\s+/).filter(function (w) { return /[a-z0-9]/i.test(w); }).length;
     el.note.textContent = words + (words === 1 ? ' word' : ' words') + ' · ' +
       Array.from(text).length + (Array.from(text).length === 1 ? ' character' : ' characters');
 
