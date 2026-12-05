@@ -120,3 +120,4 @@ Full build rules live in [GUIDELINES.md](GUIDELINES.md): Bootstrap 4.6, light th
 | 080 | fancy-text-generator | Fancy text generator converts any line into 14 copy-and-paste Unicode styles — bold, script, fraktur, circled, monospace and small caps — with a live coverage chart. |
 | 081 | superscript-generator | Superscript generator turns plain text into copy-and-paste Unicode superscript letters, numbers and symbols, with live character-coverage chart and a subscript mode. |
 | 082 | spongebob-text-generator | SpongeBob text generator turns any sentence into mocking aLtErNaTiNg CaSe, with four rhythms, a live case-rhythm strip and a one-click copy. |
+| 083 | small-caps-generator | Free small caps generator: turn plain text into copy-and-paste Unicode small capital letters, with four casing styles, a live character-coverage chart and one-click copy. |

@@ -87,7 +87,7 @@
 [done] fancy text generator
 [done] Superscript generator
 [done] Spongebob text generator
-Small caps generator 
+[done] Small caps generator 
 circled font generator 
 Serif font generator
 Sans serif font generator
