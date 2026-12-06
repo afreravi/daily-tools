@@ -1,0 +1,280 @@
+:root {
+  --ink: #241b2f;
+  --ink-soft: #5b5268;
+  --theme: #60089c;
+  --theme-600: #4c077b;
+  --theme-300: #a463d4;
+  --theme-100: #ead9f7;
+  --theme-50: #f6effc;
+  --line: #e3d9ee;
+  --paper: #ffffff;
+  --canvas: #fbf8fe;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.65;
+}
+
+a { color: var(--theme); }
+a:hover, a:focus { color: var(--theme-600); }
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--theme);
+  color: #fff;
+  padding: .5rem 1rem;
+  z-index: 20;
+}
+.skip-link:focus { left: 1rem; top: 1rem; color: #fff; }
+
+.breadcrumb-item + .breadcrumb-item::before { color: #b3a6c2; }
+.breadcrumb-item.active { color: var(--ink-soft); }
+
+.eyebrow {
+  display: inline-block;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--theme);
+  background: var(--theme-50);
+  border: 1px solid var(--theme-100);
+  border-radius: 999px;
+  padding: .25rem .75rem;
+}
+
+.page-head .display-5 { letter-spacing: -.02em; }
+.page-head .lead { color: var(--ink-soft); max-width: 46rem; }
+.updated { color: #8a7f96; }
+
+.tool-panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--theme);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(96, 8, 156, .06);
+}
+
+.field-label {
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.form-control:focus {
+  border-color: var(--theme-300);
+  box-shadow: 0 0 0 .2rem rgba(96, 8, 156, .15);
+}
+
+.count-pill {
+  font-variant-numeric: tabular-nums;
+  font-size: .8rem;
+  color: var(--theme);
+  background: var(--theme-50);
+  border: 1px solid var(--theme-100);
+  border-radius: 999px;
+  padding: .15rem .65rem;
+}
+
+.btn-sample {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+.btn-sample:hover, .btn-sample:focus {
+  background: var(--theme-50);
+  border-color: var(--theme-300);
+  color: var(--theme-600);
+}
+
+.btn-outline-theme {
+  border: 1px solid var(--theme);
+  color: var(--theme);
+  background: #fff;
+}
+.btn-outline-theme:hover, .btn-outline-theme:focus {
+  background: var(--theme);
+  color: #fff;
+}
+
+.stat-box {
+  background: var(--theme-50);
+  border: 1px dashed var(--theme-300);
+  border-radius: 10px;
+  padding: .9rem 1rem;
+}
+.stat-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--theme);
+  font-variant-numeric: tabular-nums;
+}
+.stat-line { font-size: .9rem; }
+
+.chart-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1rem .75rem;
+  height: 100%;
+}
+#coverageChart { width: 100%; height: auto; display: block; }
+.chart-note { margin-top: .35rem; }
+
+.style-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.style-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.style-card:hover, .style-card:focus-within {
+  border-color: var(--theme-300);
+  box-shadow: 0 6px 18px rgba(96, 8, 156, .08);
+}
+
+.style-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .6rem;
+}
+
+.style-name {
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.coverage-badge {
+  font-size: .7rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--theme-600);
+  background: var(--theme-100);
+  border-radius: 999px;
+  padding: .05rem .5rem;
+}
+.coverage-badge.is-low { background: #f3e6ea; color: #8d3b57; }
+
+.style-output {
+  font-size: 1.45rem;
+  line-height: 1.45;
+  word-break: break-word;
+  min-height: 3.1rem;
+  color: var(--ink);
+  margin-bottom: .85rem;
+}
+.style-output.is-empty { color: #b6abc4; font-size: 1rem; }
+
+.btn-copy {
+  align-self: flex-start;
+  margin-top: auto;
+  font-size: .8rem;
+  border-radius: 8px;
+  border: 1px solid var(--theme-100);
+  background: var(--theme-50);
+  color: var(--theme-600);
+  padding: .3rem .85rem;
+}
+.btn-copy:hover, .btn-copy:focus {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #fff;
+}
+.btn-copy.copied {
+  background: #1f7a4d;
+  border-color: #1f7a4d;
+  color: #fff;
+}
+
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  color: #8a7f96;
+  background: #fff;
+}
+
+.article { max-width: 46rem; }
+.article h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: .75rem;
+  color: var(--ink);
+}
+.article p, .article li { color: #3b3345; }
+.article ul { padding-left: 1.15rem; }
+.article li { margin-bottom: .4rem; }
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+  padding: .8rem 0;
+}
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--theme-600);
+  list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1.1rem;
+  color: var(--theme);
+  font-weight: 700;
+}
+.faq details[open] summary::before { content: "–"; }
+.faq details p { margin: .6rem 0 0 1.1rem; color: var(--ink-soft); }
+
+.author-box {
+  background: var(--theme-50);
+  border-left: 4px solid var(--theme);
+  border-radius: 8px;
+  padding: 1.1rem 1.25rem;
+  margin-top: 2.5rem;
+}
+.author-box h2 { margin-top: 0; }
+
+.disclaimer {
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 1rem 1.15rem;
+  font-size: .9rem;
+  color: var(--ink-soft);
+}
+
+.site-foot {
+  border-top: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 575.98px) {
+  .tool-panel { padding: 1.1rem; }
+  .style-output { font-size: 1.25rem; }
+}

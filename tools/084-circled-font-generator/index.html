@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Circled Font Generator — Copy &amp; Paste Circled Letters</title>
+  <meta name="description" content="Free circled font generator: turn plain text into copy-and-paste circled letters and numbers, with eight Unicode styles, live previews and a coverage chart.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#tool">Skip to the circled font generator</a>
+
+  <main class="container py-4 py-md-5">
+
+    <nav aria-label="breadcrumb" class="small">
+      <ol class="breadcrumb bg-transparent px-0 mb-3">
+        <li class="breadcrumb-item"><a href="/">Free Tools</a></li>
+        <li class="breadcrumb-item"><a href="/tools/">Tools</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Circled Font Generator</li>
+      </ol>
+    </nav>
+
+    <header class="page-head mb-4">
+      <p class="eyebrow mb-2">Unicode type lab</p>
+      <h1 class="display-5 font-weight-bold mb-2">Circled Font Generator</h1>
+      <p class="lead mb-2">
+        Drop a word, a handle or a short line into the box and every circled style below
+        rewrites itself as you type. Each result is plain Unicode text, so it pastes into
+        bios, captions, labels and spreadsheets without a font file or an image.
+      </p>
+      <p class="updated small mb-0">Last updated: December 6, 2026</p>
+    </header>
+
+    <section id="tool" class="tool-panel mb-5" aria-labelledby="tool-heading">
+      <h2 id="tool-heading" class="h5 font-weight-bold mb-3">Your text, in every circled style</h2>
+
+      <div class="row">
+        <div class="col-lg-5">
+          <div class="form-group mb-2">
+            <label for="sourceText" class="field-label">Type or paste your text</label>
+            <textarea id="sourceText" class="form-control" rows="3" maxlength="120"
+              placeholder="e.g. Study group 2026" aria-describedby="textHelp charCount"></textarea>
+            <small id="textHelp" class="form-text text-muted">Latin letters A–Z and digits 0–9 get circled. Everything else passes through untouched.</small>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span id="charCount" class="count-pill" aria-live="polite">0 / 120</span>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Sample text">
+              <button type="button" class="btn btn-sample" data-sample="Study group 2026">Study group</button>
+              <button type="button" class="btn btn-sample" data-sample="Playlist 1">Playlist</button>
+              <button type="button" class="btn btn-sample" data-sample="Clear">Reset</button>
+            </div>
+          </div>
+
+          <div class="stat-box" role="status" aria-live="polite">
+            <p class="stat-line mb-1"><span id="convertedCount" class="stat-number">0</span> characters converted across the strongest style.</p>
+            <p class="stat-line mb-0 text-muted small" id="statusLine">Start typing to see circled text appear.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-7 mt-4 mt-lg-0">
+          <div class="chart-card">
+            <div class="d-flex justify-content-between align-items-baseline mb-2">
+              <h3 class="h6 font-weight-bold mb-0">Coverage by style</h3>
+              <span class="small text-muted">share of your text each style can circle</span>
+            </div>
+            <canvas id="coverageChart" width="620" height="210" role="img"
+              aria-label="Bar chart showing how much of your text each circled style can convert"></canvas>
+            <p class="chart-note small text-muted mb-0">Letters and digits convert; punctuation, spaces and non-Latin scripts stay as they are, which is why no style ever hits 100% on a normal sentence.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center mt-4 mb-3">
+        <h3 class="h6 font-weight-bold mb-2 mb-sm-0">Results</h3>
+        <button type="button" id="copyAll" class="btn btn-outline-theme btn-sm">Copy all styles</button>
+      </div>
+
+      <div id="results" class="style-grid" aria-live="polite"></div>
+      <p id="emptyState" class="empty-state mb-0">Type something above and eight circled variants will line up here.</p>
+    </section>
+
+    <article class="article">
+
+      <section>
+        <h2>What a circled font generator actually does</h2>
+        <p>
+          Circled letters are not a typeface you install. They are ordinary characters that
+          live inside the Unicode standard, sitting in blocks with names like “Enclosed
+          Alphanumerics” and “Enclosed Alphanumeric Supplement.” When you type a capital A
+          into this generator, it swaps that letter for the single character Ⓐ, and your
+          device renders it as an A inside a ring using whatever font the page or app already
+          has. That is the whole trick, and it is why circled text survives copy and paste
+          between an iPhone, a Windows laptop, a spreadsheet and an Instagram bio. Nothing
+          depends on a downloaded font or a stylesheet.
+        </p>
+        <p>
+          The practical side effect is that circled characters are still text. They can be
+          searched, stored in a database and pasted into a form field, but they are not the
+          same characters as the plain letters they resemble. A search for “study” will not
+          find “ⓢⓣⓤⓓⓨ,” and a screen reader may announce each glyph as “circled small s”
+          rather than reading the word. Keeping that trade-off in mind is the difference
+          between a playful label and an unreadable document.
+        </p>
+      </section>
+
+      <section>
+        <h2>How this generator works</h2>
+        <p>
+          Type in the box and the script maps each Latin letter and digit to its enclosed
+          counterpart across eight styles: circled capitals, circled lowercase, negative
+          circled, squared capitals, circled numbers, negative circled numbers, double
+          circled numbers and parenthesised numbers. Characters without a circled form — an
+          em dash, an accent, a Chinese character — are copied through unchanged so your
+          sentence stays intact. The coverage chart recalculates on every keystroke and shows
+          how much of your input each style can handle, which is a quick way to spot text that
+          is mostly punctuation.
+        </p>
+      </section>
+
+      <section>
+        <h2>Which circled style fits which job</h2>
+        <p>
+          <strong>Circled capitals</strong> are the safest choice for headings, quiz answers
+          and product badges. <strong>Circled lowercase</strong> reads softer and suits
+          captions and chat. <strong>Negative circled</strong> letters reverse the fill — white
+          glyphs in a solid ring — and hold up well on busy backgrounds.
+          <strong>Squared capitals</strong> give a stencil, almost ticket-like feel.
+        </p>
+        <p>
+          For numbers, <strong>circled digits</strong> and <strong>parenthesised digits</strong>
+          are ideal for ordered lists and step markers, while <strong>double circled</strong>
+          and <strong>negative circled</strong> numbers make better emphasis markers because
+          their heavier shapes stand out in a wall of text.
+        </p>
+      </section>
+
+      <section>
+        <h2>Where circled text helps, and where it backfires</h2>
+        <p>
+          Circled letters shine in small doses: a numbered checklist for a study plan, a
+          “Ⓟⓛⓐⓨⓛⓘⓢⓣ” header on a music post, a set of Ⓐ Ⓑ Ⓒ options in a quiz, or a tidy
+          sequence of steps in a recipe card. They also work as visual dividers when a plain
+          bullet feels flat.
+        </p>
+        <p>
+          They backfire in body copy. Long passages in circled letters slow reading down,
+          break word wrapping, and are announced awkwardly by assistive technology. If the
+          content matters — a password hint, a legal note, an address, a form label — keep it
+          in normal characters and reserve circles for decoration. Many social platforms also
+          normalise or strip unusual characters from usernames and hashtags, so always test
+          the result where you plan to post it.
+        </p>
+      </section>
+
+      <section>
+        <h2>Pro tips from everyday use</h2>
+        <ul>
+          <li>Keep the source line under about forty characters so each preview stays on one row.</li>
+          <li>Copy the variant you need rather than the whole block; mixing styles in one label looks accidental.</li>
+          <li>Pair circled numbers with plain text for step-by-step instructions — the numbers carry the style, the words stay readable.</li>
+          <li>Check line height after pasting. Some apps render enclosed characters taller than the surrounding text.</li>
+          <li>Store the plain version of any headline you style this way, so you can search for it later.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Common mistakes</h2>
+        <p>
+          The most frequent slip is assuming circled letters are a font setting that can be
+          undone with a menu option. They are characters, so “removing the style” means
+          converting them back to plain letters. The second mistake is using circled
+          characters inside a hashtag or an email address, where most systems reject or
+          quietly rewrite them. The third is trusting a font preview: an app with a narrow
+          fallback font may show empty boxes for the squared and negative circled sets, so
+          glance at the result before you publish.
+        </p>
+      </section>
+
+      <section>
+        <h2>Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Are circled letters real letters or images?</summary>
+            <p>They are single Unicode characters, not images and not a font. Each one has a code point, which is why it can be copied, pasted and stored as text.</p>
+          </details>
+          <details>
+            <summary>Why do some styles show empty boxes on my phone?</summary>
+            <p>Your device’s fallback font is missing that block. Circled and parenthesised numbers are widely supported; squared and negative circled letters depend on the platform.</p>
+          </details>
+          <details>
+            <summary>Can I use circled text in usernames?</summary>
+            <p>Sometimes, but many platforms restrict characters in handles. Test the exact string in the sign-up field before relying on it.</p>
+          </details>
+          <details>
+            <summary>Does circled text hurt accessibility?</summary>
+            <p>It can. Screen readers announce enclosed characters individually, so keep decorative use short and never put essential information only in circled form.</p>
+          </details>
+          <details>
+            <summary>How do I turn circled text back into normal letters?</summary>
+            <p>Paste it into a converter that maps enclosed characters to their base letters, or retype it. This tool only goes one direction, from plain text to circled text.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="author-box">
+        <h2 class="h5">About the author</h2>
+        <p class="mb-1">
+          <strong>Ravi Afre</strong> builds small, fast browser tools for typography and
+          everyday math at AfreTools. He has spent more than a decade shipping web interfaces
+          and writes about Unicode text handling, accessibility and copy-paste formatting.
+        </p>
+        <p class="mb-0 small text-muted">Reviewed for accuracy on December 6, 2026.</p>
+      </section>
+
+      <aside class="disclaimer">
+        <p class="mb-0">
+          <strong>Disclaimer:</strong> This tool is provided for convenience and creative use.
+          Circled characters may render differently across devices and platforms, and some
+          services restrict them in names or handles. Always verify the output where you plan
+          to use it.
+        </p>
+      </aside>
+
+    </article>
+  </main>
+
+  <footer class="site-foot py-4">
+    <div class="container small">
+      <a href="/">AfreTools</a> · <a href="/tools/">All tools</a> · <a href="/tools/080-fancy-text-generator/">Fancy text generator</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
