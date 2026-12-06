@@ -14,7 +14,7 @@
 body {
   background: var(--canvas);
   color: var(--ink);
-  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, "Segoe UI Symbol", "Noto Sans Symbols 2", "Apple Symbols", sans-serif;
   line-height: 1.65;
 }
 
@@ -177,6 +177,7 @@ a:hover, a:focus { color: var(--theme-600); }
 .coverage-badge.is-low { background: #f3e6ea; color: #8d3b57; }
 
 .style-output {
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "Apple Symbols", "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 1.45rem;
   line-height: 1.45;
   word-break: break-word;
