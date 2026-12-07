@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serif Font Generator — Preview Serif Text &amp; Copy Serif Letters</title>
+  <meta name="description" content="Free serif font generator: preview any phrase in classic serif typefaces, tune size, weight and spacing, then copy Unicode serif letters that paste anywhere.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#tool">Skip to the serif font generator</a>
+
+  <main class="container py-4 py-md-5">
+
+    <nav aria-label="breadcrumb" class="small">
+      <ol class="breadcrumb bg-transparent px-0 mb-3">
+        <li class="breadcrumb-item"><a href="/">Free Tools</a></li>
+        <li class="breadcrumb-item"><a href="/tools/">Tools</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Serif Font Generator</li>
+      </ol>
+    </nav>
+
+    <header class="page-head mb-4">
+      <p class="eyebrow mb-2">Type studio</p>
+      <h1 class="display-5 font-weight-bold mb-2">Serif Font Generator</h1>
+      <p class="lead mb-2">
+        Set your words in a real serif typeface, then compare how they look at different
+        sizes, weights and letter spacing. When you are happy, copy the Unicode serif
+        letters or the exact CSS font stack and use them anywhere.
+      </p>
+      <p class="updated small mb-0">Last updated: December 7, 2026</p>
+    </header>
+
+    <section id="tool" class="tool-panel mb-5" aria-labelledby="tool-heading">
+      <h2 id="tool-heading" class="h5 font-weight-bold mb-3">Type once, see it in every serif face</h2>
+
+      <div class="row">
+        <div class="col-lg-5">
+          <div class="form-group mb-2">
+            <label for="sourceText" class="field-label">Your text</label>
+            <textarea id="sourceText" class="form-control" rows="3" maxlength="140"
+              placeholder="e.g. The Quiet Hour" aria-describedby="textHelp charCount"></textarea>
+            <small id="textHelp" class="form-text text-muted">Up to 140 characters. Latin letters and digits get serif Unicode variants; other characters stay as typed.</small>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span id="charCount" class="count-pill" aria-live="polite">0 / 140</span>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Sample phrases">
+              <button type="button" class="btn btn-sample" data-sample="The Quiet Hour">Sample</button>
+              <button type="button" class="btn btn-sample" data-sample="Est. 1926">Est. 1926</button>
+              <button type="button" class="btn btn-sample" data-sample="">Clear</button>
+            </div>
+          </div>
+
+          <div class="control-grid mb-3">
+            <div class="form-group mb-2">
+              <label for="faceSelect" class="field-label">Typeface</label>
+              <select id="faceSelect" class="form-control form-control-sm">
+                <option value="georgia" selected>Georgia</option>
+                <option value="times">Times New Roman</option>
+                <option value="palatino">Palatino</option>
+                <option value="garamond">Garamond</option>
+                <option value="baskerville">Baskerville</option>
+                <option value="playfair">Playfair Display</option>
+                <option value="lora">Lora</option>
+                <option value="ptserif">PT Serif</option>
+                <option value="merriweather">Merriweather</option>
+              </select>
+            </div>
+
+            <div class="form-group mb-2">
+              <label for="weightSelect" class="field-label">Weight</label>
+              <select id="weightSelect" class="form-control form-control-sm">
+                <option value="400" selected>Regular</option>
+                <option value="700">Bold</option>
+              </select>
+            </div>
+
+            <div class="form-group mb-2">
+              <label for="sizeRange" class="field-label">Size <span id="sizeValue" class="badge badge-light">40 px</span></label>
+              <input type="range" id="sizeRange" class="custom-range" min="16" max="96" step="2" value="40">
+            </div>
+
+            <div class="form-group mb-2">
+              <label for="trackRange" class="field-label">Letter spacing <span id="trackValue" class="badge badge-light">0 px</span></label>
+              <input type="range" id="trackRange" class="custom-range" min="0" max="6" step="0.5" value="0">
+            </div>
+          </div>
+
+          <button type="button" id="copyCss" class="btn btn-theme btn-block">Copy the CSS font stack</button>
+          <p id="copyStatus" class="small text-muted mt-2 mb-0" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="preview-shell mb-3">
+            <p class="preview-label mb-1">Live preview</p>
+            <div id="preview" class="preview-text" aria-live="polite">The Quiet Hour</div>
+          </div>
+
+          <h3 class="h6 font-weight-bold mb-2">Copy-and-paste serif letters</h3>
+          <ul id="styleList" class="style-list list-unstyled mb-3"></ul>
+
+          <div class="chart-shell">
+            <p class="preview-label mb-1">Serif glyph coverage for this text</p>
+            <div id="coverageChart" class="chart" role="img" aria-label="Bar chart showing how many characters each serif style can render"></div>
+            <p id="chartNote" class="small text-muted mb-0">Type something to see the chart fill in.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="article">
+
+      <h2 class="h4 font-weight-bold">What a serif font generator actually does</h2>
+      <p>
+        A serif is the small stroke that finishes the end of a letter — the little foot on
+        an <em>m</em>, the bracket on the top of a <em>T</em>. A serif font generator does two
+        jobs at once. First it lets you see your own words set in real serif typefaces so you
+        can judge the mood before you commit to a design. Second, it converts those words
+        into Unicode serif letters — characters that already carry their own shape — so they
+        survive a copy and paste into Instagram bios, Discord servers, email subjects and
+        plain-text documents where you cannot install a font.
+      </p>
+      <p>
+        Everything on this page runs in your browser. Nothing you type is uploaded, stored or
+        logged, and the preview updates as fast as you can press a key.
+      </p>
+
+      <h2 class="h4 font-weight-bold">How the tool works</h2>
+      <p>
+        Type a phrase in the box on the left. The large preview renders it in the typeface
+        you pick — Georgia, Times New Roman, Palatino, Garamond, Baskerville, Playfair
+        Display, Lora, PT Serif or Merriweather — at whatever size and weight you choose.
+        The letter-spacing slider is the part most people miss: tightening a serif by half a
+        pixel makes a headline look considered, while opening it up reads as editorial and
+        calm.
+      </p>
+      <p>
+        Below the preview, four Unicode serif styles rewrite the same phrase: bold serif,
+        italic serif, bold italic serif and double-struck serif. Each has a copy button. The
+        coverage chart underneath tells you how much of your text a style can actually
+        render, because a few mathematical italic and double-struck letters have no assigned
+        code point and fall back to plain Latin.
+      </p>
+
+      <h2 class="h4 font-weight-bold">Serif versus sans serif, in one minute</h2>
+      <p>
+        Serif faces carry small finishing strokes; sans serif faces do not. The old rule was
+        that serif fonts suit print and long reading while sans serif suits screens, but that
+        advice has aged badly. High-resolution displays render Georgia, Lora and Merriweather
+        beautifully, which is why editorial sites, book review blogs, law firms, wine labels
+        and wedding invitations still reach for a serif first. Sans serif still wins for dense
+        interfaces, dashboards and app labels, where a clean x-height and quick scanning
+        matter more than personality.
+      </p>
+      <p>
+        A quick way to decide: serif reads as established, literary and warm. Sans serif
+        reads as modern, neutral and efficient. If your brand story is heritage, craft or
+        authority, a serif headline will do more work than any colour choice.
+      </p>
+
+      <h2 class="h4 font-weight-bold">Picking a serif for a web page</h2>
+      <p>
+        For body copy, choose a serif with a generous x-height and sturdy stems — Georgia,
+        PT Serif and Lora are safe picks at 17–19 pixels with a line height around 1.6.
+        Save the display faces for headlines. Playfair Display is a high-contrast didone that
+        looks superb at 48 pixels and turns spindly at 14, so pair it with a quiet serif or
+        a neutral sans for paragraphs. Merriweather is designed for screens and holds up in
+        long-form reading, while Garamond and Baskerville bring a bookish, academic tone that
+        suits essays and invitations.
+      </p>
+      <p>
+        Always finish a stack with a generic fallback such as <code>serif</code>, and keep the
+        list short. Two or three families is plenty: one display serif, one text serif, and
+        optionally a sans for buttons and captions.
+      </p>
+
+      <h2 class="h4 font-weight-bold">Copy-and-paste serif letters, and where they work</h2>
+      <p>
+        Unicode serif characters are ordinary text, not images, so they scale, get read by
+        screen readers (usually as their base letter) and stay searchable in most apps. They
+        look best on short runs: a profile name, a playlist title, a chapter heading, a
+        product label. Long paragraphs in mathematical serif become tiring, and some older
+        systems lack the glyphs entirely. When a style cannot render a character, this tool
+        leaves the original character in place rather than showing a blank box.
+      </p>
+
+      <h2 class="h4 font-weight-bold">Pro tips</h2>
+      <ul>
+        <li><strong>Test at the real size.</strong> A face that looks elegant at 96 pixels can collapse at 16, so drag the size slider down before you decide.</li>
+        <li><strong>Pair, don't compete.</strong> A high-contrast serif headline next to a plain serif body creates hierarchy without shouting.</li>
+        <li><strong>Use spacing for tone.</strong> One or two pixels of tracking on a short serif headline reads as luxury; negative tracking reads as tight and modern.</li>
+        <li><strong>Copy the stack, not the image.</strong> The CSS button gives you a font stack you can paste into a stylesheet in one move.</li>
+      </ul>
+
+      <h2 class="h4 font-weight-bold">Common mistakes</h2>
+      <p>
+        The most frequent error is mixing two serifs with similar texture — say Garamond and
+        Baskerville — which reads as an accident rather than a choice. The second is using a
+        thin didone for small text, where its hairlines disappear. The third is pasting
+        Unicode serif letters into a field that expects plain text, such as a bank form or a
+        URL; those systems may reject or garble the characters. Keep Unicode serif lettering
+        for decorative labels, and keep real text for anything functional.
+      </p>
+
+      <h2 class="h4 font-weight-bold">FAQ</h2>
+      <h3 class="h6 font-weight-bold">Is a serif font good for websites?</h3>
+      <p>Yes. Georgia, Lora, PT Serif and Merriweather are all proven screen serifs. Use them for body text at 17 pixels or larger with comfortable line height, and check contrast against the background.</p>
+      <h3 class="h6 font-weight-bold">Can I copy a serif font from this page?</h3>
+      <p>You can copy the Unicode serif letters and the CSS font stack. The installed typefaces themselves are licensed fonts, so download them from their official sources rather than copying files.</p>
+      <h3 class="h6 font-weight-bold">Why do some letters stay plain?</h3>
+      <p>A few mathematical italic and double-struck letters were never assigned code points, and non-Latin characters have no serif variant. The coverage chart shows exactly how much of your text converts.</p>
+
+      <h2 class="h4 font-weight-bold">About the author</h2>
+      <p class="author-bio">
+        Written by the AfreTools editorial team, designers and front-end developers who build
+        small, fast browser utilities and test them across Chrome, Firefox and Safari. Every
+        calculator and generator on this site is hand-coded, checked against published
+        references, and revised when standards or browser behaviour change.
+      </p>
+
+      <p class="disclaimer small">
+        <strong>Disclaimer:</strong> This serif font generator is provided for design and
+        educational use. Preview rendering depends on the fonts installed on your device, and
+        Unicode coverage varies by operating system and app. Always test final typography in
+        your own environment before publishing.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container py-4 small">
+      <p class="mb-1"><a href="/">AfreTools</a> · Free browser tools, built one day at a time.</p>
+      <p class="mb-0 text-muted">Serif Font Generator — preview, compare and copy serif text.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
