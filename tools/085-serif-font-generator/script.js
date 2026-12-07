@@ -115,7 +115,7 @@
   }
 
   function countable(text) {
-    return text.replace(/\s/g, "").length;
+    return (text.match(/[A-Za-z0-9]/g) || []).length;
   }
 
   function coverage(text, style) {
