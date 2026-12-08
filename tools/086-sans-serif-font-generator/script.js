@@ -304,8 +304,8 @@
           el.copyStatus.textContent = "CSS copied — paste it into your stylesheet.";
         })
         .catch(function () {
-          el.copyStatus.textContent = "Copy blocked by the browser. Select the CSS below manually.";
-          el.copyStatus.textContent += "\n" + cssSnippet();
+          el.copyStatus.textContent =
+            "Copy blocked by the browser. The CSS is: " + cssSnippet().replace(/\n/g, " ");
         });
     });
 

@@ -90,7 +90,7 @@
 [done] Small caps generator 
 [done] circled font generator
 [done] Serif font generator
-Sans serif font generator
+[done] Sans serif font generator
 Vaporwave text generator 
 Backwards text generator 
 Emoji Translator
