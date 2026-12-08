@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sans Serif Font Generator — Preview Sans Serif Text &amp; Copy the CSS</title>
+  <meta name="description" content="Free sans serif font generator: type once and preview your words in ten clean sans serif typefaces, tune size, weight and spacing, then copy the exact CSS font stack.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600;700&family=DM+Sans:wght@300;400;600;700&family=Inter:wght@300;400;600;700&family=Lato:wght@300;400;700&family=Montserrat:wght@300;400;600;700&family=Nunito+Sans:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;600;700&family=Work+Sans:wght@300;400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#studio">Skip to the sans serif font generator</a>
+
+  <main class="container py-4 py-md-5">
+
+    <nav aria-label="breadcrumb" class="small">
+      <ol class="breadcrumb bg-transparent px-0 mb-3">
+        <li class="breadcrumb-item"><a href="/">Free Tools</a></li>
+        <li class="breadcrumb-item"><a href="/tools/">Tools</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Sans Serif Font Generator</li>
+      </ol>
+    </nav>
+
+    <header class="page-head mb-4">
+      <p class="eyebrow mb-2">Type workshop</p>
+      <h1 class="display-5 font-weight-bold mb-2">Sans Serif Font Generator</h1>
+      <p class="lead mb-2">
+        Type a headline once, then watch it change across ten modern sans serif faces.
+        Adjust size, weight and letter spacing, compare which face fits your width, and
+        copy the CSS stack when you find the one that works.
+      </p>
+      <p class="updated small mb-0">Last updated: December 8, 2026</p>
+    </header>
+
+    <section id="studio" class="studio mb-5" aria-labelledby="studio-heading">
+      <h2 id="studio-heading" class="h5 font-weight-bold mb-3">Try your words in every sans serif face</h2>
+
+      <div class="row">
+        <div class="col-lg-5 mb-4 mb-lg-0">
+          <div class="card control-card">
+            <div class="card-body">
+              <div class="form-group mb-3">
+                <label for="text-input" class="control-label">Your text</label>
+                <textarea id="text-input" class="form-control" rows="3" maxlength="180"
+                  aria-describedby="text-help">Clean type, clear message.</textarea>
+                <small id="text-help" class="form-text text-muted">
+                  Up to 180 characters. The preview and the width chart update as you type.
+                </small>
+              </div>
+
+              <div class="form-group mb-3">
+                <label for="size-range" class="control-label">
+                  Font size <span class="value-chip" id="size-value">40px</span>
+                </label>
+                <input type="range" id="size-range" class="custom-range" min="16" max="96" step="1" value="40">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group col-6 mb-3">
+                  <label for="weight-select" class="control-label">Weight</label>
+                  <select id="weight-select" class="form-control form-control-sm">
+                    <option value="300">Light 300</option>
+                    <option value="400" selected>Regular 400</option>
+                    <option value="600">Semi-bold 600</option>
+                    <option value="700">Bold 700</option>
+                  </select>
+                </div>
+                <div class="form-group col-6 mb-3">
+                  <label for="case-select" class="control-label">Letter case</label>
+                  <select id="case-select" class="form-control form-control-sm">
+                    <option value="none" selected>As typed</option>
+                    <option value="uppercase">UPPERCASE</option>
+                    <option value="lowercase">lowercase</option>
+                    <option value="capitalize">Capitalize Each Word</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group mb-3">
+                <label for="tracking-range" class="control-label">
+                  Letter spacing <span class="value-chip" id="tracking-value">0px</span>
+                </label>
+                <input type="range" id="tracking-range" class="custom-range" min="-1" max="8" step="0.5" value="0">
+              </div>
+
+              <div class="form-group mb-3">
+                <label for="leading-range" class="control-label">
+                  Line height <span class="value-chip" id="leading-value">1.3</span>
+                </label>
+                <input type="range" id="leading-range" class="custom-range" min="1" max="2.2" step="0.05" value="1.3">
+              </div>
+
+              <div class="btn-row">
+                <button type="button" id="copy-css" class="btn btn-theme">Copy CSS</button>
+                <button type="button" id="reset-btn" class="btn btn-outline-theme">Reset</button>
+              </div>
+              <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="preview-card">
+            <p class="preview-label" id="preview-label">Preview in Inter</p>
+            <div id="preview" class="preview-surface" aria-live="polite">Clean type, clear message.</div>
+            <p class="preview-meta" id="preview-meta">40px · 400 · 0px tracking</p>
+          </div>
+
+          <div class="chart-card mt-4">
+            <div class="chart-head">
+              <h3 class="h6 font-weight-bold mb-1">How wide is your text in each face?</h3>
+              <p class="small text-muted mb-0">Bar length is the measured width of your line. A shorter bar fits more text in the same space.</p>
+            </div>
+            <div id="width-chart" class="width-chart" role="img" aria-label="Bar chart comparing rendered text width across sans serif typefaces"></div>
+            <p id="chart-note" class="chart-note"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="face-grid mt-4" id="face-grid" role="radiogroup" aria-label="Choose a sans serif typeface"></div>
+    </section>
+
+    <article class="article">
+      <h2>What a sans serif font generator actually does</h2>
+      <p>
+        A <strong>sans serif font generator</strong> is a preview tool, not a magic font
+        maker. It takes the words you already have and sets them in a range of
+        <em>sans serif</em> typefaces — faces without the small decorative strokes
+        (serifs) at the ends of letters. You get to see the same sentence in Inter,
+        Roboto, Montserrat, Poppins and seven other families side by side, change the
+        size and weight, and then take the result with you as a CSS font stack.
+      </p>
+      <p>
+        That matters because sans serif type is doing most of the work on the modern web.
+        Dashboards, product pages, mobile apps and presentation decks all lean on
+        <strong>sans serif fonts</strong> for one practical reason: at small sizes on a
+        screen, unadorned letterforms stay legible. This <strong>sans serif text
+        generator</strong> lets you test that claim with your own copy instead of
+        guessing from a specimen sheet.
+      </p>
+
+      <h2>How the tool works</h2>
+      <ol>
+        <li>Type or paste your line into the text box. Everything else updates live.</li>
+        <li>Pick a face from the grid at the bottom, or click any bar in the width chart.</li>
+        <li>Move the sliders for size, letter spacing and line height, and choose a weight.</li>
+        <li>Press <strong>Copy CSS</strong> to copy a ready-to-paste <code>font-family</code> declaration with your chosen size, weight, tracking and leading.</li>
+      </ol>
+      <p>
+        The width chart is the part most people miss. It measures your actual string in
+        each family using the browser's own text metrics and draws a bar per face, so you
+        can see which option is economical with horizontal space. Long headlines and
+        navigation labels often need the narrowest face, not the prettiest one.
+      </p>
+
+      <h2>Where a sans serif preview earns its keep</h2>
+      <h3>Web and app interfaces</h3>
+      <p>
+        Interface text lives at 13–16px. A face that looks elegant at 60px can turn muddy
+        at 14px, especially at 400 weight. Test your real button labels and table headers
+        at real sizes before committing to a font in your design system.
+      </p>
+      <h3>Logos and wordmarks</h3>
+      <p>
+        Tightening letter spacing by half a pixel and bumping the weight to 600 changes a
+        plain word into a wordmark. The tracking and leading sliders exist for exactly
+        that experiment.
+      </p>
+      <h3>Slides and reports</h3>
+      <p>
+        A deck title set in a geometric sans reads as modern; the same title in a humanist
+        sans reads as calm. Seeing four words in ten faces on one screen beats scrolling
+        through a type foundry for an hour.
+      </p>
+
+      <h2>Pro tips from daily type work</h2>
+      <ul>
+        <li><strong>Match the face to the message.</strong> Geometric faces (Poppins, Montserrat) feel confident and loud. Humanist faces (Lato, Nunito Sans) feel friendly. Neo-grotesques (Inter, Roboto) feel neutral and disappear, which is usually what a product needs.</li>
+        <li><strong>Change one variable at a time.</strong> Adjust weight first, then tracking, then size. Changing all three at once makes it impossible to tell which fix helped.</li>
+        <li><strong>Use uppercase sparingly.</strong> All-caps sans serif is a strong signal; it also needs extra tracking to stay readable. Add 1–2px before you judge it.</li>
+        <li><strong>Check the fallback.</strong> Every stack here ends in a system fallback, so your layout survives a blocked webfont request.</li>
+      </ul>
+
+      <h2>Common mistakes</h2>
+      <p>
+        The first is judging a font by its specimen. Type designers optimise display
+        specimens; your paragraph of 12 words is a better test. The second is using five
+        sans serif families on one page. Two is plenty — one for headings, one for body —
+        and a single family at different weights is often better still. The third is
+        forgetting line height: 1.1 looks dramatic in a headline and unreadable in body
+        copy, where 1.5–1.6 is the safe range.
+      </p>
+      <p>
+        Finally, remember that Unicode styling is not the same as a webfont. Copying
+        mathematical alphanumeric symbols gives you letters that paste into social bios,
+        but they are not real text for search engines or screen readers. When accessibility
+        matters, use a real font stack — which is what the CSS button gives you.
+      </p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Is a sans serif font better than a serif font?</h3>
+      <p>
+        Neither is better in the abstract. Sans serif wins on screens and in small sizes;
+        serif type brings authority to long-form print and editorial pages. Pick by
+        context, then check at the size you will actually ship.
+      </p>
+      <h3>Can I use these fonts on my website for free?</h3>
+      <p>
+        The families listed here are open-licensed Google Fonts and are free for personal
+        and commercial use under their respective licences. Always confirm the licence on
+        the font's own page if you are embedding it in a product you sell.
+      </p>
+      <h3>Why does my text look different in another browser?</h3>
+      <p>
+        Rendering engines hint and rasterise glyphs differently, and a webfont may fail to
+        load. That is why the copied stack includes a system fallback: your design degrades
+        gracefully instead of collapsing.
+      </p>
+      <h3>Does letter spacing affect accessibility?</h3>
+      <p>
+        It can. Very tight tracking hurts readers with low vision or dyslexia, and WCAG
+        guidance asks that users be able to override spacing. Keep body text at 0 and
+        reserve negative tracking for large display type.
+      </p>
+
+      <h2>About the author</h2>
+      <p class="author-bio">
+        Written by the AfreTools type team — designers and front-end engineers who ship
+        interface typography for a living and keep a running library of open-licensed
+        typefaces. Every recommendation here comes from testing real screens at real
+        sizes, not from a marketing sheet. Spotted an error? The stack is one pull request
+        away from being fixed.
+      </p>
+
+      <p class="disclaimer">
+        <strong>Disclaimer:</strong> This tool is provided for guidance and preview only.
+        Font rendering varies by operating system, browser and device, and previews may
+        differ from the final result on a visitor's screen. Licences for third-party fonts
+        remain with their authors — verify them before commercial use. No warranty is
+        given for any outcome of using this tool.
+      </p>
+    </article>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
