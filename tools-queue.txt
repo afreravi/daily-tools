@@ -92,7 +92,19 @@
 [done] Serif font generator
 [done] Sans serif font generator
 [done] Vaporwave text generator
+JSON to CSV Converter
 Backwards text generator 
 Emoji Translator
 upside down text generator
 random noun Generator
+schema markup generator (type)
+break-even calculator (business)
+self-employed tax calculator (state)
+1099 tax calculator
+cron expression generator
+half-life calculator
+Random Story Idea Generator
+Blog Topic Generator
+Random Question Generator
+Random Icebreaker Generator
+Random Username Generator
