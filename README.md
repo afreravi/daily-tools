@@ -124,3 +124,4 @@ Full build rules live in [GUIDELINES.md](GUIDELINES.md): Bootstrap 4.6, light th
 | 084 | circled-font-generator | Free circled font generator: turn plain text into copy-and-paste circled letters and numbers across eight Unicode styles, with live previews and a coverage chart. |
 | 085 | serif-font-generator | Free serif font generator: preview any phrase in nine classic serif typefaces, tune size, weight and spacing, then copy Unicode serif letters or the CSS stack. |
 | 086 | sans-serif-font-generator | Free sans serif font generator: preview any phrase in ten clean sans serif typefaces, tune size, weight and spacing, compare rendered line width, then copy the CSS stack. |
+| 087 | vaporwave-text-generator | Free vaporwave text generator: turn plain words into wide fullwidth ＡＥＳＴＨＥＴＩＣ lettering with spacing, brackets and a live length chart, then copy it in one click. |
