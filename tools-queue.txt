@@ -93,7 +93,6 @@
 [done] Sans serif font generator
 [done] Vaporwave text generator
 JSON to CSV Converter
-Backwards text generator 
 Emoji Translator
 upside down text generator
 random noun Generator
