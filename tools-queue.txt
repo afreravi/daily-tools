@@ -91,7 +91,7 @@
 [done] circled font generator
 [done] Serif font generator
 [done] Sans serif font generator
-Vaporwave text generator 
+[done] Vaporwave text generator
 Backwards text generator 
 Emoji Translator
 upside down text generator
