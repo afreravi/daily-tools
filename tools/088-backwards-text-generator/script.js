@@ -61,20 +61,24 @@
     var words = [];
     var seps = [];
     tokens.forEach(function (tok) {
-      if (/^\s+$/.test(tok)) { seps.push(tok); } else { words.push(tok); }
+      if (/^\s+$/.test(tok)) { seps.push(tok); return; }
+      var m = tok.match(/^([\s\S]*?)([.,!?;:…"'\u2019\u201d)\]]*)$/);
+      words.push(m ? { core: m[1], tail: m[2] } : { core: tok, tail: '' });
     });
-    if (keepPunct) {
-      // Attach trailing punctuation to the word so "noon?" travels as one unit.
-      words = words.map(function (w) {
-        var m = w.match(/^([\s\S]*?)([.,!?;:…"'\u2019\u201d)\]]*)$/);
-        return m ? { core: m[1], tail: m[2] } : { core: w, tail: '' };
-      });
-    } else {
-      words = words.map(function (w) { return { core: w, tail: '' }; });
-    }
-    var sep = seps.length ? seps[0] : ' ';
-    var ordered = words.slice().reverse();
-    return ordered.map(function (w) { return w.core + w.tail; }).join(sep);
+    if (!words.length) { return text; }
+
+    // With keepPunct each word carries its own punctuation through the reversal; without it
+    // the punctuation stays in the slot where it was typed.
+    var reversed = words.slice().reverse();
+    var out = words.map(function (slot, i) {
+      return keepPunct ? reversed[i].core + reversed[i].tail : reversed[i].core + slot.tail;
+    });
+
+    var result = '';
+    out.forEach(function (word, i) {
+      result += word + (i < seps.length ? seps[i] : (i < out.length - 1 ? ' ' : ''));
+    });
+    return result;
   }
 
   function flipEachWord(text) {
