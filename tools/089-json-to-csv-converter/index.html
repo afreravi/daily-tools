@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON to CSV Converter — Turn JSON Data into Spreadsheet-Ready CSV</title>
+  <meta name="description" content="Convert JSON to CSV free in your browser: paste JSON, choose a delimiter, flatten nested keys, preview every row, then copy or download the CSV in one click.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#converter">Skip to the converter</a>
+
+  <main class="container py-4 py-md-5">
+
+    <nav aria-label="breadcrumb" class="small">
+      <ol class="breadcrumb bg-transparent px-0 mb-3">
+        <li class="breadcrumb-item"><a href="/">Free Tools</a></li>
+        <li class="breadcrumb-item"><a href="/tools/">Tools</a></li>
+        <li class="breadcrumb-item active" aria-current="page">JSON to CSV Converter</li>
+      </ol>
+    </nav>
+
+    <header class="page-head mb-4">
+      <p class="eyebrow mb-2">Data converter</p>
+      <h1 class="h2 font-weight-bold mb-2">JSON to CSV Converter</h1>
+      <p class="lead text-muted mb-0">
+        Paste a JSON array, pick how nested keys should appear, and get a clean
+        spreadsheet file in seconds. Your data never leaves this tab.
+      </p>
+    </header>
+
+    <section id="converter" class="card tool-card border-0 shadow-sm mb-5" aria-labelledby="converter-heading">
+      <div class="card-body p-3 p-md-4">
+        <h2 id="converter-heading" class="h5 font-weight-bold mb-3">Build your CSV</h2>
+
+        <div class="row">
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="form-group mb-3">
+              <label for="jsonInput" class="field-label">JSON source</label>
+              <textarea id="jsonInput" class="form-control code-box" rows="10" spellcheck="false"
+                aria-describedby="jsonHelp" placeholder='[{"name":"Ada","role":"engineer"},{"name":"Grace","role":"admiral"}]'></textarea>
+              <small id="jsonHelp" class="form-text text-muted">
+                An array of objects works best. Objects with a single array property,
+                arrays of arrays and single objects are handled too.
+              </small>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center mb-3">
+              <button type="button" id="sampleBtn" class="btn btn-link btn-sm px-0 mr-3">Load sample JSON</button>
+              <div class="custom-file file-box">
+                <input type="file" class="custom-file-input" id="fileInput" accept=".json,application/json,text/plain">
+                <label class="custom-file-label" for="fileInput">Choose a .json file</label>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-sm-6 form-group mb-2">
+                <label for="delimiter" class="field-label">Delimiter</label>
+                <select id="delimiter" class="form-control form-control-sm">
+                  <option value="," selected>Comma ( , )</option>
+                  <option value=";">Semicolon ( ; )</option>
+                  <option value="&#9;">Tab</option>
+                  <option value="|">Pipe ( | )</option>
+                </select>
+              </div>
+              <div class="col-sm-6 form-group mb-2">
+                <label for="emptyValue" class="field-label">Empty cells</label>
+                <select id="emptyValue" class="form-control form-control-sm">
+                  <option value="" selected>Leave blank</option>
+                  <option value="null">Write null</option>
+                  <option value="NA">Write N/A</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="option-stack mb-3">
+              <div class="custom-control custom-checkbox">
+                <input type="checkbox" class="custom-control-input" id="headerRow" checked>
+                <label class="custom-control-label" for="headerRow">Include header row from keys</label>
+              </div>
+              <div class="custom-control custom-checkbox">
+                <input type="checkbox" class="custom-control-input" id="flatten" checked>
+                <label class="custom-control-label" for="flatten">Flatten nested objects into dotted columns</label>
+              </div>
+              <div class="custom-control custom-checkbox">
+                <input type="checkbox" class="custom-control-input" id="quoteAll">
+                <label class="custom-control-label" for="quoteAll">Quote every field</label>
+              </div>
+              <div class="custom-control custom-checkbox">
+                <input type="checkbox" class="custom-control-input" id="addBom">
+                <label class="custom-control-label" for="addBom">Add UTF-8 BOM (opens cleanly in Excel)</label>
+              </div>
+            </div>
+
+            <button type="button" id="convertBtn" class="btn btn-brand btn-block">
+              Convert to CSV <span class="kbd-hint d-none d-sm-inline">Ctrl + Enter</span>
+            </button>
+          </div>
+
+          <div class="col-lg-6">
+            <div id="errorBox" class="alert alert-danger d-none" role="alert" aria-live="assertive"></div>
+            <div id="noticeBox" class="alert alert-info d-none" role="status" aria-live="polite"></div>
+
+            <div class="form-group mb-2">
+              <label for="csvOutput" class="field-label">CSV result</label>
+              <textarea id="csvOutput" class="form-control code-box" rows="10" readonly
+                aria-describedby="outputHelp" placeholder="Your CSV appears here after conversion."></textarea>
+              <small id="outputHelp" class="form-text text-muted">Read-only preview. Copy it or download the file.</small>
+            </div>
+
+            <div class="d-flex flex-wrap mb-3">
+              <button type="button" id="copyBtn" class="btn btn-outline-brand btn-sm mr-2 mb-2" disabled>Copy CSV</button>
+              <button type="button" id="downloadBtn" class="btn btn-outline-brand btn-sm mr-2 mb-2" disabled>Download .csv</button>
+              <button type="button" id="clearBtn" class="btn btn-link btn-sm text-muted mb-2 px-0">Reset</button>
+            </div>
+
+            <div id="statsRow" class="stats-row d-none" aria-live="polite">
+              <div class="stat"><span class="stat-num" id="statRows">0</span><span class="stat-label">rows</span></div>
+              <div class="stat"><span class="stat-num" id="statCols">0</span><span class="stat-label">columns</span></div>
+              <div class="stat"><span class="stat-num" id="statSize">0</span><span class="stat-label">bytes</span></div>
+            </div>
+
+            <figure id="chartWrap" class="chart-wrap d-none mb-0">
+              <figcaption class="chart-title">Non-empty values per column</figcaption>
+              <div id="chart" class="chart" role="img" aria-label="Bar chart of non-empty values per column"></div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="article">
+      <h2 class="h4 font-weight-bold mb-3">JSON to CSV, without uploads or accounts</h2>
+      <p>
+        JSON is the language of APIs. CSV is the language of spreadsheets, import wizards and
+        bookkeeping exports. Somewhere between "fetch this endpoint" and "send me the numbers in a
+        file I can open", someone has to translate one into the other. That is exactly what this
+        converter does, in a single page, with nothing sent to a server.
+      </p>
+      <p>
+        Most people reach for a JSON to CSV converter a few times a month: exporting an API
+        response to review in Excel, preparing a bulk import for a CRM, or handing a product
+        feed to a colleague who lives in Google Sheets. This tool keeps that job small. Paste,
+        choose your options, copy the result.
+      </p>
+
+      <h2 class="h4 font-weight-bold mt-4 mb-3">How the converter works</h2>
+      <p>
+        The converter parses your JSON with the browser's own parser, then walks the structure to
+        decide what a row is and what a column is. An array of objects becomes one row per
+        object; the union of every key becomes the header. Keys are shown in the order they first
+        appear, so the output reads the way your data was written rather than alphabetically.
+      </p>
+      <p>
+        Nested objects are the interesting part. With <strong>flatten</strong> switched on,
+        <code>{"user":{"name":"Ada"}}</code> turns into a column called <code>user.name</code>.
+        Arrays inside a record are kept as compact JSON strings inside a single cell, because
+        splitting them across columns guesses at meaning the converter cannot know. If you need
+        one row per array entry, reshape the JSON first, then convert.
+      </p>
+      <p>
+        Quoting follows the RFC 4180 rules that spreadsheet software expects: a field is wrapped
+        in double quotes when it contains the delimiter, a double quote or a line break, and inner
+        quotes are doubled. Turn on "quote every field" if a downstream system insists on it.
+        Empty values are written as an empty cell by default, or as <code>null</code> / N/A if
+        you prefer to make absence explicit.
+      </p>
+
+      <h2 class="h4 font-weight-bold mt-4 mb-3">Where this saves you time</h2>
+      <ul class="use-list">
+        <li><strong>API snapshots.</strong> Paste a response from a paginated endpoint, flatten it, and drop the CSV into a sheet for a quick sanity check.</li>
+        <li><strong>CRM and e-commerce imports.</strong> Semicolon delimiters and a UTF-8 BOM cover the quirks of Excel in most European locales.</li>
+        <li><strong>Reporting handoffs.</strong> Turn a JSON export into a file a stakeholder can sort, filter and chart without installing anything.</li>
+        <li><strong>Data checks.</strong> The column chart above shows how densely each field is filled, which is a fast way to spot optional keys that are mostly missing.</li>
+      </ul>
+
+      <h2 class="h4 font-weight-bold mt-4 mb-3">Pro tips for cleaner output</h2>
+      <p>
+        Convert in small batches. A hundred rows is easy to eyeball; fifty thousand rows hides
+        problems. Check the first and last row of the CSV, not just the middle. Keep column names
+        stable between runs by keeping your source JSON consistent, since columns come from the
+        union of keys and a single stray key adds a whole column.
+      </p>
+      <p>
+        If numbers arrive as text in Excel, it is usually a locale issue: a comma decimal
+        separator with a comma delimiter forces Excel to read every value as a string. Choose the
+        semicolon delimiter in that case, and Excel will treat 12,50 as a number.
+      </p>
+
+      <h2 class="h4 font-weight-bold mt-4 mb-3">Common mistakes</h2>
+      <p>
+        The most frequent one is pasting a JavaScript object literal rather than JSON. Property
+        names must be in double quotes, and trailing commas are not allowed. The error message
+        here points at the position where parsing stopped, which is usually one character before
+        the real mistake. Another common slip: an array of primitives such as
+        <code>["a","b"]</code> has no keys, so it becomes a single <code>value</code> column.
+        That is correct behaviour, not a bug.
+      </p>
+
+      <h2 class="h4 font-weight-bold mt-4 mb-3">Frequently asked questions</h2>
+      <div class="faq">
+        <h3 class="h6 font-weight-bold mb-1">Is my data uploaded anywhere?</h3>
+        <p>No. Parsing, conversion and downloads all happen in your browser with JavaScript. Nothing is sent over the network, and refreshing the page clears everything.</p>
+
+        <h3 class="h6 font-weight-bold mb-1">Can I convert nested JSON to CSV?</h3>
+        <p>Yes. Leave the flatten option on to turn nested objects into dotted column names such as <code>address.city</code>. Arrays inside an object stay as JSON text in one cell.</p>
+
+        <h3 class="h6 font-weight-bold mb-1">Why are some columns in a different order than I expected?</h3>
+        <p>Columns follow the first appearance of each key across your rows. If row one lacks a key that row two has, that column moves to the right. Consistent source data gives consistent columns.</p>
+
+        <h3 class="h6 font-weight-bold mb-1">Does it handle large files?</h3>
+        <p>The practical limit is about 2 MB of text, because everything is processed in one pass in the browser tab. For bigger exports, split the array into chunks first.</p>
+
+        <h3 class="h6 font-weight-bold mb-1">Which delimiter should I pick?</h3>
+        <p>Comma for Google Sheets, Numbers and most web apps. Semicolon for Excel installations that use a comma as the decimal separator. Tab and pipe are handy for tools that treat commas as data.</p>
+      </div>
+
+      <h2 class="h4 font-weight-bold mt-5 mb-3">About the author</h2>
+      <p class="author-note">
+        Written and maintained by the AfreTools editorial team, which builds small,
+        privacy-first browser utilities for developers, analysts and marketers. Every tool is
+        tested by hand against awkward input — malformed JSON, mixed types, nested arrays, empty
+        results — before it ships. If the converter rejects something you believe is valid, send
+        a short example through the footer contact link and it will be looked at.
+      </p>
+
+      <p class="text-muted small mb-1">Last updated: 11 December 2026</p>
+      <p class="disclaimer small text-muted mb-0">
+        <strong>Disclaimer:</strong> this converter is provided as-is for general data
+        preparation. CSV has no standard for types, formulas or escaping beyond RFC 4180, so
+        always open the exported file and check it before importing it into a system you depend
+        on. Do not use it for regulated or confidential data you would not paste into a local
+        document.
+      </p>
+    </article>
+
+    <footer class="mt-5 pt-4 border-top small text-muted">
+      <p class="mb-0">Part of the <a href="/">AfreTools</a> collection of free browser tools.</p>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
