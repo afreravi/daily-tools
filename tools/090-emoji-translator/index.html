@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emoji Translator — Convert Text to Emoji and Emoji Back to Words</title>
+  <meta name="description" content="Free emoji translator: turn any sentence into emoji at light, balanced or heavy density, then decode emoji messages back into plain words. Copy in one click.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#translator">Skip to the translator</a>
+
+  <main class="container py-4 py-md-5">
+
+    <nav aria-label="breadcrumb" class="small">
+      <ol class="breadcrumb bg-transparent px-0 mb-3">
+        <li class="breadcrumb-item"><a href="/">Free Tools</a></li>
+        <li class="breadcrumb-item"><a href="/tools/">Tools</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Emoji Translator</li>
+      </ol>
+    </nav>
+
+    <header class="page-head mb-4">
+      <p class="eyebrow mb-2">Text and emoji</p>
+      <h1 class="h2 font-weight-bold mb-2">Emoji Translator</h1>
+      <p class="lead text-muted mb-0">
+        Write a sentence, watch the emoji appear, and read emoji messages back in
+        plain words. Everything runs in this tab — nothing is uploaded.
+      </p>
+    </header>
+
+    <section id="translator" class="card tool-card border-0 shadow-sm mb-5" aria-labelledby="translator-heading">
+      <div class="card-body p-3 p-md-4">
+        <h2 id="translator-heading" class="h5 font-weight-bold mb-3">Translate your text</h2>
+
+        <div class="mode-switch mb-3" role="group" aria-label="Translation direction">
+          <button type="button" id="modeText" class="btn btn-mode active" aria-pressed="true">Text → Emoji</button>
+          <button type="button" id="modeEmoji" class="btn btn-mode" aria-pressed="false">Emoji → Text</button>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="form-group mb-2">
+              <label for="sourceText" class="field-label" id="sourceLabel">Your text</label>
+              <textarea id="sourceText" class="form-control text-box" rows="8" spellcheck="true"
+                aria-describedby="sourceHelp" placeholder="I love pizza with friends on a sunny beach day"></textarea>
+              <small id="sourceHelp" class="form-text text-muted">
+                Up to 5,000 characters. Common words are matched, punctuation is kept as typed.
+              </small>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center mb-3">
+              <button type="button" id="sampleBtn" class="btn btn-link btn-sm px-0 mr-3">Load sample</button>
+              <button type="button" id="clearBtn" class="btn btn-link btn-sm px-0 text-muted">Clear</button>
+            </div>
+
+            <div id="emojiOptions">
+              <div class="row">
+                <div class="col-sm-7 form-group mb-2">
+                  <label for="density" class="field-label">Emoji density</label>
+                  <select id="density" class="form-control form-control-sm">
+                    <option value="light">Light — accents only</option>
+                    <option value="balanced" selected>Balanced — most key words</option>
+                    <option value="heavy">Heavy — every match</option>
+                  </select>
+                </div>
+                <div class="col-sm-5 form-group mb-2 d-flex align-items-end">
+                  <div class="custom-control custom-checkbox mb-1">
+                    <input type="checkbox" class="custom-control-input" id="keepWords" checked>
+                    <label class="custom-control-label" for="keepWords">Keep the words</label>
+                  </div>
+                </div>
+              </div>
+              <p class="text-muted small mb-0" id="optionsNote">
+                Uncheck “Keep the words” for an emoji-only message.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="result-panel" aria-live="polite">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="field-label mb-0">Result</span>
+                <button type="button" id="copyBtn" class="btn btn-sm btn-outline-brand">Copy</button>
+              </div>
+              <p id="resultText" class="result-text mb-2">Your translation will appear here.</p>
+              <p id="statusLine" class="status-line small mb-0" role="status"></p>
+            </div>
+
+            <div class="stat-grid mt-3">
+              <div class="stat-box">
+                <span class="stat-value" id="statWords">0</span>
+                <span class="stat-label" id="statLabel1">Words in</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value" id="statEmoji">0</span>
+                <span class="stat-label" id="statLabel2">Emoji out</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value" id="statCoverage">0%</span>
+                <span class="stat-label" id="statLabel3">Coverage</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-block mt-4" id="chartBlock">
+          <div class="d-flex justify-content-between align-items-baseline mb-2">
+            <h3 class="h6 font-weight-bold mb-0">Emoji coverage by line</h3>
+            <span class="small text-muted" id="chartHint">Share of words in each line that became emoji</span>
+          </div>
+          <div id="chart" class="chart" role="img" aria-label="Bar chart of emoji coverage per line"></div>
+          <div id="chartEmpty" class="chart-empty small text-muted">Add a few lines of text to see the coverage chart.</div>
+        </div>
+      </div>
+    </section>
+
+    <article class="article">
+      <h2 class="h4 font-weight-bold mb-3">What an emoji translator actually does</h2>
+      <p>
+        An emoji translator is a small piece of software that looks at the words in a
+        sentence and swaps the ones it recognises for a matching pictograph. It is not a
+        language machine and it does not guess your mood. It works from a fixed dictionary:
+        the word <em>pizza</em> maps to 🍕, <em>rain</em> maps to 🌧️, <em>rocket</em> maps
+        to 🚀. Everything else stays exactly as you typed it, which is why the output still
+        reads like your sentence and not like a ransom note.
+      </p>
+      <p>
+        This tool runs that lookup in both directions. In <strong>Text → Emoji</strong> mode
+        it reads your paragraph, matches known words, and places emoji beside them or in
+        place of them depending on the density you choose. In <strong>Emoji → Text</strong>
+        mode it does the reverse pass, reading a run of emoji and writing out the words they
+        stand for — useful when a friend sends a message made almost entirely of pictures.
+      </p>
+
+      <h2 class="h4 font-weight-bold mt-4 mb-3">How the translation works</h2>
+      <p>
+        Your text is split into words and punctuation. Each word is lowercased and stripped
+        of trailing punctuation, then looked up in a dictionary of roughly 250 everyday
+        words — food, animals, weather, travel, feelings, objects and actions. Punctuation
+        and spacing are preserved so the result keeps your original rhythm.
+      </p>
+      <p>
+        Density controls how many matches are used. <strong>Light</strong> keeps about a
+        third of the matches, which suits a professional caption where one emoji does the
+        work of a whole clause. <strong>Balanced</strong> uses most of them and is the right
+        default for social posts. <strong>Heavy</strong> uses every match it finds, giving
+        you the loud, playful style that reads well in a group chat but badly in an email.
+        The choice is deterministic, so the same sentence always produces the same result —
+        no reshuffles while you type.
+      </p>
+      <p>
+        The coverage chart under the tool shows, line by line, what share of your words
+        became emoji. Even bars mean even decoration; one tall bar beside several short
+        ones usually means a single line carried all the concrete nouns.
+      </p>
+
+      <h2 class="h4 font-weight-bold mt-4 mb-3">Where people use it</h2>
+      <ul class="use-list">
+        <li><strong>Social captions.</strong> A short caption with two or three well-placed emoji earns more attention than the same words alone, and the light setting keeps it from looking like spam.</li>
+        <li><strong>Group chats and replies.</strong> Heavy density turns a plain "see you at the beach" into something with the right energy for a friends' thread.</li>
+        <li><strong>Decoding received messages.</strong> Switch to Emoji → Text when a message is a wall of symbols and you need the words behind it.</li>
+        <li><strong>Teaching and accessibility.</strong> Parents, teachers and speech therapists use word-to-emoji pairs to make vocabulary concrete for early readers.</li>
+        <li><strong>Product and UX copy.</strong> Designers test whether an empty state or a toast notification reads clearly with one emoji before committing to it in a design system.</li>
+      </ul>
+
+      <h2 class="h4 font-weight-bold mt-4 mb-3">Practical tips from daily use</h2>
+      <p>
+        Emoji are punctuation, not decoration. One per sentence is usually enough for a
+        caption, two if the sentence has two distinct ideas. Put the emoji where the word
+        sits rather than at the end of the line. Keep the words switched on for anything
+        public — an emoji-only caption is memorable but ambiguous, and screen readers
+        announce the emoji name rather than your intended meaning.
+      </p>
+      <p>
+        Match the emoji to the platform. LinkedIn and email reward restraint, while Discord,
+        TikTok and group chats tolerate much heavier use. Avoid stacking three emoji that
+        mean the same thing; it reads as shouting. Check the tone of the symbol too: 🍑 and
+        🍆 carry slang meanings that do not survive a professional context.
+      </p>
+
+      <h2 class="h4 font-weight-bold mt-4 mb-3">Common mistakes to avoid</h2>
+      <ul class="use-list">
+        <li><strong>Assuming it translates meaning.</strong> The dictionary matches words, so "I could eat a horse" becomes a literal horse. Idioms, sarcasm and negation are not understood.</li>
+        <li><strong>Ignoring how screen readers announce emoji.</strong> Each symbol is read aloud by its official Unicode name, which can turn a friendly line into a confusing one for a blind reader.</li>
+        <li><strong>Over-decorating a headline.</strong> Emoji in an H1 compete with the words for attention and often hurt search snippets, where the symbol is stripped or rendered inconsistently.</li>
+        <li><strong>Assuming every device shows the same picture.</strong> Apple, Google, Samsung and Windows each draw their own version, and a few symbols look distinctly different across platforms.</li>
+      </ul>
+
+      <h2 class="h4 font-weight-bold mt-4 mb-3">Frequently asked questions</h2>
+      <div class="faq">
+        <h3 class="h6 font-weight-bold mb-1">Is this emoji translator free?</h3>
+        <p>Yes. No account, no limit on translations, and no upload — the lookup runs in your browser.</p>
+
+        <h3 class="h6 font-weight-bold mb-1">Does it work on phones?</h3>
+        <p>Yes. The layout stacks into one column on small screens and copying works on iOS and Android.</p>
+
+        <h3 class="h6 font-weight-bold mb-1">Why did some of my words stay as words?</h3>
+        <p>Only words in the dictionary are replaced. Proper nouns, technical terms, brand names and long phrases are left alone on purpose, because a wrong pictograph is worse than no pictograph.</p>
+
+        <h3 class="h6 font-weight-bold mb-1">Can it translate emoji back into text accurately?</h3>
+        <p>It writes the most common word for each symbol it recognises. Emoji are ambiguous by design — 😅 can mean relief, embarrassment or "that was awkward" — so treat the output as a hint.</p>
+
+        <h3 class="h6 font-weight-bold mb-1">What is the character limit?</h3>
+        <p>5,000 characters per translation. Longer text is rejected with a message rather than cut in half.</p>
+
+        <h3 class="h6 font-weight-bold mb-1">Does the emoji count as extra characters in a social post?</h3>
+        <p>Yes. Most platforms count each emoji as one or two characters, and complex emoji built from several code points can count as more.</p>
+      </div>
+
+      <h2 class="h4 font-weight-bold mt-5 mb-3">About the author</h2>
+      <p class="author-note">
+        Written and maintained by the AfreTools editorial team, which builds small,
+        privacy-first browser utilities for writers, marketers and developers. The emoji
+        dictionary behind this page is maintained by hand: words are added only when a
+        symbol is unambiguous enough to help a reader, and every entry is tested against
+        real captions before it ships. If a common word is missing, send it through the
+        footer contact link and it will be reviewed for the next update.
+      </p>
+
+      <p class="text-muted small mb-1">Last updated: 12 December 2026</p>
+      <p class="disclaimer small text-muted mb-0">
+        <strong>Disclaimer:</strong> this translator is provided as-is for informal writing.
+        Emoji render differently across platforms and can be read aloud by assistive
+        technology, so review any message before you send it in a professional or public
+        context. Do not rely on the reverse translation as an exact record of what someone
+        meant.
+      </p>
+    </article>
+
+    <footer class="mt-5 pt-4 border-top small text-muted">
+      <p class="mb-0">Part of the <a href="/">AfreTools</a> collection of free browser tools.</p>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
