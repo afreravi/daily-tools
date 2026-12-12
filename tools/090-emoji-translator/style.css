@@ -200,6 +200,7 @@ a:hover, a:focus { color: var(--brand-deep); }
 }
 
 .chart-track {
+  display: block;
   background: var(--brand-wash);
   border: 1px solid var(--brand-line);
   border-radius: 999px;
@@ -208,6 +209,7 @@ a:hover, a:focus { color: var(--brand-deep); }
 }
 
 .chart-fill {
+  display: block;
   height: 100%;
   width: 0;
   border-radius: 999px;

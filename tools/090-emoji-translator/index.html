@@ -91,15 +91,15 @@
             <div class="stat-grid mt-3">
               <div class="stat-box">
                 <span class="stat-value" id="statWords">0</span>
-                <span class="stat-label">Words in</span>
+                <span class="stat-label" id="statLabel1">Words in</span>
               </div>
               <div class="stat-box">
                 <span class="stat-value" id="statEmoji">0</span>
-                <span class="stat-label">Emoji out</span>
+                <span class="stat-label" id="statLabel2">Emoji out</span>
               </div>
               <div class="stat-box">
                 <span class="stat-value" id="statCoverage">0%</span>
-                <span class="stat-label">Coverage</span>
+                <span class="stat-label" id="statLabel3">Coverage</span>
               </div>
             </div>
           </div>
@@ -131,8 +131,7 @@
         it reads your paragraph, matches known words, and places emoji beside them or in
         place of them depending on the density you choose. In <strong>Emoji → Text</strong>
         mode it does the reverse pass, reading a run of emoji and writing out the words they
-        stand for. The second direction is the one people reach for when a friend sends a
-        message made almost entirely of pictures and they want a plain-English version.
+        stand for — useful when a friend sends a message made almost entirely of pictures.
       </p>
 
       <h2 class="h4 font-weight-bold mt-4 mb-3">How the translation works</h2>
@@ -148,15 +147,13 @@
         work of a whole clause. <strong>Balanced</strong> uses most of them and is the right
         default for social posts. <strong>Heavy</strong> uses every match it finds, giving
         you the loud, playful style that reads well in a group chat but badly in an email.
-        The choice is applied deterministically, so the same sentence with the same setting
-        always produces the same result — no surprise reshuffles while you are still typing.
+        The choice is deterministic, so the same sentence always produces the same result —
+        no reshuffles while you type.
       </p>
       <p>
         The coverage chart under the tool shows, line by line, what share of your words
-        became emoji. A flat row of bars means your text is evenly decorated. One tall bar
-        next to several short ones usually means a single line carried all the concrete
-        nouns — often a sign that the rest of the copy is abstract and could use a sharper
-        example.
+        became emoji. Even bars mean even decoration; one tall bar beside several short
+        ones usually means a single line carried all the concrete nouns.
       </p>
 
       <h2 class="h4 font-weight-bold mt-4 mb-3">Where people use it</h2>
@@ -164,7 +161,7 @@
         <li><strong>Social captions.</strong> A short caption with two or three well-placed emoji earns more attention than the same words alone, and the light setting keeps it from looking like spam.</li>
         <li><strong>Group chats and replies.</strong> Heavy density turns a plain "see you at the beach" into something with the right energy for a friends' thread.</li>
         <li><strong>Decoding received messages.</strong> Switch to Emoji → Text when a message is a wall of symbols and you need the words behind it.</li>
-        <li><strong>Teaching and accessibility.</strong> Parents, teachers and speech therapists use word-to-emoji pairs to make vocabulary concrete for early readers, and to build picture-supported communication boards.</li>
+        <li><strong>Teaching and accessibility.</strong> Parents, teachers and speech therapists use word-to-emoji pairs to make vocabulary concrete for early readers.</li>
         <li><strong>Product and UX copy.</strong> Designers test whether an empty state or a toast notification reads clearly with one emoji before committing to it in a design system.</li>
       </ul>
 
@@ -172,17 +169,15 @@
       <p>
         Emoji are punctuation, not decoration. One per sentence is usually enough for a
         caption, two if the sentence has two distinct ideas. Put the emoji where the word
-        sits rather than at the end of the line; the eye lands on the symbol first and then
-        reads the word it belongs to. Keep the words switched on for anything public — an
-        emoji-only caption is memorable but ambiguous, and screen readers announce the
-        emoji name rather than your intended meaning.
+        sits rather than at the end of the line. Keep the words switched on for anything
+        public — an emoji-only caption is memorable but ambiguous, and screen readers
+        announce the emoji name rather than your intended meaning.
       </p>
       <p>
         Match the emoji to the platform. LinkedIn and email reward restraint, while Discord,
         TikTok and group chats tolerate much heavier use. Avoid stacking three emoji that
-        mean the same thing; it reads as shouting. And check the tone of the symbol itself:
-        🍑, 🍆 and 🌶️ carry slang meanings that will not survive a professional context,
-        even when the literal word is innocent.
+        mean the same thing; it reads as shouting. Check the tone of the symbol too: 🍑 and
+        🍆 carry slang meanings that do not survive a professional context.
       </p>
 
       <h2 class="h4 font-weight-bold mt-4 mb-3">Common mistakes to avoid</h2>
@@ -196,22 +191,22 @@
       <h2 class="h4 font-weight-bold mt-4 mb-3">Frequently asked questions</h2>
       <div class="faq">
         <h3 class="h6 font-weight-bold mb-1">Is this emoji translator free?</h3>
-        <p>Yes. There is no account, no limit on how many translations you run, and no upload — the lookup happens in your browser with JavaScript.</p>
+        <p>Yes. No account, no limit on translations, and no upload — the lookup runs in your browser.</p>
 
         <h3 class="h6 font-weight-bold mb-1">Does it work on phones?</h3>
-        <p>Yes. The layout stacks into a single column on small screens, and copying works with the standard share and paste flow on both iOS and Android.</p>
+        <p>Yes. The layout stacks into one column on small screens and copying works on iOS and Android.</p>
 
         <h3 class="h6 font-weight-bold mb-1">Why did some of my words stay as words?</h3>
         <p>Only words in the dictionary are replaced. Proper nouns, technical terms, brand names and long phrases are left alone on purpose, because a wrong pictograph is worse than no pictograph.</p>
 
         <h3 class="h6 font-weight-bold mb-1">Can it translate emoji back into text accurately?</h3>
-        <p>It writes the most common word for each symbol it recognises. Emoji are ambiguous by design — 😅 can mean relief, embarrassment or "that was awkward" — so treat the output as a hint, not a transcript.</p>
+        <p>It writes the most common word for each symbol it recognises. Emoji are ambiguous by design — 😅 can mean relief, embarrassment or "that was awkward" — so treat the output as a hint.</p>
 
         <h3 class="h6 font-weight-bold mb-1">What is the character limit?</h3>
-        <p>5,000 characters per translation. Longer text is not processed, and the tool tells you so rather than silently cutting your message in half.</p>
+        <p>5,000 characters per translation. Longer text is rejected with a message rather than cut in half.</p>
 
         <h3 class="h6 font-weight-bold mb-1">Does the emoji count as extra characters in a social post?</h3>
-        <p>Yes. Most platforms count each emoji as one or two characters, and complex emoji built from several code points can count as more. Check the counter on the platform you are posting to.</p>
+        <p>Yes. Most platforms count each emoji as one or two characters, and complex emoji built from several code points can count as more.</p>
       </div>
 
       <h2 class="h4 font-weight-bold mt-5 mb-3">About the author</h2>

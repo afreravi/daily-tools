@@ -58,6 +58,10 @@
       REVERSE[symbol] = word;
     }
   });
+  Object.keys(REVERSE).forEach(function (symbol) {
+    var bare = symbol.replace(/\uFE0F/g, '');
+    if (bare !== symbol && !REVERSE[bare]) REVERSE[bare] = REVERSE[symbol];
+  });
 
   var SAMPLES = {
     text: 'Good morning! I love pizza with my friends on a sunny beach day. We will travel by train, drink coffee and take a photo of the ocean before the rain comes.',
@@ -84,6 +88,8 @@
     statWords: document.getElementById('statWords'),
     statEmoji: document.getElementById('statEmoji'),
     statCoverage: document.getElementById('statCoverage'),
+    statLabel1: document.getElementById('statLabel1'),
+    statLabel2: document.getElementById('statLabel2'),
     chart: document.getElementById('chart'),
     chartEmpty: document.getElementById('chartEmpty'),
     chartHint: document.getElementById('chartHint')
@@ -215,11 +221,10 @@
     el.status.classList.toggle('is-error', Boolean(isError));
   }
 
-  function setStats(wordCount, emojiCount) {
-    var coverage = wordCount > 0 ? Math.round((emojiCount / wordCount) * 100) : 0;
-    el.statWords.textContent = String(wordCount);
-    el.statEmoji.textContent = String(emojiCount);
-    el.statCoverage.textContent = Math.min(100, coverage) + '%';
+  function setStats(first, second, coverage) {
+    el.statWords.textContent = String(first);
+    el.statEmoji.textContent = String(second);
+    el.statCoverage.textContent = Math.min(100, coverage || 0) + '%';
   }
 
   function run() {
@@ -230,7 +235,7 @@
     if (source.trim() === '') {
       state.lastResult = '';
       el.result.textContent = 'Your translation will appear here.';
-      setStats(0, 0);
+      setStats(0, 0, 0);
       setStatus('Type or paste some text to begin.');
       return;
     }
@@ -238,7 +243,7 @@
     if (source.length > MAX_CHARS) {
       state.lastResult = '';
       el.result.textContent = 'Text is too long to translate.';
-      setStats(0, 0);
+      setStats(0, 0, 0);
       setStatus('That is ' + source.length.toLocaleString() + ' characters. The limit is ' +
         MAX_CHARS.toLocaleString() + ' — trim it and try again.', true);
       return;
@@ -248,7 +253,8 @@
     if (mode === 'text') {
       out = translateToEmoji(source, el.density.value, el.keepWords.checked);
       el.result.textContent = out.text;
-      setStats(out.wordCount, out.emojiCount);
+      setStats(out.wordCount, out.emojiCount,
+        out.wordCount ? Math.round((out.emojiCount / out.wordCount) * 100) : 0);
       if (out.emojiCount === 0) {
         setStatus('No dictionary words found. Try everyday nouns such as pizza, rain, dog or rocket.');
       } else {
@@ -257,7 +263,8 @@
     } else {
       out = translateToText(source);
       el.result.textContent = out.text || 'Nothing to decode yet.';
-      setStats(countEmoji(source), out.recognised);
+      setStats(out.emojiCount, (out.text.match(/[A-Za-z']+/g) || []).length,
+        out.emojiCount ? Math.round((out.recognised / out.emojiCount) * 100) : 0);
       if (out.recognised === 0) {
         setStatus('No known emoji found in that text. Paste a message made of emoji and try again.');
       } else {
@@ -282,6 +289,8 @@
     el.help.textContent = isText
       ? 'Up to 5,000 characters. Common words are matched, punctuation is kept as typed.'
       : 'Paste emoji and get the words they stand for. Unknown symbols are left in place.';
+    el.statLabel1.textContent = isText ? 'Words in' : 'Emoji in';
+    el.statLabel2.textContent = isText ? 'Emoji out' : 'Words out';
     el.chartHint.textContent = isText
       ? 'Share of words in each line that became emoji'
       : 'Share of emoji in each line that were recognised';

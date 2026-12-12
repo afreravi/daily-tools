@@ -94,7 +94,7 @@
 [done] Vaporwave text generator
 [done] Backwards text generator
 [done] JSON to CSV Converter
-Emoji Translator
+[done] Emoji Translator
 upside down text generator
 random noun Generator
 schema markup generator (type)
