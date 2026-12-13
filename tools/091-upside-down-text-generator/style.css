@@ -392,6 +392,68 @@ a:focus {
   margin: 1rem 0 0;
 }
 
+.legend {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  font-size: .82rem;
+  color: var(--ink-soft);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin-bottom: .3rem;
+}
+
+.dot {
+  width: .6rem;
+  height: .6rem;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.dot-flip {
+  background: var(--purple-600);
+}
+
+.dot-keep {
+  background: var(--purple-100);
+  border: 1px solid var(--purple-300);
+}
+
+.map-strip {
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  padding-top: .9rem;
+}
+
+.map-title {
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--purple-700);
+  margin: 0 0 .45rem;
+}
+
+.map-pairs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 0;
+}
+
+.map-pairs span {
+  font-size: .92rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: .1rem .45rem;
+  color: var(--purple-800);
+}
+
 /* Article */
 .content {
   padding: 1rem 0 3rem;

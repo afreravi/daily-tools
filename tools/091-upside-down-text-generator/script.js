@@ -65,7 +65,7 @@
 
       if (mode === 'reverse') {
         out.push(ch);
-        if (/\s/.test(ch)) { kept += 1; } else { flipped += 1; }
+        flipped += 1;
         continue;
       }
 
