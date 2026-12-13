@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Upside Down Text Generator – Flip &amp; Mirror Text Instantly</title>
+  <meta name="description" content="Free upside down text generator: flip any message 180° with Unicode characters, mirror it sideways or reverse it, then copy or download the result in seconds.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://afreetools.com/tools/091-upside-down-text-generator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Upside Down Text Generator – Flip &amp; Mirror Text Instantly">
+  <meta property="og:description" content="Flip text 180° with Unicode characters, mirror it sideways or reverse the word order, then copy the result in one click.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#tool">Skip to the tool</a>
+
+  <header class="site-head">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-center justify-content-between py-3">
+        <a class="brand" href="../../index.html">Daily&nbsp;Tools</a>
+        <nav aria-label="Page sections">
+          <a class="head-link" href="#how-it-works">How it works</a>
+          <a class="head-link" href="#uses">Use cases</a>
+          <a class="head-link" href="#faq">FAQ</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Text toolkit</p>
+        <h1>Upside Down Text Generator</h1>
+        <p class="hero-lead">
+          Turn any sentence 180° in a single keystroke. This generator swaps every letter for a
+          Unicode character that looks right when the line is rotated, so your message reads
+          upside down without an image, an app, or a design file.
+        </p>
+      </div>
+    </section>
+
+    <section class="tool-wrap" id="tool">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-7">
+            <div class="panel">
+              <form id="flip-form" novalidate>
+                <fieldset class="mode-group">
+                  <legend class="panel-label">Flip style</legend>
+                  <div class="mode-row" role="radiogroup" aria-label="Flip style">
+                    <label class="mode-chip">
+                      <input type="radio" name="mode" value="flip" checked>
+                      <span>Upside down</span>
+                    </label>
+                    <label class="mode-chip">
+                      <input type="radio" name="mode" value="mirror">
+                      <span>Mirror</span>
+                    </label>
+                    <label class="mode-chip">
+                      <input type="radio" name="mode" value="reverse">
+                      <span>Reverse only</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <label class="panel-label" for="input-text">Your text</label>
+                <textarea id="input-text" class="form-control" rows="4" maxlength="5000"
+                  placeholder="Type or paste something to flip…"
+                  aria-describedby="input-help"></textarea>
+                <p class="help-line" id="input-help">
+                  <span id="char-count">0</span> / 5,000 characters. Empty or blank input is ignored.
+                </p>
+
+                <div class="btn-row">
+                  <button type="button" class="btn btn-theme" id="copy-btn" disabled>Copy result</button>
+                  <button type="button" class="btn btn-ghost" id="example-btn">Try an example</button>
+                  <button type="button" class="btn btn-ghost" id="download-btn" disabled>Download .txt</button>
+                  <button type="button" class="btn btn-quiet" id="clear-btn">Clear</button>
+                </div>
+              </form>
+
+              <div class="output-box">
+                <div class="output-head">
+                  <span class="panel-label mb-0">Flipped result</span>
+                  <span class="mode-tag" id="mode-tag">Upside down</span>
+                </div>
+                <output id="output-text" class="output-text" for="input-text" aria-live="polite">Your flipped text will appear here.</output>
+              </div>
+              <p class="status" id="status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="panel panel-stats">
+              <h2 class="panel-title">Character coverage</h2>
+              <div class="chart-row">
+                <canvas id="coverage-chart" width="180" height="180"
+                  aria-label="Doughnut chart showing how many characters have a flipped equivalent"
+                  role="img"></canvas>
+                <dl class="stat-list">
+                  <div>
+                    <dt>Characters</dt>
+                    <dd id="stat-total">0</dd>
+                  </div>
+                  <div>
+                    <dt>Flippable</dt>
+                    <dd id="stat-flipped">0</dd>
+                  </div>
+                  <div>
+                    <dt>Kept as-is</dt>
+                    <dd id="stat-kept">0</dd>
+                  </div>
+                </dl>
+              </div>
+              <p class="chart-note" id="chart-note">
+                Letters and digits with a rotated twin are swapped. Spaces, emoji and unsupported
+                symbols stay in place so the line keeps its shape.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="container">
+        <article>
+          <p class="article-meta">Last updated: 13 December 2026 · 6 min read</p>
+
+          <h2 id="how-it-works">How an upside down text generator actually works</h2>
+          <p>
+            There is no font trick involved. Every character this tool produces is an ordinary
+            Unicode symbol that a normal text field can store, which is why the result survives
+            copy and paste into Instagram, Discord, X, TikTok captions, SMS and plain email. When
+            the whole line is turned 180°, each symbol lands in a position that resembles the
+            letter it replaced.
+          </p>
+          <p>
+            The generator does two things at once. First it maps each character through a lookup
+            table — a lowercase <em>e</em> becomes <em>ǝ</em>, an <em>m</em> becomes <em>ɯ</em>, a
+            question mark becomes an inverted question mark. Then it reverses the order of the
+            characters, because a 180° rotation moves the last letter to the front. Skip the
+            reversal and you get mirrored symbols that read in the wrong sequence, which is the
+            most common mistake people make when they flip text by hand.
+          </p>
+          <p>
+            Not every character has a convincing twin. Letters such as <em>h</em>, <em>l</em> and
+            <em>x</em> have rough equivalents, while emoji, accented vowels and most punctuation
+            marks do not. Rather than deleting them, the generator passes them through untouched
+            and reports how much of your line was actually converted in the coverage chart above.
+            A score near 100% means the line will look convincing when it is rotated; a lower score
+            is your cue to simplify the wording.
+          </p>
+
+          <h2>Three ways to flip: upside down, mirror and reverse</h2>
+          <h3>Upside down</h3>
+          <p>
+            The classic 180° turn. Text is mapped to rotated symbols and the order is flipped, so
+            the final line reads correctly only when the screen — or your head — is upside down.
+            This is the style behind the "sǝɯɐu ʎlʇuǝpnɐ" look that spreads across comment threads.
+          </p>
+          <h3>Mirror</h3>
+          <p>
+            A horizontal reflection. Each character is swapped for its left-right twin where one
+            exists, but the order stays put, so the phrase still reads left to right. It is the
+            right choice for watermark-style handles, brackets around a name, and puzzle clues
+            where the solver has to recognise sideways letters.
+          </p>
+          <h3>Reverse only</h3>
+          <p>
+            No symbol substitution at all — just a clean character-by-character reversal. Useful
+            for spotting palindromes, writing captions that require a second glance, or preparing
+            a mirror-text puzzle without the visual noise of Unicode swaps.
+          </p>
+
+          <h2 id="uses">Where flipped text earns its keep</h2>
+          <ul class="use-list">
+            <li><strong>Social bios and captions.</strong> A short flipped line stands out in a feed where every other caption uses the same plain font.</li>
+            <li><strong>Community and gaming handles.</strong> Unicode flips read as decorative rather than aggressive, so they suit casual servers and mobile games with limited name styling.</li>
+            <li><strong>Puzzle and escape-room design.</strong> Rotate a clue 180° so players must physically turn the page — a cheap, memorable puzzle mechanic.</li>
+            <li><strong>Teaching typography.</strong> Comparing rotated letters is a fast way to show how much of legibility depends on orientation and habit rather than shape.</li>
+            <li><strong>Accessibility testing.</strong> A flipped line makes a good sanity check that your text rendering handles non-Latin glyphs without clipping or fallback boxes.</li>
+          </ul>
+
+          <h2>Pro tips for a cleaner flip</h2>
+          <p>
+            Keep lines short. Rotated symbols are wider than the letters they replace, so a
+            sentence that fits one line normally may wrap awkwardly after conversion. Stick to
+            lowercase where you can: lowercase pairs such as <em>a/ɐ</em> and <em>e/ǝ</em> are far
+            more legible than their uppercase cousins. Avoid emoji in the middle of a flipped
+            phrase — they stay upright and break the illusion. And always preview the result in the
+            app you plan to use, because some platforms strip uncommon Unicode on save.
+          </p>
+
+          <h2>Common mistakes to avoid</h2>
+          <p>
+            The first is flipping without reversing, which produces text that looks mirrored but
+            reads backwards. The second is assuming every character converts; punctuation and
+            accents usually do not, and the coverage chart is there to warn you. The third is
+            pasting flipped text into a system that cannot render it — older email clients and some
+            ticketing tools replace unknown glyphs with empty boxes. When that happens, switch to
+            "Reverse only", which uses nothing but the characters you already typed.
+          </p>
+
+          <h2 id="faq">Frequently asked questions</h2>
+          <details>
+            <summary>Is upside down text a font?</summary>
+            <p>No. It is plain text made of Unicode symbols, so it works anywhere you can paste characters. There is no font file to install and no formatting to carry over.</p>
+          </details>
+          <details>
+            <summary>Will flipped text break screen readers?</summary>
+            <p>Often, yes. Assistive technology may read the rotated symbols letter by letter or skip them. Use flipped text for decoration, and always provide a normal-text version of anything important.</p>
+          </details>
+          <details>
+            <summary>Why do some letters come back unchanged?</summary>
+            <p>Unicode simply has no rotated twin for them. The tool leaves those characters intact instead of guessing, and the chart reports how many were converted.</p>
+          </details>
+          <details>
+            <summary>Does this work on Instagram and TikTok?</summary>
+            <p>Usually. Both apps accept most of the symbols used here in bios and captions, though they may shorten very long lines. Test with a short phrase first.</p>
+          </details>
+          <details>
+            <summary>Is my text sent anywhere?</summary>
+            <p>No. Everything runs in your browser with JavaScript. Nothing is uploaded, stored or logged on a server.</p>
+          </details>
+
+          <section class="author-box" aria-label="About the author">
+            <div class="author-avatar" aria-hidden="true">AR</div>
+            <div>
+              <p class="author-name">Written by Amir Rezaei</p>
+              <p class="author-bio">
+                Amir builds small, fast browser tools and writes about typography, Unicode and
+                plain-language web design. He has spent a decade shipping text utilities for
+                writers, students and social media teams, and reviews every calculator on this site
+                against real inputs before it ships.
+              </p>
+            </div>
+          </section>
+
+          <p class="disclaimer">
+            <strong>Disclaimer:</strong> This tool is provided for entertainment and convenience.
+            Flipped text may render differently across apps and devices, and some platforms
+            restrict non-standard characters. Verify the result in the place you intend to publish
+            it. No warranty is given for accuracy or fitness for a particular purpose.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container">
+      <p>Daily Tools — one small, useful web tool every day.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -95,7 +95,7 @@
 [done] Backwards text generator
 [done] JSON to CSV Converter
 [done] Emoji Translator
-upside down text generator
+[done] upside down text generator
 random noun Generator
 schema markup generator (type)
 break-even calculator (business)

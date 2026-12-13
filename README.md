@@ -128,3 +128,4 @@ Full build rules live in [GUIDELINES.md](GUIDELINES.md): Bootstrap 4.6, light th
 | 088 | backwards-text-generator | Free backwards text generator - reverse a line, mirror letters into Unicode twins, or flip word order, with a live coverage chart and one-click copy. |
 | 089 | json-to-csv-converter | Free JSON to CSV converter: paste JSON, flatten nested keys into dotted columns, choose a delimiter and download or copy a spreadsheet-ready CSV. |
 | 090 | emoji-translator | Free emoji translator: turn text into emoji at light, balanced or heavy density, then decode emoji messages back into plain words with a live coverage chart. |
+| 091 | upside-down-text-generator | Free upside down text generator: flip text 180° with Unicode characters, mirror it sideways or reverse it, with a live coverage chart and one-click copy. |
