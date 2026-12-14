@@ -117,12 +117,12 @@
     messageEl.classList.toggle("is-error", Boolean(isError));
   }
 
-  function renderWords(items) {
+  function renderWords(items, emptyText) {
     listEl.innerHTML = "";
     if (!items.length) {
       var note = document.createElement("li");
       note.className = "empty-note";
-      note.textContent = "No nouns match these filters. Try another category, length or letter.";
+      note.textContent = emptyText || "No nouns match these filters. Try another category, length or letter.";
       listEl.appendChild(note);
       return;
     }
@@ -177,6 +177,13 @@
   }
 
   function renderCharts(items) {
+    if (!items.length) {
+      categoryChart.innerHTML = "<p class=\"empty-note mb-0\">Nothing to chart yet.</p>";
+      lengthChart.innerHTML = "";
+      chartSummary.textContent = "Generate a few nouns to see the category and length charts.";
+      return;
+    }
+
     var categoryCounts = {};
     var lengthCounts = { short: 0, medium: 0, long: 0 };
 
@@ -195,11 +202,6 @@
       { label: "Medium (6\u20138)", count: lengthCounts.medium },
       { label: "Long (9+)", count: lengthCounts.long }
     ], items.length);
-
-    if (!items.length) {
-      chartSummary.textContent = "Generate a few nouns to see the category and length charts.";
-      return;
-    }
 
     var average = items.reduce(function (sum, item) { return sum + item.word.length; }, 0) / items.length;
     chartSummary.textContent =
@@ -225,7 +227,7 @@
     if (count.error) {
       setMessage(count.error, true);
       currentWords = [];
-      renderWords([]);
+      renderWords([], "Fix the number above to draw nouns.");
       renderCharts([]);
       return;
     }
@@ -234,7 +236,7 @@
     if (!pool.length) {
       setMessage("No nouns match these filters. Try another category, length or letter.", true);
       currentWords = [];
-      renderWords([]);
+      renderWords([], "No nouns match these filters. Widen the category, length or letter.");
       renderCharts([]);
       return;
     }
