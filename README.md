@@ -130,3 +130,4 @@ Full build rules live in [GUIDELINES.md](GUIDELINES.md): Bootstrap 4.6, light th
 | 090 | emoji-translator | Free emoji translator: turn text into emoji at light, balanced or heavy density, then decode emoji messages back into plain words with a live coverage chart. |
 | 091 | upside-down-text-generator | Free upside down text generator: flip text 180° with Unicode characters, mirror it sideways or reverse it, with a live coverage chart and one-click copy. |
 | 092 | random-noun-generator | Free random noun generator: draw 1–20 nouns from ten themed lists, filter by category, length or first letter, and copy or download the set. |
+| 093 | schema-markup-generator | Free schema markup generator: pick a schema type, fill the fields and copy clean JSON-LD structured data for articles, FAQs, products, events and businesses. |
