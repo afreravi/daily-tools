@@ -97,7 +97,7 @@
 [done] Emoji Translator
 [done] upside down text generator
 [done] random noun Generator
-schema markup generator (type)
+[done] schema markup generator
 break-even calculator (business)
 self-employed tax calculator (state)
 1099 tax calculator
