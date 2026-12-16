@@ -152,8 +152,9 @@
   function renderTable(data) {
     var steps = [0, 0.5, 0.75, 1, 1.25, 1.5, 2];
     var rows = steps.map(function (factor) {
-      var units = Math.round(data.breakEvenUnits * factor);
-      return units;
+      return factor === 1
+        ? Math.ceil(data.breakEvenUnits)
+        : Math.round(data.breakEvenUnits * factor);
     });
     if (data.expected !== null) {
       rows.push(Math.round(data.expected));
