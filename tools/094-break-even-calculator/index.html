@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Break-Even Calculator – Units, Revenue and Profit Chart</title>
+  <meta name="description" content="Free break-even calculator for business: enter fixed costs, unit price and variable cost to see break-even units, sales revenue, contribution margin and a profit chart.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://afreetools.com/tools/094-break-even-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Break-Even Calculator – Units, Revenue and Profit Chart">
+  <meta property="og:description" content="Work out the break-even point in units and sales, see contribution margin and margin of safety, and watch the revenue and cost lines cross on a live chart.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+  <header class="site-head">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-center justify-content-between py-3">
+        <a class="brand" href="../../index.html">Daily&nbsp;Tools</a>
+        <nav aria-label="Page sections" class="head-nav">
+          <a class="head-link" href="#how-it-works">How it works</a>
+          <a class="head-link" href="#example">Worked example</a>
+          <a class="head-link" href="#faq">FAQ</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Business calculators</p>
+        <h1>Break-Even Calculator</h1>
+        <p class="lede">
+          Every product has a moment where sales finally cover the bills. This calculator finds
+          that point in units and in revenue, then draws the revenue and cost lines so you can see
+          exactly where profit starts.
+        </p>
+      </div>
+    </section>
+
+    <section class="tool-section" id="calculator">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5">
+            <div class="tool-card">
+              <h2 class="card-title">Your numbers</h2>
+              <form id="be-form" novalidate>
+                <div class="form-group">
+                  <label for="fixed-costs">Fixed costs per period</label>
+                  <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text">$</span></div>
+                    <input type="number" class="form-control" id="fixed-costs" value="12000" min="0" step="any" inputmode="decimal" aria-describedby="fixed-help">
+                  </div>
+                  <small id="fixed-help" class="form-text">Rent, salaries, insurance, software — costs that do not move with volume.</small>
+                </div>
+
+                <div class="form-group">
+                  <label for="unit-price">Price per unit</label>
+                  <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text">$</span></div>
+                    <input type="number" class="form-control" id="unit-price" value="45" min="0" step="any" inputmode="decimal" aria-describedby="price-help">
+                  </div>
+                  <small id="price-help" class="form-text">What one unit sells for, before discounts.</small>
+                </div>
+
+                <div class="form-group">
+                  <label for="unit-variable">Variable cost per unit</label>
+                  <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text">$</span></div>
+                    <input type="number" class="form-control" id="unit-variable" value="18" min="0" step="any" inputmode="decimal" aria-describedby="variable-help">
+                  </div>
+                  <small id="variable-help" class="form-text">Materials, packaging, payment fees, shipping — costs that rise with each sale.</small>
+                </div>
+
+                <div class="form-group">
+                  <label for="expected-units">Expected units sold <span class="optional">(optional)</span></label>
+                  <input type="number" class="form-control" id="expected-units" value="800" min="0" step="any" inputmode="decimal" aria-describedby="expected-help">
+                  <small id="expected-help" class="form-text">Used for margin of safety and forecast profit.</small>
+                </div>
+
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary">Calculate break-even</button>
+                  <button type="button" class="btn btn-outline-secondary" id="reset-btn">Reset</button>
+                </div>
+              </form>
+              <p class="error-msg" id="error-msg" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="results" id="results" aria-live="polite">
+              <div class="kpi-grid">
+                <div class="kpi kpi-primary">
+                  <span class="kpi-label">Break-even units</span>
+                  <span class="kpi-value" id="be-units">—</span>
+                  <span class="kpi-note" id="be-units-note">units per period</span>
+                </div>
+                <div class="kpi">
+                  <span class="kpi-label">Break-even revenue</span>
+                  <span class="kpi-value" id="be-revenue">—</span>
+                  <span class="kpi-note">sales needed to reach $0 profit</span>
+                </div>
+                <div class="kpi">
+                  <span class="kpi-label">Contribution per unit</span>
+                  <span class="kpi-value" id="contribution">—</span>
+                  <span class="kpi-note">each sale pays down fixed costs</span>
+                </div>
+                <div class="kpi">
+                  <span class="kpi-label">Contribution margin</span>
+                  <span class="kpi-value" id="cm-ratio">—</span>
+                  <span class="kpi-note">share of each sale left after variable costs</span>
+                </div>
+                <div class="kpi">
+                  <span class="kpi-label">Profit at expected volume</span>
+                  <span class="kpi-value" id="forecast-profit">—</span>
+                  <span class="kpi-note" id="forecast-note">at your expected units</span>
+                </div>
+                <div class="kpi">
+                  <span class="kpi-label">Margin of safety</span>
+                  <span class="kpi-value" id="safety">—</span>
+                  <span class="kpi-note" id="safety-note">sales cushion before losses</span>
+                </div>
+              </div>
+
+              <figure class="chart-figure">
+                <figcaption class="chart-caption">
+                  Revenue vs. total cost — the crossing point is break-even
+                </figcaption>
+                <canvas id="be-chart" width="720" height="360" role="img" aria-label="Chart of revenue and total cost against units sold, crossing at the break-even point"></canvas>
+                <p class="chart-legend">
+                  <span class="legend-item"><span class="swatch swatch-revenue"></span>Revenue</span>
+                  <span class="legend-item"><span class="swatch swatch-cost"></span>Total cost</span>
+                  <span class="legend-item"><span class="swatch swatch-fixed"></span>Fixed cost</span>
+                  <span class="legend-item"><span class="swatch swatch-point"></span>Break-even point</span>
+                </p>
+              </figure>
+
+              <div class="table-wrap">
+                <h2 class="table-title">Profit at a range of sales volumes</h2>
+                <div class="table-responsive">
+                  <table class="table table-sm volume-table">
+                    <caption class="sr-only">Profit or loss at several sales volumes around the break-even point</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Units sold</th>
+                        <th scope="col">Revenue</th>
+                        <th scope="col">Total cost</th>
+                        <th scope="col">Profit / loss</th>
+                      </tr>
+                    </thead>
+                    <tbody id="volume-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-section" id="how-it-works">
+      <div class="container article">
+        <h2>How the break-even calculator works</h2>
+        <p>
+          Break-even is the sales volume where total revenue equals total cost. Below it you lose
+          money, above it you earn. The calculator splits your costs into two groups and does the
+          arithmetic in three steps.
+        </p>
+        <p>
+          First it works out the <strong>contribution per unit</strong>: the selling price minus the
+          variable cost of one unit. That leftover money is what each sale contributes toward
+          fixed costs. Second, it divides your fixed costs by that contribution to get the
+          <strong>break-even point in units</strong>. Third, it multiplies the unit figure by your
+          price to express the same point as <strong>break-even sales revenue</strong>.
+        </p>
+        <div class="formula-box">
+          <p class="formula">Break-even units = Fixed costs ÷ (Price per unit − Variable cost per unit)</p>
+          <p class="formula">Break-even revenue = Break-even units × Price per unit</p>
+        </div>
+        <p>
+          If you enter an expected sales volume, you also get two forward-looking numbers. The
+          <strong>profit at expected volume</strong> shows what the period looks like if that
+          forecast holds. The <strong>margin of safety</strong> is the gap between expected sales
+          and break-even sales, shown in units and as a percentage — the cushion you have before
+          the business starts losing money.
+        </p>
+
+        <h2 id="example">A worked example</h2>
+        <p>
+          Suppose a small ceramics studio sells mugs at $45 each. Clay, glaze, packaging and
+          payment fees come to $18 per mug, and fixed costs — studio rent, insurance, a part-time
+          helper — run $12,000 a month.
+        </p>
+        <p>
+          Contribution per unit is $45 − $18 = $27. Dividing $12,000 by $27 gives 444.44, so the
+          studio must sell 445 mugs to break even, which is $20,025 of revenue. If the studio
+          expects to sell 800 mugs, profit lands near $9,600 and the margin of safety is 355 units,
+          roughly 44% of forecast sales. A 44% cushion is comfortable for a seasonal business; a
+          cushion under 10% is a warning that a slow month will wipe out the year.
+        </p>
+
+        <h2>When a break-even calculation pays for itself</h2>
+        <p>
+          The number is most useful at three moments. The first is pricing: run the calculation at
+          two or three price points and watch how the required volume moves. The second is a new
+          product or a new location, where you need to know how much demand must exist before the
+          idea is viable. The third is a cost change — a rent increase, a supplier price rise, a
+          switch to a cheaper fulfillment partner — where break-even tells you how many extra sales
+          the change demands.
+        </p>
+        <p>
+          Service businesses use it too. For a consultancy, the "unit" can be a billable hour: fixed
+          costs of $30,000 a month, a $150 rate and $10 of direct cost per hour give a break-even of
+          about 215 billable hours. Comparing that with real capacity instantly shows whether the
+          team can carry the overhead.
+        </p>
+
+        <h2>Tips for numbers you can trust</h2>
+        <ul class="tips-list">
+          <li><strong>Use one period consistently.</strong> If fixed costs are monthly, your answer is monthly units. Mixing an annual rent figure with a monthly price is the most common error.</li>
+          <li><strong>Keep variable costs honest.</strong> Include payment processing, shipping, returns and marketplace commissions — they scale with each sale even if they never appear on a supplier invoice.</li>
+          <li><strong>Treat the answer as a floor, not a target.</strong> Break-even means zero profit. Most owners aim for a margin of safety of at least 20–30% above the break-even volume.</li>
+          <li><strong>Re-run it when inputs move.</strong> A 10% supplier increase can shift the break-even volume by far more than 10%, especially in low-margin products.</li>
+        </ul>
+
+        <h2>Common mistakes</h2>
+        <p>
+          The first mistake is counting a step cost as variable. Hiring a second shift is fixed
+          within a volume range, so put it in fixed costs until you cross the range where it
+          changes. The second is ignoring that prices and costs are not constant: bulk discounts
+          lower your variable cost, while rush shipping raises it. The third is forgetting capacity —
+          a break-even of 4,000 units is useless if your equipment tops out at 2,500.
+        </p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>What is a break-even point in simple terms?</summary>
+            <p>It is the sales volume where the money coming in exactly matches the money going out. At that point profit is zero; every additional sale adds profit, and every sale below it adds to the loss.</p>
+          </details>
+          <details>
+            <summary>Is break-even the same as payback period?</summary>
+            <p>No. Break-even is a per-period volume or revenue figure. Payback period measures how long an investment takes to return its initial cash outlay. They are often used together when evaluating equipment or a new store.</p>
+          </details>
+          <details>
+            <summary>What is a good contribution margin?</summary>
+            <p>It depends on the industry. Software and digital products often exceed 70%, retail sits near 30–50%, and grocery can be under 25%. What matters more is whether your contribution covers fixed costs at a realistic volume.</p>
+          </details>
+          <details>
+            <summary>Can break-even be calculated for a service business?</summary>
+            <p>Yes. Choose a sensible unit — a billable hour, a project, a client retainer — then keep fixed costs (salaries, rent, software) separate from the direct cost of delivering one unit.</p>
+          </details>
+          <details>
+            <summary>Why does the calculator say variable cost must be below the price?</summary>
+            <p>If each unit costs more to make than it sells for, no volume can ever cover fixed costs. The business loses more with every sale, so there is no break-even point until pricing or costs change.</p>
+          </details>
+        </div>
+
+        <div class="author-box">
+          <div class="author-mark" aria-hidden="true">AR</div>
+          <div>
+            <p class="author-name">Written by the AfreTools editorial team</p>
+            <p class="author-bio">
+              We build free calculators for small-business owners, freelancers and finance
+              students. Every formula on this page follows standard cost-volume-profit accounting
+              and is checked against a spreadsheet before publication. Spotted an error or want a
+              feature? Tell us and we will fix it.
+            </p>
+            <p class="updated">Last updated: 16 December 2026</p>
+          </div>
+        </div>
+
+        <p class="disclaimer">
+          <strong>Disclaimer:</strong> This break-even calculator provides estimates for planning
+          and educational purposes only. It is not financial, tax or investment advice. Real
+          results depend on demand, pricing changes, seasonality and costs that behave differently
+          from a simple model. Confirm important decisions with a qualified accountant.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container">
+      <p>Daily Tools — one free browser tool every day. No sign-up, no tracking, nothing leaves your browser.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
