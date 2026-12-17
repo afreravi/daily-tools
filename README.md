@@ -132,3 +132,4 @@ Full build rules live in [GUIDELINES.md](GUIDELINES.md): Bootstrap 4.6, light th
 | 092 | random-noun-generator | Free random noun generator: draw 1–20 nouns from ten themed lists, filter by category, length or first letter, and copy or download the set. |
 | 093 | schema-markup-generator | Free schema markup generator: pick a schema type, fill the fields and copy clean JSON-LD structured data for articles, FAQs, products, events and businesses. |
 | 094 | break-even-calculator | Free break-even calculator for business: get break-even units and revenue, contribution margin, margin of safety and a live revenue-vs-cost chart. |
+| 095 | self-employed-tax-calculator | Free self-employment tax calculator by state: estimate SE tax, federal and state income tax on 1099 profit, then see take-home pay and quarterly payments. |
