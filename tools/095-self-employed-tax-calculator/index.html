@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Self-Employment Tax Calculator by State (2026 Estimate)</title>
+  <meta name="description" content="Estimate self-employment tax, federal income tax and state tax on your 1099 profit, then see your real take-home pay and quarterly payment by state.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://afreetools.com/tools/095-self-employed-tax-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Self-Employment Tax Calculator by State (2026 Estimate)">
+  <meta property="og:description" content="Turn a 1099 profit figure into self-employment tax, federal income tax, state tax and a quarterly payment you can actually plan around.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+  <header class="site-head">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-center justify-content-between py-3">
+        <a class="brand" href="../../index.html">Daily&nbsp;Tools</a>
+        <nav aria-label="Page sections" class="head-nav">
+          <a class="head-link" href="#how-it-works">How it works</a>
+          <a class="head-link" href="#example">Worked example</a>
+          <a class="head-link" href="#faq">FAQ</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Freelance &amp; 1099 taxes</p>
+        <h1>Self-Employment Tax Calculator</h1>
+        <p class="lede">
+          A 1099 invoice looks like income. It is not. This calculator takes your net profit,
+          works out the self-employment tax, the federal income tax and an approximate state bill,
+          then shows the number that actually reaches your bank account.
+        </p>
+      </div>
+    </section>
+
+    <section class="tool-section" id="calculator">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5">
+            <div class="tool-card">
+              <h2 class="card-title">Your year in numbers</h2>
+              <form id="tax-form" novalidate>
+                <div class="form-group">
+                  <label for="profit">Net self-employment profit (annual)</label>
+                  <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text">$</span></div>
+                    <input type="number" class="form-control" id="profit" value="85000" min="0" max="10000000" step="any" inputmode="decimal" aria-describedby="profit-help">
+                  </div>
+                  <small id="profit-help" class="form-text">Gross 1099 income minus ordinary business expenses. Not your gross revenue.</small>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group col-sm-6">
+                    <label for="status">Filing status</label>
+                    <select class="form-control" id="status">
+                      <option value="single" selected>Single</option>
+                      <option value="married">Married filing jointly</option>
+                      <option value="hoh">Head of household</option>
+                    </select>
+                  </div>
+                  <div class="form-group col-sm-6">
+                    <label for="state">State</label>
+                    <select class="form-control" id="state"></select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="state-rate">State rate used <span class="unit">(%)</span></label>
+                  <input type="number" class="form-control" id="state-rate" value="4.4" min="0" max="20" step="0.01" inputmode="decimal" aria-describedby="state-help">
+                  <small id="state-help" class="form-text">Pre-filled with an approximate rate for the state you picked. Replace it with your own effective rate if you know it.</small>
+                </div>
+
+                <div class="form-group">
+                  <label for="w2">W-2 wages already taxed for Social Security <span class="unit">(optional)</span></label>
+                  <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text">$</span></div>
+                    <input type="number" class="form-control" id="w2" value="0" min="0" max="10000000" step="any" inputmode="decimal" aria-describedby="w2-help">
+                  </div>
+                  <small id="w2-help" class="form-text">Have a day job too? Enter that salary so the Social Security cap is applied correctly.</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block calc-btn">Calculate my tax</button>
+                <p class="error-msg" id="error" role="alert" hidden></p>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="receipt" aria-live="polite">
+              <div class="receipt-head">
+                <span class="receipt-label">Estimated take-home</span>
+                <p class="receipt-big" id="take-home">$0</p>
+                <p class="receipt-sub" id="take-home-sub">Enter a profit figure to begin.</p>
+              </div>
+
+              <dl class="ledger" id="ledger">
+                <div class="ledger-row">
+                  <dt>Net earnings subject to SE tax <span class="hint">profit × 92.35%</span></dt>
+                  <dd id="net-earnings">$0</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt>Self-employment tax <span class="hint">15.3% + surtax</span></dt>
+                  <dd id="se-tax">$0</dd>
+                </div>
+                <div class="ledger-row sub">
+                  <dt>— Social Security part</dt>
+                  <dd id="ss-part">$0</dd>
+                </div>
+                <div class="ledger-row sub">
+                  <dt>— Medicare part</dt>
+                  <dd id="medicare-part">$0</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt>Federal income tax <span class="hint">after deductions</span></dt>
+                  <dd id="fed-tax">$0</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt>State income tax <span class="hint" id="state-note">estimated</span></dt>
+                  <dd id="state-tax">$0</dd>
+                </div>
+                <div class="ledger-row total">
+                  <dt>Total tax bill</dt>
+                  <dd id="total-tax">$0</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt>Effective total rate</dt>
+                  <dd id="eff-rate">0%</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt>Set aside per quarter <span class="hint">for estimated payments</span></dt>
+                  <dd id="quarterly">$0</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt>Keep per month</dt>
+                  <dd id="monthly">$0</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        <div class="row chart-row">
+          <div class="col-lg-6">
+            <div class="chart-card">
+              <h2 class="chart-title">Where the money goes</h2>
+              <canvas id="split-chart" width="520" height="240" role="img" aria-label="Stacked bar showing how your profit splits between take-home pay and each tax"></canvas>
+              <ul class="legend" id="split-legend"></ul>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="chart-card">
+              <h2 class="chart-title">Take-home as profit changes</h2>
+              <canvas id="curve-chart" width="520" height="240" role="img" aria-label="Line chart of take-home pay across a range of profit levels"></canvas>
+              <p class="chart-note">The line bends because each extra dollar of profit is taxed at your top bracket plus 15.3% self-employment tax.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="article" id="how-it-works">
+      <div class="container article-wrap">
+        <p class="updated">Last updated: 17 December 2026 · Reviewed against IRS Schedule SE and 2026 bracket guidance</p>
+
+        <h2>Why a 1099 feels bigger than it is</h2>
+        <p>
+          When you work for an employer, half of your Social Security and Medicare bill is paid
+          quietly on your behalf. When you work for yourself, nobody picks up that half. The same
+          15.3% contribution is yours in full, and it arrives on top of ordinary income tax. That is
+          the whole idea behind self-employment tax, and it is the reason a freelancer charging the
+          same day rate as a salaried peer still ends the year with less.
+        </p>
+        <p>
+          This self-employment tax calculator is built for the moment you finish your books and want
+          one honest answer: after federal tax, after state tax, after the Social Security and
+          Medicare contribution, what is left? Fill in your net profit, pick a state, and the tool
+          returns a take-home figure, an effective rate and a quarterly amount you can move to a
+          savings account before the IRS asks for it.
+        </p>
+
+        <h2>How the calculation works</h2>
+        <p>
+          The IRS does not charge self-employment tax on every dollar of profit. It first multiplies
+          your net earnings by 92.35%, a step that mirrors the employer half of payroll tax. That
+          adjusted figure is taxed at 12.4% for Social Security up to the annual wage base ($184,500
+          for 2026) and 2.9% for Medicare with no ceiling. Earn above $200,000 as a single filer, or
+          $250,000 jointly, and an extra 0.9% Medicare surtax applies to the excess.
+        </p>
+        <p>
+          Two deductions soften the blow. You may subtract half of your self-employment tax from
+          gross income, and most sole proprietors also claim the qualified business income deduction,
+          roughly 20% of profit after that first deduction. The calculator applies both, then runs the
+          remainder through the 2026 federal brackets for your filing status, takes the standard
+          deduction, and finally adds an approximate state income tax.
+        </p>
+
+        <h2>What the state selector changes</h2>
+        <p>
+          State income tax is where two identical freelancers can end up thousands of dollars apart.
+          Nine states levy no personal income tax at all, so a consultant in Austin keeps noticeably
+          more than the same consultant in Portland. Flat-tax states such as Illinois, Colorado and
+          Massachusetts keep the arithmetic simple. Graduated states such as California, New York and
+          Minnesota push high earners into double digits once you include local add-ons.
+        </p>
+        <p>
+          The dropdown pre-fills an approximate rate so you get a realistic first pass. Treat it as a
+          starting point, not a filing position: replace it with your own effective rate from last
+          year's return and the estimate tightens immediately. City taxes, franchise taxes and
+          business taxes are outside the model.
+        </p>
+
+        <h2 id="example">A worked example</h2>
+        <p>
+          Priya designs interfaces on contract and expects $85,000 of net profit this year, filing
+          single in Colorado. Her net earnings for self-employment tax come to $78,497.50. The Social
+          Security slice costs $9,733.69 and Medicare adds $2,276.43, so her self-employment tax is
+          $12,010.12. Half of that, $6,005.06, comes off gross income, and the QBI deduction removes
+          another $15,798.99 from taxable income.
+        </p>
+        <p>
+          Federal income tax lands near $6,720, and Colorado at 4.4% takes roughly $3,740. Total
+          burden: about $22,470, or 26.4% of profit. Her take-home is near $62,530, which means
+          roughly $5,610 a quarter should be parked for estimated payments before she spends anything.
+          Compare that to the same profit in Texas, where the state bill disappears and she keeps
+          close to $3,700 more.
+        </p>
+
+        <h2>Pro tips from people who file this every year</h2>
+        <ul>
+          <li><strong>Pay quarterly, on purpose.</strong> Four payments of total tax ÷ 4 keeps you ahead of the underpayment penalty, which is charged as interest, not a fine you can argue away.</li>
+          <li><strong>Track expenses all year.</strong> Every legitimate deduction lowers profit, and lower profit cuts both income tax and self-employment tax at once.</li>
+          <li><strong>Retirement accounts do double duty.</strong> A SEP-IRA or solo 401(k) contribution reduces taxable income now, and the QBI interaction is worth a conversation with a preparer.</li>
+          <li><strong>Re-run the numbers after a big month.</strong> A single large invoice can push you into a higher bracket and above the Medicare surtax threshold.</li>
+          <li><strong>Keep the S-corp question separate.</strong> Electing S-corp status can reduce self-employment tax, but payroll, filings and reasonable-salary rules usually only pay off well above six figures of profit.</li>
+        </ul>
+
+        <h2>Common mistakes</h2>
+        <p>
+          The first is confusing revenue with profit: self-employment tax is charged on net earnings,
+          so deducting expenses properly is not optional bookkeeping, it is tax planning. The second
+          is forgetting the Social Security wage base, which matters enormously if you also hold a
+          salaried job. The third is assuming the 15.3% rate applies to the full profit figure, which
+          overstates the bill by roughly 8%. And the fourth is spending the whole invoice, then
+          borrowing in April to pay a tax you could have set aside in July.
+        </p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <h3>How much is self-employment tax in 2026?</h3>
+        <p>
+          It is 15.3% of net earnings, where net earnings are profit multiplied by 92.35%. The 12.4%
+          Social Security piece stops at the wage base of $184,500, while the 2.9% Medicare piece
+          never stops, and an extra 0.9% applies above $200,000 single or $250,000 joint.
+        </p>
+        <h3>Do I pay self-employment tax if I lose money?</h3>
+        <p>
+          No. A loss produces no self-employment tax, and it may offset other income, but you still
+          need to file if your overall income crosses the filing threshold.
+        </p>
+        <h3>Can I lower self-employment tax legally?</h3>
+        <p>
+          Yes, through accurate expense deductions, retirement contributions, health insurance
+          deductions and, at higher income levels, a reasonable S-corp election. Each has rules; none
+          is a trick.
+        </p>
+        <h3>Is this the same as the 1099 tax calculator?</h3>
+        <p>
+          Related, but not identical. A 1099 calculator usually focuses on withholding from a single
+          contract; this one models a full year of profit across federal and state obligations.
+        </p>
+
+        <div class="author-box">
+          <div class="author-mark" aria-hidden="true">DT</div>
+          <div>
+            <p class="author-name">Written by the Daily Tools editorial desk</p>
+            <p class="author-bio">
+              Our calculators are built and checked by people who have filed Schedule C and Schedule
+              SE for freelance work, then reviewed against current IRS publications and state revenue
+              department guidance. We test every tool with zero, negative and very large inputs before
+              publishing, and we date each revision so you can see how fresh the numbers are.
+            </p>
+          </div>
+        </div>
+
+        <div class="disclaimer">
+          <strong>Disclaimer:</strong> This tool provides estimates for planning only and is not tax,
+          legal or accounting advice. Figures use 2026 federal parameters and approximate state rates,
+          and they ignore credits, itemised deductions, local taxes and phase-outs. Your actual
+          liability depends on your full return. Confirm anything material with a licensed tax
+          professional or the IRS.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container">
+      <p>Daily Tools — free, fast, no-signup calculators. <a href="../../index.html">Browse all tools</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
