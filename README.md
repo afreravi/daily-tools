@@ -133,3 +133,4 @@ Full build rules live in [GUIDELINES.md](GUIDELINES.md): Bootstrap 4.6, light th
 | 093 | schema-markup-generator | Free schema markup generator: pick a schema type, fill the fields and copy clean JSON-LD structured data for articles, FAQs, products, events and businesses. |
 | 094 | break-even-calculator | Free break-even calculator for business: get break-even units and revenue, contribution margin, margin of safety and a live revenue-vs-cost chart. |
 | 095 | self-employed-tax-calculator | Free self-employment tax calculator by state: estimate SE tax, federal and state income tax on 1099 profit, then see take-home pay and quarterly payments. |
+| 096 | 1099-tax-calculator | Free 1099 tax calculator: estimate self-employment tax, federal income tax and a quarterly set-aside from 1099 income and write-offs, with a split chart. |
