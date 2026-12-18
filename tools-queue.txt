@@ -100,7 +100,7 @@
 [done] schema markup generator
 [done] break-even calculator (business)
 [done] self-employed tax calculator (state)
-1099 tax calculator
+[done] 1099 tax calculator
 cron expression generator
 half-life calculator
 Random Story Idea Generator

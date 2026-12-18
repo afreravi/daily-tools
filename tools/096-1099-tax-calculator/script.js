@@ -96,24 +96,25 @@
   }
 
   function calculate(input) {
+    var status = BRACKETS[input.status] ? input.status : "single";
     var profit = Math.max(0, input.income - input.expenses);
     var seBase = profit * SE_FACTOR;
 
     var ssRoom = Math.max(0, SS_WAGE_BASE - input.wages);
     var socialSecurity = 0.124 * Math.min(seBase, ssRoom);
     var medicare = 0.029 * seBase;
-    var extraMedicareBase = Math.max(0, input.wages + seBase - ADDL_MEDICARE_THRESHOLD[input.status]);
+    var extraMedicareBase = Math.max(0, input.wages + seBase - ADDL_MEDICARE_THRESHOLD[status]);
     var additionalMedicare = 0.009 * extraMedicareBase;
     var seTax = socialSecurity + medicare + additionalMedicare;
     var halfSe = (socialSecurity + medicare) / 2;
 
     var agi = profit + input.wages - halfSe;
-    var standardDeduction = STANDARD_DEDUCTION[input.status];
+    var standardDeduction = STANDARD_DEDUCTION[status];
     var taxableBeforeQbi = Math.max(0, agi - standardDeduction);
     var qbi = Math.min(0.2 * Math.max(0, profit - halfSe), 0.2 * taxableBeforeQbi);
     var taxable = Math.max(0, taxableBeforeQbi - qbi);
 
-    var incomeTax = taxFromBrackets(taxable, input.status);
+    var incomeTax = taxFromBrackets(taxable, status);
     var totalTax = seTax + incomeTax.tax;
 
     return {
