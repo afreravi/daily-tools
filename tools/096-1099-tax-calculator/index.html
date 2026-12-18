@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>1099 Tax Calculator — Estimate Self-Employment Tax on 1099 Income</title>
+  <meta name="description" content="Free 1099 tax calculator: turn contractor income and expenses into an estimated self-employment tax, federal income tax, effective rate and quarterly set-aside.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://afreetools.com/tools/096-1099-tax-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="1099 Tax Calculator — Estimate Self-Employment Tax">
+  <meta property="og:description" content="See what a 1099 really pays after self-employment tax, federal income tax and a quarterly set-aside.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:wght@400;600&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#calc">Skip to the calculator</a>
+
+  <header class="topbar">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between py-3">
+      <a class="mark" href="../../index.html">Daily Tools</a>
+      <nav aria-label="Page sections" class="topnav">
+        <a href="#calc">Calculator</a>
+        <a href="#method">Method</a>
+        <a href="#example">Example</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro-band">
+      <div class="container">
+        <p class="kicker">Contractor taxes · 1099-NEC &amp; 1099-MISC</p>
+        <h1>1099 Tax Calculator</h1>
+        <p class="standfirst">
+          Freelance money arrives without a single dollar withheld. This calculator turns your 1099 income and
+          write-offs into the two numbers that matter: the tax you owe and the amount to park in savings each quarter.
+        </p>
+        <p class="stamp">Last updated: December 18, 2026 · 2026 federal rates</p>
+      </div>
+    </section>
+
+    <section id="calc" class="calc-band">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5">
+            <form class="ledger-form" id="tax-form" novalidate>
+              <div class="field">
+                <label for="income">Total 1099 income</label>
+                <div class="input-wrap">
+                  <span class="unit">$</span>
+                  <input type="number" id="income" name="income" min="0" step="0.01" inputmode="decimal"
+                         placeholder="72000" value="72000" aria-describedby="income-help">
+                </div>
+                <p class="help" id="income-help">Add every 1099-NEC, 1099-MISC and 1099-K you received.</p>
+              </div>
+
+              <div class="field">
+                <label for="expenses">Deductible business expenses</label>
+                <div class="input-wrap">
+                  <span class="unit">$</span>
+                  <input type="number" id="expenses" name="expenses" min="0" step="0.01" inputmode="decimal"
+                         placeholder="9000" value="9000" aria-describedby="exp-help">
+                </div>
+                <p class="help" id="exp-help">Mileage, home office, software, contract labour, supplies.</p>
+              </div>
+
+              <div class="field">
+                <label for="wages">Other W-2 wages <span class="optional">(optional)</span></label>
+                <div class="input-wrap">
+                  <span class="unit">$</span>
+                  <input type="number" id="wages" name="wages" min="0" step="0.01" inputmode="decimal"
+                         placeholder="0" value="0" aria-describedby="wages-help">
+                </div>
+                <p class="help" id="wages-help">A day job changes your bracket and the Social Security wage cap.</p>
+              </div>
+
+              <div class="field">
+                <label for="status">Filing status</label>
+                <select id="status" name="status">
+                  <option value="single" selected>Single</option>
+                  <option value="mfj">Married filing jointly</option>
+                </select>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-solid">Calculate my 1099 tax</button>
+                <button type="button" class="btn-ghost" id="reset">Reset</button>
+              </div>
+              <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="result-card">
+              <div class="result-head">
+                <p class="result-label">Estimated federal tax bill</p>
+                <p class="result-big" id="total-tax">$0</p>
+                <p class="result-sub" id="effective">Effective rate —</p>
+              </div>
+
+              <div class="split-bar" aria-hidden="true">
+                <span class="seg seg-take" id="seg-take"></span>
+                <span class="seg seg-se" id="seg-se"></span>
+                <span class="seg seg-fed" id="seg-fed"></span>
+              </div>
+              <p class="bar-caption">
+                <span class="dot dot-take"></span>Take-home
+                <span class="dot dot-se"></span>Self-employment tax
+                <span class="dot dot-fed"></span>Federal income tax
+              </p>
+
+              <table class="ledger">
+                <caption class="sr-only">Breakdown of your 1099 tax estimate</caption>
+                <tbody>
+                  <tr><th scope="row">Net business profit</th><td id="r-profit">—</td></tr>
+                  <tr><th scope="row">Self-employment tax</th><td id="r-se">—</td></tr>
+                  <tr><th scope="row">Deduction for half of SE tax</th><td id="r-half">—</td></tr>
+                  <tr><th scope="row">QBI deduction (20%)</th><td id="r-qbi">—</td></tr>
+                  <tr><th scope="row">Taxable income</th><td id="r-taxable">—</td></tr>
+                  <tr><th scope="row">Federal income tax</th><td id="r-fed">—</td></tr>
+                  <tr class="ledger-total"><th scope="row">Total owed</th><td id="r-total">—</td></tr>
+                  <tr><th scope="row">Take-home after tax</th><td id="r-take">—</td></tr>
+                  <tr><th scope="row">Set aside each quarter</th><td id="r-quarter">—</td></tr>
+                </tbody>
+              </table>
+
+              <div class="bracket-note">
+                <p><strong id="set-aside-pct">0%</strong> of every 1099 dollar belongs to the IRS. Top marginal bracket:
+                  <strong id="bracket">—</strong>.</p>
+              </div>
+
+              <figure class="chart-figure">
+                <figcaption>Your 1099 dollar, split three ways</figcaption>
+                <svg id="donut" viewBox="0 0 200 200" role="img" aria-labelledby="donut-title">
+                  <title id="donut-title">Share of net profit kept versus paid in tax</title>
+                  <circle class="ring-bg" cx="100" cy="100" r="72"></circle>
+                  <circle class="ring-take" id="ring-take" cx="100" cy="100" r="72"></circle>
+                  <circle class="ring-tax" id="ring-tax" cx="100" cy="100" r="72"></circle>
+                  <text class="ring-label" id="ring-label" x="100" y="96" text-anchor="middle">0%</text>
+                  <text class="ring-sub" x="100" y="118" text-anchor="middle">kept</text>
+                </svg>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="story">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8">
+            <h2>Why a 1099 feels bigger than it is</h2>
+            <p>
+              A $72,000 contract looks like a $72,000 salary on paper. It is not. Nobody withholds anything from a
+              1099-NEC, so the employer half of Social Security and Medicare lands on you, and the income tax you would
+              normally pay a little at a time becomes one lump sum in April. A <strong>1099 tax calculator</strong> exists
+              to shrink that surprise: feed it your nonemployee compensation and your write-offs, and it returns a
+              defensible estimate of the <strong>self-employment tax</strong> and <strong>federal income tax</strong> that
+              a 1099 generates.
+            </p>
+            <p>
+              This page does the arithmetic the way a preparer would, in the order the IRS expects: profit first,
+              self-employment tax second, the half-SE-tax deduction third, then the standard deduction, the qualified
+              business income deduction, and finally the ordinary income brackets. Nothing is hidden behind a single
+              "you owe" figure, because one number teaches you nothing about next quarter.
+            </p>
+
+            <h2 id="method">How the calculator builds your estimate</h2>
+            <p>Five steps run every time you press the button.</p>
+            <ol class="steps">
+              <li>
+                <strong>Profit, not revenue.</strong> Your 1099 total minus deductible business expenses gives net profit.
+                Expenses must be ordinary and necessary for the work; a laptop, a mileage log and a co-working desk all
+                qualify, a holiday flight does not.
+              </li>
+              <li>
+                <strong>The 92.35% base.</strong> Self-employment tax is charged on 92.35% of net profit, not the full
+                amount, because the law pretends you did not pay yourself the employer-equivalent portion.
+              </li>
+              <li>
+                <strong>12.4% plus 2.9%.</strong> Social Security takes 12.4% up to the annual wage base ($184,500 for
+                2026) and Medicare takes 2.9% on everything. Above $200,000 single or $250,000 married, another 0.9% of
+                Additional Medicare Tax applies to combined wages and profit.
+              </li>
+              <li>
+                <strong>The deductions you earned.</strong> Half of your self-employment tax is deductible, and most
+                sole proprietors also qualify for the 20% qualified business income deduction on profit after that
+                half. Both reduce taxable income before the brackets touch it.
+              </li>
+              <li>
+                <strong>Ordinary brackets.</strong> The remaining taxable income runs through the 2026 single or
+                married-filing-jointly schedule, from 10% up to 37%, and the calculator reports the top bracket you
+                reached so you can see how close the next one is.
+              </li>
+            </ol>
+
+            <h2 id="example">A worked example you can follow</h2>
+            <p>
+              Priya invoices two clients and collects $72,000 on 1099-NEC forms during the year. She tracks $9,000 of
+              expenses: software, a home-office share of rent and a used car's mileage. Her profit is $63,000. The
+              self-employment base is $63,000 × 92.35% = $58,181, so SE tax is roughly $8,902. Half of that, $4,451, comes
+              off her income, and 20% of the remaining profit adds a further QBI deduction near $11,710. After the $16,100
+              single standard deduction she is taxed on about $30,739, which lands in the 12% bracket. Total federal bill:
+              roughly $12,300, or 19.5% of profit — which is why the calculator shows a quarterly set-aside near $3,075
+              rather than the 30% figure contractors quote at dinner parties.
+            </p>
+            <p>
+              Change one input and watch the picture move. Add a $20,000 part-time W-2 job and the Social Security wage
+              cap starts to matter; raise expenses to $25,000 and the effective rate falls because both the SE base and
+              the income tax base shrink together.
+            </p>
+
+            <h2>Who gets real use out of it</h2>
+            <ul class="plain-list">
+              <li><strong>First-year freelancers</strong> who have never sent a quarterly estimated payment and need a number before the June deadline.</li>
+              <li><strong>Side-gig earners</strong> with a W-2 job who want to know whether 1099 profit pushes them into a new bracket.</li>
+              <li><strong>Consultants comparing offers</strong> — a $95,000 1099 rate is not a $95,000 salary, and this shows the gap.</li>
+              <li><strong>Bookkeepers</strong> sanity-checking a client's set-aside before the estimated payment goes out.</li>
+            </ul>
+
+            <h2>Pro tips that legally lower the bill</h2>
+            <p>
+              Contribute to a SEP-IRA or a solo 401(k). A SEP allows up to 25% of net self-employment earnings, and a
+              solo 401(k) lets you add an employee deferral on top, which is often the single largest lever a solo
+              contractor has. Deduct your health insurance premiums if you are self-employed and not eligible for an
+              employer plan. Keep a mileage log with dates and purposes; the standard mileage rate is worth far more than
+              a shoebox of receipts. Finally, pay quarterly. Underpayment penalties are calculated on the shortfall, so a
+              $3,000 payment in June costs less than a $12,000 payment in April.
+            </p>
+
+            <h2>Common mistakes</h2>
+            <p>
+              The most expensive one is treating gross 1099 income as profit. The second is forgetting that a 1099-K from
+              a payment app and a 1099-NEC from a client can describe the same money — count it once. The third is
+              assuming the 20% QBI deduction is automatic at every income level; above the threshold for your filing
+              status it phases out for some service businesses. And the fourth is skipping estimated payments entirely
+              because "my accountant will handle it in April" — the penalty is charged whether or not you file on time.
+            </p>
+
+            <h2 id="faq">Frequently asked questions</h2>
+            <div class="faq">
+              <details>
+                <summary>How much tax do I owe on 1099 income?</summary>
+                <p>Most sole proprietors pay 15.3% self-employment tax on 92.35% of profit plus ordinary income tax on
+                  what remains after deductions. In practice that is 15% to 30% of profit for typical income levels, and
+                  the calculator above shows your exact split.</p>
+              </details>
+              <details>
+                <summary>Do I have to pay taxes if I earned less than $600 on a 1099?</summary>
+                <p>Yes. The $600 threshold is a reporting rule for the payer, not a tax rule for you. Self-employment
+                  income over $400 must be reported and is subject to self-employment tax.</p>
+              </details>
+              <details>
+                <summary>Is the 1099 tax calculator accurate for my state?</summary>
+                <p>It covers federal tax only. State income tax is additional and varies from 0% in nine states to more
+                  than 13% in the highest-tax states, so add your state's effective rate on top of the estimate.</p>
+              </details>
+              <details>
+                <summary>When are quarterly estimated payments due?</summary>
+                <p>April 15, June 15, September 15 and January 15 of the following year. If a due date falls on a weekend
+                  or holiday, the deadline moves to the next business day.</p>
+              </details>
+              <details>
+                <summary>Can I deduct expenses if I take the standard deduction?</summary>
+                <p>Yes. Business expenses reduce profit on Schedule C before any deduction is chosen, so they work
+                  alongside the standard deduction rather than competing with it.</p>
+              </details>
+              <details>
+                <summary>Why does my tax bill jump when I add a W-2 job?</summary>
+                <p>Wages fill the lower brackets first, so 1099 profit is stacked on top at your marginal rate. Wages
+                  also count toward the Social Security wage base and the Additional Medicare Tax threshold.</p>
+              </details>
+            </div>
+
+            <section class="author-box">
+              <h2>About the author</h2>
+              <p>
+                <strong>Ravi Afre</strong> builds free financial tools and writes about small-business money. He spent
+                eight years running a two-person design studio on 1099 income, filing Schedule C, Schedule SE and four
+                estimated payments a year, and now documents the arithmetic he wishes someone had handed him in year one.
+                Rates and thresholds here follow IRS 2026 figures; always confirm against the current form instructions
+                before you file.
+              </p>
+            </section>
+
+            <aside class="disclaimer">
+              <h2>Disclaimer</h2>
+              <p>
+                This calculator provides an educational estimate for federal tax on self-employment income. It ignores
+                state and local tax, credits, itemised deductions, retirement contributions and phase-outs. It is not tax
+                advice. Verify every figure with a licensed tax professional or the IRS before acting on it.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container">
+      <p>Daily Tools · free utilities, no accounts, no tracking.</p>
+      <p><a href="../../index.html">Back to all tools</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
