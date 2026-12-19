@@ -170,10 +170,13 @@
 
   function hourLabel(h) { return pad(h) + ':00'; }
 
-  function describeHour(raw, values) {
-    if (raw === '*') return 'every hour';
+  function describeHour(values) {
     if (values.length === 24) return 'every hour';
-    if (values.length === 1) return 'at ' + pad(values[0]) + ':00';
+    if (values.length === 1) return 'at hour ' + pad(values[0]);
+    var contiguous = values.every(function (v, i) { return i === 0 || v === values[i - 1] + 1; });
+    if (contiguous && values.length > 2) {
+      return 'during hours ' + pad(values[0]) + '\u2013' + pad(values[values.length - 1]);
+    }
     return 'at hours ' + listText(values, pad);
   }
 
@@ -196,8 +199,10 @@
   function monthPhrase(raw, values) {
     if (raw === '*') return '';
     if (values.length === 12) return '';
-    var names = values.map(function (m) { return MONTHS[m - 1].charAt(0) + MONTHS[m - 1].slice(1).toLowerCase(); });
-    if (values.length === 1) return 'in ' + names[0];
+    var names = values.map(function (m) {
+      var short = MONTHS[m - 1];
+      return short.charAt(0) + short.slice(1).toLowerCase();
+    });
     return 'in ' + listText(names, String);
   }
 
@@ -229,18 +234,24 @@
       time = 'Every hour ' + minutePhrase(r.minute, s.minute);
     } else if (hourStep) {
       time = 'Every ' + hourStep[1] + ' hours ' + minutePhrase(r.minute, s.minute);
-    } else if (s.hour.length === 1 && s.minute.length === 1) {
-      time = 'At ' + pad(s.hour[0]) + ':' + pad(s.minute[0]);
+    } else if (s.minute.length === 1) {
+      var stamps = s.hour.map(function (h) { return pad(h) + ':' + pad(s.minute[0]); });
+      time = 'At ' + listText(stamps, String);
     } else {
-      time = describeHour(r.hour, s.hour).charAt(0).toUpperCase() + describeHour(r.hour, s.hour).slice(1) +
-        ' ' + minutePhrase(r.minute, s.minute);
+      var hourText = describeHour(s.hour);
+      time = hourText.charAt(0).toUpperCase() + hourText.slice(1) + ' ' + minutePhrase(r.minute, s.minute);
     }
 
-    var dateBits = [dayPhrase(r.dom, s.dom), monthPhrase(r.month, s.month), weekdayPhrase(r.dow, s.dow)]
-      .filter(function (bit) { return bit; });
-    var date = dateBits.length ? dateBits.join(' ') : 'every day';
-    var sentence = time + (date === 'every day' && /^Every minute|^Every \d+ minutes/.test(time) ? ', every day' : ', ' + date);
-    return sentence.replace(/\s+/g, ' ').replace(/, every day$/, ', every day') + '.';
+    var dayBit = dayPhrase(r.dom, s.dom);
+    var monthBit = monthPhrase(r.month, s.month);
+    var weekBit = weekdayPhrase(r.dow, s.dow);
+    var date;
+    if (dayBit && weekBit) {
+      date = dayBit + ' or ' + weekBit.replace(/^on /, '') + ' (cron fires when either matches)';
+    } else {
+      date = [dayBit, monthBit, weekBit].filter(function (bit) { return bit; }).join(' ') || 'every day';
+    }
+    return (time + ', ' + date + '.').replace(/\s+/g, ' ');
   }
 
   function renderRuns(runs) {

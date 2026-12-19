@@ -348,20 +348,7 @@ code {
   text-align: left;
 }
 .chart-table th { color: #7c6b88; font-weight: 600; }
-.chart-table.is-hidden { display: none; }
 .chart-table td { font-size: 0.78rem; }
-.toggle-table {
-  margin-top: 0.75rem;
-  border: none;
-  background: none;
-  color: var(--primary);
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-decoration: underline;
-  padding: 0;
-  cursor: pointer;
-}
-
 .prose { padding: 1rem 0 3rem; }
 .prose h2 {
   font-size: 1.45rem;

@@ -101,7 +101,7 @@
 [done] break-even calculator (business)
 [done] self-employed tax calculator (state)
 [done] 1099 tax calculator
-cron expression generator
+[done] cron expression generator
 half-life calculator
 Random Story Idea Generator
 Blog Topic Generator
