@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Cron Expression Generator — Build, Explain &amp; Validate Cron Schedules</title>
+  <meta name="description" content="Free cron expression generator: build a five-field cron schedule, read it back in plain English, validate the syntax and preview the next run times before you deploy.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://afreetools.com/tools/097-cron-expression-generator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cron Expression Generator — Build and Explain Cron Schedules">
+  <meta property="og:description" content="Click together a cron schedule, see it explained in plain English, and check the next run times before it reaches production.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#builder">Skip to the cron builder</a>
+
+  <header class="topbar">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between py-3">
+      <a class="brand" href="../../index.html">Daily Tools</a>
+      <nav aria-label="Page sections" class="topnav">
+        <a href="#builder">Builder</a>
+        <a href="#syntax">Syntax</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Scheduling · five-field cron</p>
+        <h1>Cron Expression Generator</h1>
+        <p class="lede">
+          Assemble a cron line from plain parts, then read it back the way a scheduler reads it:
+          one sentence of English, a syntax verdict and the exact timestamps it will fire next.
+          No guessing whether <code>*/15</code> means minutes or hours.
+        </p>
+        <p class="stamp">Last updated: December 19, 2026 · Standard five-field cron (Vixie/POSIX style)</p>
+      </div>
+    </section>
+
+    <section id="builder" class="workbench">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5">
+            <form class="panel build-panel" id="cron-form" novalidate>
+              <h2 class="panel-title">Build the schedule</h2>
+              <p class="panel-note">Each box takes a number, <code>*</code>, a list (<code>1,15</code>), a range (<code>1-5</code>) or a step (<code>*/10</code>).</p>
+
+              <div class="field">
+                <label for="f-minute">Minute <span class="range">0–59</span></label>
+                <input type="text" id="f-minute" name="minute" value="0" inputmode="numeric"
+                       autocomplete="off" spellcheck="false" aria-describedby="f-minute-help">
+                <p class="hint" id="f-minute-help">When in the hour, e.g. <code>0</code> or <code>*/15</code>.</p>
+              </div>
+
+              <div class="field">
+                <label for="f-hour">Hour <span class="range">0–23</span></label>
+                <input type="text" id="f-hour" name="hour" value="9" inputmode="numeric"
+                       autocomplete="off" spellcheck="false" aria-describedby="f-hour-help">
+                <p class="hint" id="f-hour-help">24-hour clock, e.g. <code>9</code> or <code>9-17</code>.</p>
+              </div>
+
+              <div class="field">
+                <label for="f-dom">Day of month <span class="range">1–31</span></label>
+                <input type="text" id="f-dom" name="dom" value="*" autocomplete="off" spellcheck="false"
+                       aria-describedby="f-dom-help">
+                <p class="hint" id="f-dom-help">Leave as <code>*</code> for every day, or use <code>1</code>, <code>*/2</code>.</p>
+              </div>
+
+              <div class="field">
+                <label for="f-month">Month <span class="range">1–12 or JAN–DEC</span></label>
+                <input type="text" id="f-month" name="month" value="*" autocomplete="off" spellcheck="false"
+                       aria-describedby="f-month-help">
+                <p class="hint" id="f-month-help">Numbers or three-letter names, e.g. <code>JAN,JUL</code>.</p>
+              </div>
+
+              <div class="field">
+                <label for="f-dow">Day of week <span class="range">0–6 or SUN–SAT</span></label>
+                <input type="text" id="f-dow" name="dow" value="1-5" autocomplete="off" spellcheck="false"
+                       aria-describedby="f-dow-help">
+                <p class="hint" id="f-dow-help">Sunday is <code>0</code> (or <code>7</code>), Monday is <code>1</code>.</p>
+              </div>
+
+              <div class="preset-block">
+                <p class="preset-label" id="preset-label">Start from a common schedule</p>
+                <div class="presets" role="group" aria-labelledby="preset-label">
+                  <button type="button" class="chip" data-expr="*/5 * * * *">Every 5 min</button>
+                  <button type="button" class="chip" data-expr="0 * * * *">Hourly</button>
+                  <button type="button" class="chip" data-expr="0 9 * * *">Daily 09:00</button>
+                  <button type="button" class="chip" data-expr="0 9 * * 1-5">Weekdays 09:00</button>
+                  <button type="button" class="chip" data-expr="30 2 * * 0">Sunday 02:30</button>
+                  <button type="button" class="chip" data-expr="0 0 1 * *">Monthly 1st</button>
+                  <button type="button" class="chip" data-expr="0 0 1 1,4,7,10 *">Quarterly</button>
+                  <button type="button" class="chip" data-expr="0 0 1 1 *">Yearly</button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-run">Explain this schedule</button>
+            </form>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="panel result-panel">
+              <div class="expr-head">
+                <label for="expr" class="expr-label">Cron expression</label>
+                <button type="button" class="copy-btn" id="copy-btn" aria-live="polite">Copy</button>
+              </div>
+              <input type="text" id="expr" class="expr-input" value="0 9 * * 1-5"
+                     autocomplete="off" spellcheck="false" aria-describedby="expr-help">
+              <p class="expr-help" id="expr-help">Five space-separated fields: minute hour day-of-month month day-of-week.</p>
+
+              <div id="status" class="status" role="status" aria-live="polite"></div>
+
+              <div id="readout" class="readout">
+                <p class="readout-label">In plain English</p>
+                <p class="readout-sentence" id="sentence">—</p>
+                <p class="readout-meta" id="meta"></p>
+
+                <p class="readout-label mt-4">Next 8 run times</p>
+                <ol class="run-list" id="run-list"></ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chart-band">
+      <div class="container">
+        <div class="panel chart-panel">
+          <div class="chart-head">
+            <h2 class="panel-title">Firing pattern over the next 7 days</h2>
+            <p class="chart-note" id="chart-note">Bars count how many times the schedule fires in each hour of the day.</p>
+          </div>
+          <div class="chart" id="chart" role="img" aria-labelledby="chart-note"></div>
+          <table class="chart-table" id="chart-table">
+            <caption class="sr-only">Runs per hour of the day over the next seven days</caption>
+            <thead>
+              <tr><th scope="col">Hour</th><th scope="col">Runs</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <article class="prose">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8">
+            <h2 id="syntax">What a cron expression actually says</h2>
+            <p>
+              A cron expression is a five-slot instruction that a daemon reads once a minute. Each slot answers one
+              question: which minute, which hour, which day of the month, which month, and which day of the week.
+              When all five agree with the current time, the job runs. Nothing else happens — there is no queue, no
+              retry, no memory of the last run. That simplicity is why cron has survived since 1975 and why it still
+              trips people up.
+            </p>
+            <p>
+              Read left to right, the fields are minute, hour, day of month, month and day of week. A line such as
+              <code>0 9 * * 1-5</code> therefore reads: at minute zero, at hour nine, on any day of the month, in any
+              month, on Monday through Friday. Say it out loud once and the pattern stops looking like line noise.
+            </p>
+
+            <div class="table-wrap">
+              <table class="syntax-table">
+                <caption>Allowed values for a standard five-field cron line</caption>
+                <thead>
+                  <tr><th scope="col">Field</th><th scope="col">Range</th><th scope="col">Useful tokens</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Minute</td><td>0–59</td><td><code>*</code>, <code>*/5</code>, <code>0,30</code>, <code>10-20</code></td></tr>
+                  <tr><td>Hour</td><td>0–23</td><td><code>*</code>, <code>*/6</code>, <code>9-17</code></td></tr>
+                  <tr><td>Day of month</td><td>1–31</td><td><code>*</code>, <code>1</code>, <code>*/2</code>, <code>15</code></td></tr>
+                  <tr><td>Month</td><td>1–12</td><td><code>*</code>, <code>JAN</code>, <code>4-9</code></td></tr>
+                  <tr><td>Day of week</td><td>0–6</td><td><code>*</code>, <code>MON-FRI</code>, <code>0,6</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2>How this generator works</h2>
+            <p>
+              Type into the five boxes and the expression assembles itself. Press a preset and the boxes fill in.
+              Either way, the right-hand panel re-reads the whole line on every keystroke: it parses each field into
+              an explicit set of allowed values, translates the set into a sentence, and then walks the calendar
+              minute by minute to collect the next eight fire times. Because the walk uses your browser's own clock
+              and time zone, the timestamps you see are the ones your server-side scheduler would produce in the same
+              zone — a detail that matters more than most cron tutorials admit.
+            </p>
+            <p>
+              Invalid input never crashes the panel. A bad step, a reversed range or a stray character produces a
+              plain-language complaint instead of a silent failure, so you can fix the field before the line reaches
+              a config file. The bar chart below the panel is the long view: it counts runs per hour across the next
+              seven days, which exposes schedules that bunch up at midnight and quietly overload a worker pool.
+            </p>
+
+            <h2 id="recipes">Five schedules worth memorising</h2>
+            <ul class="recipe-list">
+              <li><code>*/15 * * * *</code> — every quarter hour, all day. Cheap to write, expensive to run.</li>
+              <li><code>0 3 * * *</code> — a nightly batch at 03:00, chosen because nobody is awake to notice a slow job.</li>
+              <li><code>0 9 * * 1-5</code> — weekday morning digests, the classic "email the team" line.</li>
+              <li><code>0 0 1 * *</code> — first of the month, for invoices, statements and licence resets.</li>
+              <li><code>30 4 1,15 * *</code> — twice a month at 04:30, a sane compromise when monthly feels too rare.</li>
+            </ul>
+
+            <h2>Pro tips from production use</h2>
+            <p>
+              First, pin the time zone. Cron daemons run in the server's local zone unless you set <code>CRON_TZ</code>
+              or <code>TZ</code>, so a "09:00 report" drifts by an hour twice a year under daylight saving. Second,
+              avoid <code>*</code> in the minute field on anything that touches a database; a job that starts every
+              sixty seconds will eventually overlap with itself. Third, prefer a jitter — most modern schedulers accept
+              a random-delay wrapper, and spreading a fleet of midnight jobs across ten minutes prevents the thundering
+              herd that makes dashboards look broken at 00:00.
+            </p>
+
+            <h2>Mistakes that look like bugs</h2>
+            <p>
+              The day-of-month and day-of-week fields are joined with OR, not AND. A line with both restricted runs when
+              either matches, which is why <code>0 0 13 * 5</code> fires on the thirteenth and on every Friday — a
+              Friday-the-13th schedule, whether you meant it or not. Another classic: <code>0 0 31 2 *</code> asks for
+              February 31st and simply never runs. And <code>*/7</code> in the minute field does not divide the hour
+              into seven equal parts; it steps 0, 7, 14 … 56 and leaves a four-minute gap at the end of every hour.
+            </p>
+
+            <h2 id="faq">Frequently asked questions</h2>
+            <div class="faq">
+              <h3>What does <code>*/5 * * * *</code> mean?</h3>
+              <p>Every five minutes, at every hour, on every day. The step applies inside the minute field only, so the job fires twelve times an hour around the clock.</p>
+
+              <h3>Is Sunday 0 or 7?</h3>
+              <p>Both work in Vixie-style cron. This generator normalises 7 to 0 so the sentence and the run times stay consistent.</p>
+
+              <h3>Why does my expression have six fields?</h3>
+              <p>Quartz-style schedulers (Java, Spring) add a leading seconds field, and some systems append a year field. This tool handles the standard five-field form used by Linux cron, GitHub Actions, Kubernetes CronJob and most Unix daemons.</p>
+
+              <h3>Does the day-of-week field support names?</h3>
+              <p>Yes — <code>MON</code> through <code>SUN</code>, case-insensitive, in lists and ranges such as <code>MON-FRI</code>. Month names such as <code>JAN</code> work the same way.</p>
+
+              <h3>Will the next run times match my server?</h3>
+              <p>They match a scheduler in the same time zone as this browser. If your server runs on UTC, compare against UTC rather than local time.</p>
+            </div>
+
+            <div class="author">
+              <p class="author-name">Written by the Daily Tools engineering desk</p>
+              <p>
+                This page is maintained by developers who have broken production with a stray asterisk more than once.
+                The syntax rules follow the Vixie cron manual page and the POSIX <code>crontab</code> specification;
+                every explanation here was checked against a live scheduler before publishing.
+              </p>
+            </div>
+
+            <div class="disclaimer">
+              <p>
+                <strong>Disclaimer:</strong> This generator is an educational aid. Expressions are validated against
+                standard five-field cron, but individual schedulers add extensions and quirks. Always test a new
+                schedule in a staging environment before relying on it for backups, billing or anything else you
+                cannot easily re-run.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <p><a href="../../index.html">Daily Tools</a> · free browser utilities, no sign-up, nothing uploaded.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
