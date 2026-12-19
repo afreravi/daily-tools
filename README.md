@@ -134,3 +134,4 @@ Full build rules live in [GUIDELINES.md](GUIDELINES.md): Bootstrap 4.6, light th
 | 094 | break-even-calculator | Free break-even calculator for business: get break-even units and revenue, contribution margin, margin of safety and a live revenue-vs-cost chart. |
 | 095 | self-employed-tax-calculator | Free self-employment tax calculator by state: estimate SE tax, federal and state income tax on 1099 profit, then see take-home pay and quarterly payments. |
 | 096 | 1099-tax-calculator | Free 1099 tax calculator: estimate self-employment tax, federal income tax and a quarterly set-aside from 1099 income and write-offs, with a split chart. |
+| 097 | cron-expression-generator | Free cron expression generator: build a five-field schedule, read it back in plain English, validate the syntax and see the next 8 run times with a 7-day firing chart. |
