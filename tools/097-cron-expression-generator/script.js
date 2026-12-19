@@ -24,6 +24,7 @@
     meta: document.getElementById('meta'),
     runList: document.getElementById('run-list'),
     chart: document.getElementById('chart'),
+    chartAxis: document.getElementById('chart-axis'),
     chartNote: document.getElementById('chart-note'),
     chartBody: document.querySelector('#chart-table tbody'),
     fields: {
@@ -290,8 +291,7 @@
   function renderChart(counts) {
     var max = Math.max.apply(null, counts);
     el.chart.innerHTML = '';
-    var axis = document.createElement('div');
-    axis.className = 'chart-axis';
+    el.chartAxis.innerHTML = '';
     counts.forEach(function (count, hour) {
       var bar = document.createElement('div');
       bar.className = 'bar' + (count === 0 ? ' is-zero' : '');
@@ -302,9 +302,8 @@
 
       var tick = document.createElement('span');
       tick.textContent = hour % 3 === 0 ? pad(hour) : '';
-      axis.appendChild(tick);
+      el.chartAxis.appendChild(tick);
     });
-    el.chart.appendChild(axis);
 
     el.chartBody.innerHTML = '';
     counts.forEach(function (count, hour) {
@@ -338,6 +337,7 @@
       el.meta.textContent = '';
       el.runList.innerHTML = '';
       el.chart.innerHTML = '';
+      el.chartAxis.innerHTML = '';
       el.chartBody.innerHTML = '';
       return;
     }
