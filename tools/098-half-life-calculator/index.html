@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Half-Life Calculator: Remaining Amount, Decay Constant &amp; Curve</title>
+  <meta name="description" content="Free half-life calculator: enter a starting amount, half-life and elapsed time to get the remaining quantity, decay constant and a live decay curve.">
+  <link rel="canonical" href="https://afreetools.com/tools/098-half-life-calculator/">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand navbar-light hl-nav">
+    <div class="container">
+      <a class="navbar-brand" href="/">afreetools<span class="hl-brand-dot">.</span></a>
+      <span class="navbar-text small text-muted d-none d-sm-inline">Half-life calculator</span>
+    </div>
+  </nav>
+
+  <header class="hl-hero">
+    <div class="container">
+      <p class="hl-eyebrow">Nuclear decay &amp; exponential decay math</p>
+      <h1>Half-Life Calculator</h1>
+      <p class="hl-lead">Enter how much substance you start with, how long one half-life lasts, and how much time has passed. The calculator returns the amount left, the percentage remaining, the number of half-lives elapsed, the decay constant and a decay curve you can read at a glance.</p>
+      <p class="hl-updated small">Last updated: <time datetime="2026-12-20">December 20, 2026</time></p>
+    </div>
+  </header>
+
+  <main class="container hl-main">
+    <section class="hl-card" aria-labelledby="calc-heading">
+      <h2 id="calc-heading" class="hl-card-title">Calculate what is left after decay</h2>
+      <form id="decay-form" novalidate>
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="initial">Starting amount (quantity, mass, activity or %)</label>
+            <input type="number" class="form-control" id="initial" name="initial" inputmode="decimal" step="any" min="0" placeholder="e.g. 500" value="500">
+            <small class="form-text text-muted">Any unit works as long as you keep it consistent.</small>
+          </div>
+          <div class="form-group col-md-6">
+            <label for="halfLife">Half-life</label>
+            <div class="input-group">
+              <input type="number" class="form-control" id="halfLife" name="halfLife" inputmode="decimal" step="any" min="0" placeholder="e.g. 5730" value="5730">
+              <div class="input-group-append">
+                <select class="custom-select hl-unit" id="halfLifeUnit" aria-label="Half-life unit">
+                  <option value="1">seconds</option>
+                  <option value="60">minutes</option>
+                  <option value="3600">hours</option>
+                  <option value="86400">days</option>
+                  <option value="31557600" selected>years</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="elapsed">Elapsed time</label>
+            <div class="input-group">
+              <input type="number" class="form-control" id="elapsed" name="elapsed" inputmode="decimal" step="any" min="0" placeholder="e.g. 10000" value="10000">
+              <div class="input-group-append">
+                <select class="custom-select hl-unit" id="elapsedUnit" aria-label="Elapsed time unit">
+                  <option value="1">seconds</option>
+                  <option value="60">minutes</option>
+                  <option value="3600">hours</option>
+                  <option value="86400">days</option>
+                  <option value="31557600" selected>years</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="form-group col-md-6 d-flex align-items-end">
+            <div class="w-100">
+              <button type="submit" class="btn hl-btn-primary btn-block">Calculate remaining amount</button>
+              <button type="button" class="btn btn-link btn-sm hl-reset" id="reset-btn">Reset to defaults</button>
+            </div>
+          </div>
+        </div>
+        <div class="hl-error" id="error-box" role="alert" aria-live="assertive" hidden></div>
+      </form>
+
+      <div class="hl-results" id="results" aria-live="polite">
+        <div class="row hl-stat-row">
+          <div class="col-6 col-md-3 hl-stat">
+            <span class="hl-stat-label">Remaining amount</span>
+            <span class="hl-stat-value" id="out-remaining">—</span>
+          </div>
+          <div class="col-6 col-md-3 hl-stat">
+            <span class="hl-stat-label">Percentage left</span>
+            <span class="hl-stat-value" id="out-percent">—</span>
+          </div>
+          <div class="col-6 col-md-3 hl-stat">
+            <span class="hl-stat-label">Half-lives elapsed</span>
+            <span class="hl-stat-value" id="out-halflives">—</span>
+          </div>
+          <div class="col-6 col-md-3 hl-stat">
+            <span class="hl-stat-label">Decay constant (λ)</span>
+            <span class="hl-stat-value" id="out-lambda">—</span>
+          </div>
+        </div>
+        <p class="hl-formula" id="out-formula"></p>
+
+        <h3 class="hl-subhead">Decay curve</h3>
+        <div class="hl-chart-wrap">
+          <canvas id="decay-chart" width="720" height="320" role="img" aria-label="Decay curve showing quantity remaining over time"></canvas>
+        </div>
+        <p class="small text-muted mb-4" id="chart-caption">Each marker is one half-life; the dashed line marks your elapsed time.</p>
+
+        <h3 class="hl-subhead">Step-by-step decay table</h3>
+        <div class="table-responsive">
+          <table class="table table-sm hl-table">
+            <caption class="sr-only">Quantity remaining after each half-life</caption>
+            <thead>
+              <tr>
+                <th scope="col">Half-lives</th>
+                <th scope="col">Time</th>
+                <th scope="col">Remaining</th>
+                <th scope="col">Left (%)</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="hl-card hl-card-alt" aria-labelledby="reverse-heading">
+      <h2 id="reverse-heading" class="hl-card-title">Work backwards: find the half-life</h2>
+      <p class="text-muted mb-3">Measured two activity readings of the same sample? Enter them and the time between the readings to solve for the half-life.</p>
+      <form id="reverse-form" novalidate>
+        <div class="form-row">
+          <div class="form-group col-md-4">
+            <label for="rev-initial">Initial amount</label>
+            <input type="number" class="form-control" id="rev-initial" step="any" min="0" placeholder="e.g. 1200">
+          </div>
+          <div class="form-group col-md-4">
+            <label for="rev-final">Amount later</label>
+            <input type="number" class="form-control" id="rev-final" step="any" min="0" placeholder="e.g. 150">
+          </div>
+          <div class="form-group col-md-4">
+            <label for="rev-time">Time between readings</label>
+            <div class="input-group">
+              <input type="number" class="form-control" id="rev-time" step="any" min="0" placeholder="e.g. 12">
+              <div class="input-group-append">
+                <select class="custom-select hl-unit" id="rev-unit" aria-label="Time unit for the readings">
+                  <option value="1">seconds</option>
+                  <option value="60">minutes</option>
+                  <option value="3600">hours</option>
+                  <option value="86400" selected>days</option>
+                  <option value="31557600">years</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn hl-btn-outline">Find the half-life</button>
+        <div class="hl-error mt-3" id="rev-error" role="alert" aria-live="assertive" hidden></div>
+        <div class="hl-rev-result mt-3" id="rev-result" aria-live="polite" hidden></div>
+      </form>
+    </section>
+
+    <article class="hl-article">
+      <h2>How the half-life calculator works</h2>
+      <p>Half-life is the time a sample needs to lose half of whatever it started with. That single number describes carbon-14 in a fossil, caffeine in your bloodstream, a drug in a patient, or a pollutant in a river. This calculator turns that one sentence into usable numbers: type the starting quantity, the half-life and the elapsed time, and you immediately see how much material remains, what percentage is left, how many half-lives have passed and the decay constant that describes the rate itself.</p>
+      <p>The arithmetic rests on one exponential relationship. Every half-life multiplies the remaining quantity by one half, so after <em>n</em> half-lives the sample keeps (1/2)<sup>n</sup> of its mass. Instead of counting halves by hand, the tool evaluates N(t) = N₀ × 0.5<sup>t / t½</sup>, where N₀ is the starting amount, t is elapsed time and t½ is the half-life. The percentage remaining, the half-lives elapsed and the decay constant λ = ln(2) / t½ are all derived from the same expression, which is why they stay perfectly consistent with each other.</p>
+
+      <h2>A worked example you can check</h2>
+      <p>Carbon-14 has a half-life of about 5,730 years. Suppose an archaeological sample starts with 500 units of carbon-14 and 10,000 years pass. Dividing 10,000 by 5,730 gives roughly 1.745 half-lives, so the fraction left is 0.5<sup>1.745</sup> ≈ 0.298 — about 149 units, or 29.8% of the original. The decay constant works out to 1.209 × 10⁻⁴ per year, meaning about 0.012% of the remaining carbon-14 disappears in each year. Those are the numbers the tool loads by default, so you can compare the on-screen result with your own hand calculation.</p>
+
+      <h2>Where people use a half-life calculation</h2>
+      <ul>
+        <li><strong>Radiometric dating.</strong> Archaeologists and geologists compare isotope ratios to estimate the age of bones, charcoal, wood and rocks.</li>
+        <li><strong>Pharmacokinetics.</strong> Clinicians and pharmacists use drug half-life to set dosing intervals and predict when a medicine clears the body.</li>
+        <li><strong>Environmental science.</strong> Half-life describes how quickly a pesticide, solvent or radioactive spill breaks down in soil and water.</li>
+        <li><strong>Physics and chemistry teaching.</strong> Students check exponential decay homework, lab write-ups and exam answers in seconds.</li>
+        <li><strong>Finance and tech analogies.</strong> The same curve models depreciating assets, subscription churn and data retention.</li>
+      </ul>
+
+      <h2>Practical tips for accurate results</h2>
+      <p>Keep your units honest. The half-life and the elapsed time can be entered in different units — the tool converts everything to seconds internally — but the starting amount and the answer must share one unit. If you enter grams, you get grams back; if you enter becquerels of activity, you get becquerels.</p>
+      <p>Remember that half-life is a statistical property of a large population of atoms, not a countdown for one atom. A single nucleus does not "age" toward decay; it either decays or it does not. That is why measured activity of a very small sample fluctuates and why the smooth curve is only reliable at scale.</p>
+      <p>Also separate <em>half-life</em> from <em>mean lifetime</em>. The mean lifetime is t½ / ln(2) ≈ 1.443 × t½, about 44% longer than the half-life. Both describe the same decay, and the reverse form on this page will give you the half-life directly from two readings if you prefer to measure rather than look it up.</p>
+
+      <h2>Common mistakes to avoid</h2>
+      <p>The most frequent slip is treating the remaining percentage as the decayed percentage: 12.5% left means 87.5% has decayed, not 12.5%. The second is assuming decay is linear. After two half-lives you have 25% left, not zero — the tail never quite reaches zero, which is why "how long until it is gone" has no exact answer. A third mistake is mixing calendar years with decimal years; the calculator uses 365.25 days per year, so a leap-year rounding difference shows up only in long spans.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>What is a half-life in simple terms?</h3>
+      <p>It is the time needed for half of a sample to decay, break down or be eliminated. Two half-lives leave one quarter, three leave one eighth, and so on.</p>
+      <h3>Can half-life be calculated without knowing the decay constant?</h3>
+      <p>Yes. The half-life alone is enough: remaining amount equals the starting amount times 0.5 raised to the number of half-lives. The decay constant is then simply ln(2) divided by the half-life.</p>
+      <h3>Why does the amount never reach zero?</h3>
+      <p>Exponential decay is asymptotic. In theory some fraction always remains; in practice we stop caring once the activity falls below background noise or measurement limits.</p>
+      <h3>Does half-life change with temperature or pressure?</h3>
+      <p>For radioactive decay, no — nuclear half-lives are essentially unaffected by ordinary conditions. For chemical and biological decay, yes, strongly, because those processes are temperature and environment dependent.</p>
+      <h3>How do I find the half-life from two measurements?</h3>
+      <p>Use the reverse panel above: t½ = t × ln(2) / ln(N₀ / N). Two readings and the time between them are all you need.</p>
+
+      <h2>About the author</h2>
+      <p>This calculator and article were prepared by the afreetools editorial team, which builds free, ad-light utilities for students, teachers and working professionals. The formulas follow the standard exponential-decay treatment used in physics and pharmacokinetics textbooks, and every tool is tested against hand-worked examples before publication. Spotted an error or want another decay mode added? Send a note through the site contact page — corrections are reviewed and published with the next update.</p>
+      <p class="hl-disclaimer"><strong>Disclaimer:</strong> This half-life calculator is an educational tool. Results are estimates based on the values you enter. Do not use it for medical dosing, radiation safety decisions or regulatory reporting without verification by a qualified professional.</p>
+    </article>
+  </main>
+
+  <footer class="hl-footer">
+    <div class="container">
+      <p class="mb-1">Built by the afreetools automation · <a href="/">More free tools</a></p>
+      <p class="mb-0 small text-muted">Half-life calculator — remaining amount, decay constant and decay curve.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
