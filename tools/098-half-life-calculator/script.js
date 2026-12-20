@@ -28,8 +28,7 @@
     var abs = Math.abs(value);
     if (abs === 0) return '0';
     if (abs >= 1e7 || abs < 1e-4) return value.toExponential(4).replace('e+', '×10^');
-    var digits = abs >= 1000 ? 2 : abs >= 1 ? 4 : 6;
-    return value.toLocaleString('en-US', { maximumFractionDigits: digits });
+    return Number(value.toPrecision(4)).toLocaleString('en-US', { maximumFractionDigits: 6 });
   }
 
   function fmtTime(seconds, unitSeconds) {
@@ -83,9 +82,11 @@
     document.getElementById('out-percent').textContent = fmt(percent) + '%';
     document.getElementById('out-halflives').textContent = fmt(halfLives);
     document.getElementById('out-lambda').textContent = fmt(lambda) + ' per ' + unitName(hlUnit);
+    var unitShort = UNIT_LABEL[String(elUnit)];
     document.getElementById('out-formula').textContent =
-      'N(t) = ' + fmt(initial) + ' × 0.5^(' + fmt(elapsedSec) + ' s ÷ ' + fmt(halfLifeSec) + ' s) = ' +
-      fmt(remaining) + ' · mean lifetime ' + fmt(meanLife) + ' ' + unitName(hlUnit) + ' · ' +
+      'N(t) = ' + fmt(initial) + ' × 0.5^(' + fmt(elapsed) + ' ' + unitShort + ' ÷ ' +
+      fmt(halfLifeSec / elUnit) + ' ' + unitShort + ') = ' + fmt(remaining) +
+      ' · mean lifetime ' + fmt(meanLife) + ' ' + unitName(hlUnit) + 's · ' +
       fmt(percent) + '% of the original amount remains.';
 
     buildTable(initial, halfLifeSec, elapsedSec, elUnit);
