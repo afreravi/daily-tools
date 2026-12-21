@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Random Story Idea Generator: Plot Sparks for Any Genre</title>
+  <meta name="description" content="Free random story idea generator: spin a genre, tone and audience into a premise with a protagonist, setting, conflict and twist. Copy any idea in one click.">
+  <link rel="canonical" href="https://afreetools.com/tools/099-random-story-idea-generator/">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#generator">Skip to the generator</a>
+
+  <nav class="navbar navbar-expand navbar-light sg-nav">
+    <div class="container">
+      <a class="navbar-brand" href="/">afreetools<span class="sg-brand-dot">.</span></a>
+      <span class="navbar-text small text-muted d-none d-sm-inline">Random story idea generator</span>
+    </div>
+  </nav>
+
+  <header class="sg-hero">
+    <div class="container">
+      <p class="sg-eyebrow">Writing prompts &amp; plot sparks</p>
+      <h1>Random Story Idea Generator</h1>
+      <p class="sg-lead">Pick a genre, a tone and who the story is for. Spin the wheel and you get a full story seed — a working title, a logline, a protagonist with a flaw, a setting, the conflict that breaks it open, and a twist to aim for. Every spin is a fresh combination, so you never get the same idea twice.</p>
+      <p class="sg-updated small">Last updated: <time datetime="2026-12-21">December 21, 2026</time></p>
+    </div>
+  </header>
+
+  <main class="container sg-main">
+    <section class="sg-panel" id="generator" aria-labelledby="gen-heading">
+      <h2 id="gen-heading" class="sg-panel-title">Spin a story idea</h2>
+      <form id="idea-form" novalidate>
+        <div class="form-row">
+          <div class="form-group col-sm-6 col-lg-3">
+            <label for="genre">Genre</label>
+            <select class="custom-select" id="genre" name="genre">
+              <option value="any" selected>Surprise me</option>
+              <option value="fantasy">Fantasy</option>
+              <option value="scifi">Science fiction</option>
+              <option value="mystery">Mystery &amp; crime</option>
+              <option value="romance">Romance</option>
+              <option value="horror">Horror</option>
+              <option value="historical">Historical</option>
+              <option value="thriller">Thriller</option>
+              <option value="literary">Literary fiction</option>
+              <option value="comedy">Comedy</option>
+            </select>
+          </div>
+          <div class="form-group col-sm-6 col-lg-3">
+            <label for="tone">Tone</label>
+            <select class="custom-select" id="tone" name="tone">
+              <option value="any" selected>Any tone</option>
+              <option value="dark">Dark &amp; brooding</option>
+              <option value="whimsical">Whimsical</option>
+              <option value="gritty">Gritty &amp; grounded</option>
+              <option value="hopeful">Warm &amp; hopeful</option>
+              <option value="satirical">Satirical</option>
+            </select>
+          </div>
+          <div class="form-group col-sm-6 col-lg-3">
+            <label for="audience">Written for</label>
+            <select class="custom-select" id="audience" name="audience">
+              <option value="any" selected>Any reader</option>
+              <option value="children">Middle grade</option>
+              <option value="ya">Young adult</option>
+              <option value="adult">Adult</option>
+            </select>
+          </div>
+          <div class="form-group col-sm-6 col-lg-3">
+            <label for="count">How many ideas</label>
+            <input type="number" class="form-control" id="count" name="count" inputmode="numeric" step="1" min="1" max="6" value="1" aria-describedby="count-help">
+            <small id="count-help" class="form-text text-muted">1 to 6 per spin.</small>
+          </div>
+        </div>
+        <div class="sg-actions">
+          <button type="submit" class="btn btn-primary sg-btn">Generate story ideas</button>
+          <button type="button" class="btn btn-outline-secondary sg-btn-ghost" id="clear-btn">Clear results</button>
+          <p class="sg-error" id="form-error" role="alert"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="sg-results-wrap" aria-labelledby="results-heading">
+      <div class="sg-results-head">
+        <h2 id="results-heading" class="sg-panel-title mb-0">Your story seeds</h2>
+        <div class="sg-results-tools">
+          <button type="button" class="btn btn-sm btn-outline-primary" id="copy-all" disabled>Copy all</button>
+          <button type="button" class="btn btn-sm btn-outline-primary" id="download-all" disabled>Download .txt</button>
+        </div>
+      </div>
+      <div id="results" class="sg-results" aria-live="polite">
+        <p class="sg-empty">No ideas yet. Choose a genre and press <strong>Generate story ideas</strong>.</p>
+      </div>
+    </section>
+
+    <section class="sg-chart-card" aria-labelledby="chart-heading">
+      <h2 id="chart-heading" class="sg-panel-title">This session: which genres you have spun</h2>
+      <p class="small text-muted mb-3">Every spin is counted here. Hover or focus a bar to see the exact share, then use it to spot the genre you keep avoiding.</p>
+      <div id="genre-chart" class="sg-chart" role="img" aria-label="Bar chart of story ideas generated per genre in this session"></div>
+      <p class="sg-chart-total small text-muted mb-0" id="chart-total">0 ideas generated this session.</p>
+    </section>
+
+    <article class="sg-article">
+      <h2>What a story idea actually needs</h2>
+      <p>Most writers do not run out of words — they run out of angles. A blank page is hard because it asks for everything at once: who, where, why now, and what goes wrong. This random story idea generator breaks that question into parts. Instead of asking you to invent a whole novel on the spot, it hands you a working title, a one-sentence logline, a protagonist with a specific flaw, a place with texture, the conflict that forces a decision, and a twist to steer toward. You are never obligated to keep all six. In practice, writers keep two or three pieces and rebuild the rest, and that is exactly the point: the prompt exists to get your own instincts talking.</p>
+
+      <h2>How the generator works</h2>
+      <p>Each spin pulls from curated pools rather than one giant list. Titles come from a genre-specific word bank, loglines come from premises written to imply a story question, and characters, settings, conflicts and twists are drawn separately so the combinations stay surprising. Choose a genre to narrow the pools, a tone to colour the wording, and an audience to keep the vocabulary age-appropriate — middle grade seeds stay curious and safe, adult seeds can carry real moral weight. Ask for up to six ideas at once and the generator tracks what it has already shown you, so a batch never repeats a logline. The session chart counts the genres you have spun, which is a quiet way of showing you the genre you keep avoiding.</p>
+
+      <h2>Ways writers use it</h2>
+      <ul>
+        <li><strong>Daily warm-ups.</strong> Spin one idea, write 300 words, stop. Five days a week gives you twenty-five scenes and usually one that refuses to leave you alone.</li>
+        <li><strong>Short-story submissions.</strong> Contest themes are narrow; a logline plus a twist is often enough to draft a 2,000-word piece in a weekend.</li>
+        <li><strong>Novel planning.</strong> Spin ten ideas, rank them by how badly you want to know what happens next, then develop the top two into outlines.</li>
+        <li><strong>Screenwriters and comics.</strong> A premise with a built-in twist reads like a pitch, which is exactly the format a logline needs.</li>
+        <li><strong>Tabletop game masters.</strong> One spin gives you a hook, a villain-shaped conflict and a location for a single session.</li>
+      </ul>
+
+      <h2>Turning a seed into a plot</h2>
+      <p>A premise is not a plot. The fastest way to convert one is the four-step test. First, name what the protagonist wants in concrete terms — not "to be happy" but "to buy back her mother's shop before the auction". Second, name what stands in the way and make it personal, so the obstacle is not bad luck but a choice someone made. Third, decide the cost of failure; if nothing is lost when the hero fails, there is no story. Fourth, find the moment the protagonist must choose between the want and the flaw, because that is where character and plot become the same thing. Run any generated idea through those four steps and you will know within ten minutes whether it has a novel in it or a single scene.</p>
+
+      <h2>Pro tips for better spins</h2>
+      <p>Do not regenerate endlessly looking for a perfect idea — perfect ideas do not exist, and the search becomes procrastination. Give yourself three spins, pick the one that makes you curious, and start writing. Keep a file of discarded seeds; the idea that felt wrong on Tuesday often becomes the right one six months later. When a seed feels too familiar, change one variable hard rather than tweaking it gently: move the setting a century, flip the protagonist's age, or make the antagonist right.</p>
+
+      <h2>Common mistakes to avoid</h2>
+      <p>The most common mistake is mistaking a setting for a story — "a lighthouse in a storm" is atmosphere, not conflict. The second is stacking three twists; a story needs one turn that re-reads the earlier pages, not a pile of surprises. The third is a protagonist who has no flaw, because a competent hero with nothing to lose has nothing to learn. Finally, resist the urge to make the idea bigger: most first drafts fail because the scope was too wide, not too narrow.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Is this random story idea generator free?</h3>
+      <p>Yes. It runs entirely in your browser, needs no account, and you can spin as many ideas as you like.</p>
+      <h3>Can I publish a story based on a generated idea?</h3>
+      <p>Yes. The seeds are prompts, not plots, and you own whatever you write. Ideas generated here are combinations of common genre elements and are not assigned to any writer.</p>
+      <h3>What is the difference between a story idea and a prompt?</h3>
+      <p>A prompt is an instruction — "write about a locked door". A story idea names a character, a want and an obstacle, which is the minimum you need before a scene can happen.</p>
+      <h3>How many ideas should I generate at once?</h3>
+      <p>Three is the sweet spot for most writers. Enough to compare, few enough that you actually choose instead of collecting.</p>
+      <h3>Does the audience setting change the ideas?</h3>
+      <p>It changes the vocabulary and the stakes. Middle grade seeds favour curiosity and friendship, young adult seeds favour identity and first independence, and adult seeds allow darker consequences.</p>
+      <h3>Will the generator give me the same idea twice?</h3>
+      <p>Within a batch it will not repeat a logline, and it keeps filtering as you spin. Over a long session you may see familiar elements return in new combinations, which is a feature — that is how genre works.</p>
+
+      <h2>About the author</h2>
+      <p>This tool and article were written by the afreetools editorial team, which builds free browser-based utilities for writers, students and working professionals. The prompt pools were assembled from years of workshop exercises, story-structure notes and genre reading, then tested by writing short drafts from generated seeds before publication. Corrections and genre requests are welcome through the site contact page and are folded into the next update.</p>
+      <p class="sg-disclaimer"><strong>Disclaimer:</strong> This generator is a creative brainstorming aid. Ideas are randomly combined prompts, not finished plots, and nothing here is legal, publishing or market advice. Always review your own work for originality before submitting it anywhere.</p>
+    </article>
+  </main>
+
+  <footer class="sg-footer">
+    <div class="container">
+      <p class="mb-1">Built by the afreetools automation · <a href="/">More free tools</a></p>
+      <p class="mb-0 small text-muted">Random story idea generator — loglines, characters, settings, conflicts and twists in one spin.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

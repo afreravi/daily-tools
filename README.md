@@ -136,3 +136,4 @@ Full build rules live in [GUIDELINES.md](GUIDELINES.md): Bootstrap 4.6, light th
 | 096 | 1099-tax-calculator | Free 1099 tax calculator: estimate self-employment tax, federal income tax and a quarterly set-aside from 1099 income and write-offs, with a split chart. |
 | 097 | cron-expression-generator | Free cron expression generator: build a five-field schedule, read it back in plain English, validate the syntax and see the next 8 run times with a 7-day firing chart. |
 | 098 | half-life-calculator | Free half-life calculator: enter a starting amount, half-life and elapsed time to get the remaining quantity, percentage left, decay constant, a decay curve and a step-by-step table. |
+| 099 | random-story-idea-generator | Free random story idea generator: spin a genre, tone and audience into a story seed with a title, logline, protagonist, setting, conflict and twist, plus a live genre chart. |
