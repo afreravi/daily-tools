@@ -155,7 +155,7 @@ body {
 }
 
 .bt-error {
-  color: #a3232b;
+  color: var(--bt-purple-600);
   font-size: .875rem;
   margin: .75rem 0 0;
   min-height: 1.25rem;

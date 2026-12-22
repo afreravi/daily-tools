@@ -24,7 +24,7 @@
 
     // Walkthrough
     { angle: 'Walkthrough', intents: ['informational', 'transactional'], formats: ['howto'], title: 'How to start with {topic} in one afternoon', keyword: 'how to start {topic}' },
-    { angle: 'Walkthrough', intents: ['informational', 'transactional'], formats: ['howto', 'listicle'], title: '{Topic} step by step: a walkthrough {audience} can follow', keyword: '{topic} step by step guide' },
+    { angle: 'Walkthrough', intents: ['informational', 'transactional'], formats: ['howto', 'listicle'], title: '{Topic} step by step: a walkthrough {audienceShort} can follow', keyword: '{topic} step by step guide' },
     { angle: 'Walkthrough', intents: ['transactional'], formats: ['howto'], title: 'A repeatable {topic} routine you can run every week', keyword: '{topic} routine' },
     { angle: 'Walkthrough', intents: ['informational'], formats: ['howto'], title: 'Fixing the three most common {topic} problems', keyword: '{topic} troubleshooting' },
     { angle: 'Walkthrough', intents: ['informational', 'transactional'], formats: ['howto', 'listicle'], title: 'What a realistic {topic} budget looks like', keyword: '{topic} cost breakdown' },
@@ -43,12 +43,12 @@
 
     // Opinion
     { angle: 'Opinion', intents: ['informational'], formats: ['opinion'], title: 'The {topic} advice that sounds smart but is not', keyword: '{topic} myths' },
-    { angle: 'Opinion', intents: ['informational'], formats: ['opinion', 'listicle'], title: 'Why {audience} should ignore most {topic} advice', keyword: '{topic} advice for beginners' },
+    { angle: 'Opinion', intents: ['informational'], formats: ['opinion', 'listicle'], title: 'Why {audienceShort} should ignore most {topic} advice', keyword: '{topic} advice for beginners' },
     { angle: 'Opinion', intents: ['informational'], formats: ['opinion'], title: 'Is {topic} still worth it in 2026?', keyword: 'is {topic} worth it' },
     { angle: 'Opinion', intents: ['informational', 'commercial'], formats: ['opinion', 'comparison'], title: 'The hidden cost of doing {topic} the lazy way', keyword: '{topic} hidden costs' },
 
     // Tools
-    { angle: 'Tools', intents: ['navigational', 'transactional'], formats: ['howto', 'listicle'], title: 'The {topic} tools {audience} can set up today', keyword: '{topic} tools' },
+    { angle: 'Tools', intents: ['navigational', 'transactional'], formats: ['howto', 'listicle'], title: 'The {topic} tools {audienceShort} can set up today', keyword: '{topic} tools' },
     { angle: 'Tools', intents: ['navigational'], formats: ['listicle', 'comparison'], title: 'A free {topic} toolkit: templates, calculators and checklists', keyword: 'free {topic} templates' },
     { angle: 'Tools', intents: ['transactional', 'navigational'], formats: ['howto', 'any'], title: 'Build a one-page {topic} plan in ten minutes', keyword: '{topic} template' }
   ];
@@ -85,10 +85,11 @@
     return text.charAt(0).toUpperCase() + text.slice(1);
   }
 
-  function fill(template, subject, audienceLabel) {
+  function fill(template, subject, audienceLabel, audienceShort) {
     return template
       .replace(/\{Topic\}/g, capitalize(subject))
       .replace(/\{topic\}/g, subject)
+      .replace(/\{audienceShort\}/g, audienceShort)
       .replace(/\{audience\}/g, audienceLabel);
   }
 
@@ -141,8 +142,8 @@
     return chosen.map(function (t) {
       return {
         angle: t.angle,
-        headline: fill(t.title, options.subject, options.audienceLabel),
-        keyword: fill(t.keyword, options.subject, options.audienceLabel),
+        headline: fill(t.title, options.subject, options.audienceLabel, options.audienceShort),
+        keyword: fill(t.keyword, options.subject, options.audienceShort, options.audienceShort),
         audience: options.audienceLabel
       };
     });
@@ -311,6 +312,7 @@
     var options = {
       subject: niche,
       audienceLabel: AUDIENCES[audienceKey].label,
+      audienceShort: AUDIENCES[audienceKey].short,
       format: el.format.value,
       goal: el.goal.value,
       count: countResult.count
