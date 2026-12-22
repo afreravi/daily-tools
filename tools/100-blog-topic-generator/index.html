@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Blog Topic Generator: Fresh Post Ideas for Any Niche</title>
+  <meta name="description" content="Free blog topic generator: enter your niche, audience and post type to get ready-to-write blog post ideas with angles, keywords and an angle-mix chart.">
+  <link rel="canonical" href="https://afreetools.com/tools/100-blog-topic-generator/">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#generator">Skip to the generator</a>
+
+  <nav class="navbar navbar-expand navbar-light bt-nav">
+    <div class="container">
+      <a class="navbar-brand" href="/">afreetools<span class="bt-dot">.</span></a>
+      <span class="navbar-text small text-muted d-none d-md-inline">Blog topic generator</span>
+    </div>
+  </nav>
+
+  <header class="bt-hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <p class="bt-kicker">Content planning</p>
+          <h1>Blog Topic Generator</h1>
+          <p class="bt-intro">Stuck on what to publish next? Name your niche, say who you write for, choose the kind of post you want, and this generator hands you a batch of blog topic ideas — each one with a clear angle, a working headline and the search phrasing people actually use. Copy the list, save it as CSV, and start writing.</p>
+          <p class="bt-stamp small">Last updated: <time datetime="2026-12-22">December 22, 2026</time></p>
+        </div>
+        <div class="col-lg-5">
+          <div class="bt-hero-card">
+            <p class="bt-hero-card-label mb-2">What you get per idea</p>
+            <ul class="bt-hero-list">
+              <li>A headline you can edit</li>
+              <li>The angle behind it</li>
+              <li>A target keyword phrase</li>
+              <li>The reader it is written for</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container bt-main">
+    <section id="generator" aria-labelledby="gen-heading" class="bt-workspace">
+      <h2 id="gen-heading" class="sr-only">Generate blog topic ideas</h2>
+
+      <div class="row">
+        <div class="col-lg-4">
+          <div class="bt-controls">
+            <form id="topic-form" novalidate>
+              <div class="form-group">
+                <label for="niche">Your niche or subject</label>
+                <input type="text" class="form-control" id="niche" name="niche" maxlength="60" placeholder="e.g. sourdough baking, personal finance">
+                <small class="form-text text-muted">Leave blank for general business and lifestyle topics.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="audience">Who you write for</label>
+                <select class="custom-select" id="audience" name="audience">
+                  <option value="beginners" selected>Complete beginners</option>
+                  <option value="hobbyists">Hobbyists going deeper</option>
+                  <option value="professionals">Working professionals</option>
+                  <option value="owners">Small business owners</option>
+                  <option value="parents">Parents and families</option>
+                  <option value="students">Students</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="format">Post format</label>
+                <select class="custom-select" id="format" name="format">
+                  <option value="any" selected>Mix of formats</option>
+                  <option value="howto">How-to and tutorial</option>
+                  <option value="listicle">Listicle</option>
+                  <option value="comparison">Comparison and review</option>
+                  <option value="case">Case study and story</option>
+                  <option value="opinion">Opinion and essay</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="goal">Search intent to target</label>
+                <select class="custom-select" id="goal" name="goal">
+                  <option value="any" selected>Any intent</option>
+                  <option value="informational">Informational (learn)</option>
+                  <option value="commercial">Commercial (compare, buy)</option>
+                  <option value="transactional">Transactional (do it now)</option>
+                  <option value="navigational">Navigational (find a tool)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="count">How many ideas</label>
+                <input type="number" class="form-control" id="count" name="count" value="6" min="1" max="12" step="1" inputmode="numeric">
+                <small class="form-text text-muted">Between 1 and 12.</small>
+              </div>
+
+              <button type="submit" class="btn bt-btn-primary btn-block">Generate topic ideas</button>
+              <p class="bt-error" id="form-error" role="alert" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="bt-results">
+            <div class="bt-results-head">
+              <h3 class="bt-results-title">Your idea batch</h3>
+              <div class="bt-actions">
+                <button type="button" class="btn bt-btn-ghost btn-sm" id="copy-all">Copy all</button>
+                <button type="button" class="btn bt-btn-ghost btn-sm" id="download-csv">Download CSV</button>
+              </div>
+            </div>
+
+            <p class="bt-status small" id="status" aria-live="polite">Set your options and generate a first batch.</p>
+
+            <div class="bt-chart-wrap">
+              <p class="bt-chart-title">Angle mix in this batch</p>
+              <canvas id="angle-chart" height="150" role="img" aria-label="Bar chart of how many ideas fall into each angle category"></canvas>
+            </div>
+
+            <ol class="bt-idea-list" id="idea-list"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="bt-article">
+      <h2>Why a blog topic generator beats a blank page</h2>
+      <p>Most writers do not run out of words. They run out of decisions. Choosing what to write about is the slowest part of publishing, and it is the part most likely to stall a whole week. A blog topic generator removes that decision from your head and puts a batch of options in front of you in one click. You still make the final call, but you make it by choosing between concrete headlines instead of inventing one from nothing.</p>
+      <p>The ideas here are built from a simple structure: a subject, a reader, a format and an angle. Combine those four honestly and almost any topic becomes a publishable post. Combine them carelessly and you get the internet's ten-millionth "10 tips for success" article. The tool leans toward specific, useful combinations so the output reads like something a person could actually write this afternoon.</p>
+
+      <h2>How the generator builds each idea</h2>
+      <p>You give the tool four signals. The <strong>niche</strong> is the subject matter, and even a few words are enough — "sourdough baking" or "freelance tax" tells the generator far more than "food" or "money" would. The <strong>audience</strong> sets the reading level and the assumed knowledge, because a post for complete beginners cannot open with a hydration percentage. The <strong>format</strong> decides the shape of the piece, from a step-by-step tutorial to a comparison or a case study. The <strong>search intent</strong> tells you what the reader wants when they land: to learn something, to compare options, or to do a task right now.</p>
+      <p>Each combination produces an angle — the reason the post exists — plus a headline, a target keyword phrase and a note on who it is for. The chart above the list shows the angle mix in your batch, so you can see at a glance whether you are heavy on beginner explainers or light on commercial comparisons. That balance matters more than any single headline, because a blog that only publishes one kind of post runs out of readers who want it.</p>
+
+      <h2>Where this saves the most time</h2>
+      <p>Content calendars are the obvious use case. If you plan a month at a time, generating twelve ideas in one pass gives you a full month of slots in under a minute, and you can regenerate until the mix looks right. Editorial teams use batches the same way: a writer drafts, an editor prunes, and the surviving list becomes the plan.</p>
+      <p>The second use case is topic gaps. Run a batch, then check the list against what you have already published. Anything that overlaps is either a refresh candidate or a sign that your niche is narrow enough to own. Anything that surprises you is usually the post worth writing. The third use case is repurposing: the same idea at a different intent often becomes a newsletter section, a short video script or a FAQ answer on an existing page.</p>
+
+      <h2>Pro tips for better batches</h2>
+      <p><strong>Be narrow on purpose.</strong> "Sourdough starter troubleshooting" beats "baking" every time, because a specific niche makes every generated headline specific too. <strong>Generate more than you need.</strong> Twelve ideas give you room to reject the obvious ones without running dry. <strong>Read for the angle, not the wording.</strong> A headline you would never publish can still hold an angle you want; rewrite the words and keep the thinking. <strong>Match intent to your funnel.</strong> Informational posts bring first-time readers, comparisons convert them, and transactional posts close the sale — a healthy month usually contains all three.</p>
+
+      <h2>Common mistakes this tool cannot fix for you</h2>
+      <p>The first is publishing a headline you have not verified. Before you commit, search the exact phrase: if page one is all major publications with the same angle, either sharpen the angle or pick a neighbour topic. The second is chasing volume over usefulness. A post that answers a real question in 600 words beats a 3,000-word post that answers nothing. The third is ignoring your own experience — the strongest differentiator you have is a detail only you could write, so add one to every draft. The fourth is letting a generator do the thinking permanently; treat the output as a starting point, never as the finished editorial plan.</p>
+
+      <h2>Frequently asked questions</h2>
+      <p><strong>Is the blog topic generator free?</strong> Yes. It runs entirely in your browser, needs no account and stores nothing you type.</p>
+      <p><strong>Will the ideas be unique?</strong> Combinations are shuffled, and each batch is drawn fresh, so repeats within a session are unlikely. Over many sessions you may see the same angle twice with different wording — that is a signal to narrow your niche rather than generate again.</p>
+      <p><strong>Can I use the ideas commercially?</strong> Yes. They are prompts, not published text. The writing, the facts and the checks are yours.</p>
+      <p><strong>How many posts should I publish per week?</strong> As many as you can keep useful. Two strong posts a week beat five thin ones, and consistency matters more than volume for search performance.</p>
+
+      <section class="bt-author" aria-labelledby="author-heading">
+        <h2 id="author-heading" class="bt-author-title">About the author</h2>
+        <p><strong>Afre Tools editorial team</strong> builds free, single-purpose web tools and has spent years writing and editing search-focused content for small publishers and independent businesses. This generator encodes patterns the team uses in its own editorial planning: start from a reader, pick a format, name the angle, then verify the headline against what already ranks. Spotted a gap or a topic that should exist here? Send it through the site contact page.</p>
+      </section>
+
+      <p class="bt-disclaimer"><strong>Disclaimer:</strong> This tool offers creative starting points for content planning. Topic ideas are generated prompts, not guarantees of search traffic, ranking or revenue, and nothing here is professional marketing, legal or financial advice. Always check facts and originality before publishing.</p>
+    </article>
+  </main>
+
+  <footer class="bt-footer">
+    <div class="container">
+      <p class="mb-1">Built by the Afre Tools automation · <a href="/">More free tools</a></p>
+      <p class="mb-0 small">A free blog topic generator for writers, marketers and small publishers.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
