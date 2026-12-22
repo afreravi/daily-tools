@@ -104,7 +104,7 @@
 [done] cron expression generator
 [done] half-life calculator
 [done] Random Story Idea Generator
-Blog Topic Generator
+[done] Blog Topic Generator
 Random Question Generator
 Random Icebreaker Generator
 Random Username Generator
