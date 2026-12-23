@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Random Question Generator: Conversation Starters &amp; Prompts</title>
+  <meta name="description" content="Free random question generator: draw icebreakers, deep conversation starters, journal prompts and interview questions, then copy or download the whole list.">
+  <link rel="canonical" href="https://afreetools.com/tools/101-random-question-generator/">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#generator">Skip to the generator</a>
+
+  <nav class="navbar navbar-expand navbar-light rq-nav">
+    <div class="container">
+      <a class="navbar-brand" href="/">afre<span class="rq-dot">.</span>tools</a>
+      <span class="navbar-text small text-muted d-none d-md-inline">Random question generator</span>
+    </div>
+  </nav>
+
+  <header class="rq-hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <p class="rq-kicker">Better questions, better talk</p>
+          <h1>Random Question Generator</h1>
+          <p class="rq-intro">Silence at the dinner table, a blank journal page, or a meeting with five minutes to fill? Pick a category, choose how many questions you want, and draw a fresh set of prompts. Every question is copy-ready, so you can paste it into a chat, a slide deck, a workshop sheet or your notes app in one click.</p>
+          <p class="rq-stamp small">Last updated: <time datetime="2026-12-23">December 23, 2026</time></p>
+        </div>
+        <div class="col-lg-5">
+          <div class="rq-hero-card">
+            <p class="rq-hero-card-label mb-2">Six question pools</p>
+            <ul class="rq-hero-list">
+              <li>Icebreakers for new groups</li>
+              <li>Deep conversation starters</li>
+              <li>Would you rather dilemmas</li>
+              <li>Journal prompts for reflection</li>
+              <li>Interview questions for hiring</li>
+              <li>Fun quiz-style questions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container rq-main">
+    <section id="generator" aria-labelledby="gen-heading" class="rq-workspace">
+      <h2 id="gen-heading" class="sr-only">Generate random questions</h2>
+
+      <div class="row">
+        <div class="col-lg-4">
+          <div class="rq-controls">
+            <form id="question-form" novalidate>
+              <div class="form-group">
+                <label for="category">Question category</label>
+                <select class="form-control" id="category" name="category">
+                  <option value="all" selected>Any category (mixed)</option>
+                  <option value="icebreaker">Icebreakers</option>
+                  <option value="deep">Deep conversation</option>
+                  <option value="rather">Would you rather</option>
+                  <option value="journal">Journal prompts</option>
+                  <option value="interview">Interview questions</option>
+                  <option value="fun">Fun quiz questions</option>
+                </select>
+                <small class="form-text text-muted">Mixed draws from every pool so one group gets variety.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="count">How many questions</label>
+                <input type="number" class="form-control" id="count" name="count" value="6" min="1" max="20" step="1" inputmode="numeric">
+                <small class="form-text text-muted">Between 1 and 20. Default is 6.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="length">Preferred question style</label>
+                <select class="form-control" id="length" name="length">
+                  <option value="any" selected>No preference</option>
+                  <option value="short">Short and punchy</option>
+                  <option value="open">Open-ended and long</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block rq-generate">Draw questions</button>
+              <button type="button" class="btn btn-link btn-block rq-reset" id="reset-btn">Start over</button>
+              <p class="rq-error" id="form-error" role="alert" hidden></p>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="rq-results">
+            <div class="rq-results-head">
+              <div>
+                <h2 class="rq-results-title">Your questions</h2>
+                <p class="rq-results-status small mb-0" id="results-status" aria-live="polite">Nothing drawn yet &mdash; choose a category and press Draw questions.</p>
+              </div>
+              <div class="rq-actions">
+                <button type="button" class="btn btn-sm btn-outline-primary" id="copy-all" disabled>Copy all</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="download-btn" disabled>Download .txt</button>
+              </div>
+            </div>
+
+            <div class="rq-empty" id="empty-state">
+              <p class="mb-1"><strong>No questions yet.</strong></p>
+              <p class="mb-0 small text-muted">Pick a pool, set a count, and your first draw appears here.</p>
+            </div>
+
+            <ol class="rq-list" id="question-list" aria-label="Generated questions"></ol>
+
+            <div class="rq-chart-wrap" id="chart-wrap" hidden>
+              <h3 class="rq-chart-title">Where these questions came from</h3>
+              <canvas id="mix-chart" width="640" height="240" role="img" aria-label="Bar chart of question counts by category"></canvas>
+              <ul class="rq-chart-legend" id="chart-legend"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="rq-article">
+      <h2>Why a random question beats "anyone got anything to say?"</h2>
+      <p>A question generator is a small tool with a large effect. Most conversations do not stall because people have nothing to say; they stall because nobody knows where to begin. A random prompt removes that friction. Instead of scanning your memory for the perfect opener, you draw one, read it out loud, and let the group take over from there.</p>
+      <p>Teachers use random questions to fill the last five minutes of a lesson. Team leads use them as warm-ups before a retro. Hosts use them to break the ice before the food arrives. Writers use them as journal prompts when the page is blank. The tool below does the same job for all of them, because a good question works in every one of those settings.</p>
+
+      <h2>How the generator works</h2>
+      <p>The tool holds six curated pools: icebreakers, deep conversation starters, would-you-rather dilemmas, journal prompts, interview questions and light quiz-style questions. When you press <strong>Draw questions</strong>, the script picks entries from the selected pool without repeating a question inside the same draw. If you choose the mixed category, it draws round-robin across all six pools, which keeps a group from getting five variations of the same idea.</p>
+      <p>The optional style filter is a simple length rule. <em>Short and punchy</em> prefers questions under roughly sixty characters, <em>open-ended</em> prefers longer, reflective ones, and <em>no preference</em> ignores the filter entirely. If a pool cannot satisfy your request, the generator says so instead of quietly padding the list with duplicates. Every question appears as a numbered card with its pool name attached, plus one-click copy for a single question and a copy-all button for the whole set.</p>
+
+      <h2>Five ways people actually use it</h2>
+      <p><strong>Dinner parties and family visits.</strong> Draw one icebreaker and one would-you-rather and let the table argue. It works because the questions are low-stakes and slightly playful.</p>
+      <p><strong>Team stand-ups and retrospectives.</strong> A question before the agenda gives quieter colleagues a speaking turn early, which usually makes the rest of the meeting easier.</p>
+      <p><strong>Journaling and reflection.</strong> Pull three journal prompts each morning, answer whichever one you have energy for, and leave the other two for a slow day.</p>
+      <p><strong>Hiring and one-to-ones.</strong> The interview pool holds behavioural prompts you can adapt, but treat them as starting points rather than a script, because good interviewers follow up on the answer they actually get.</p>
+      <p><strong>Classrooms and study groups.</strong> Quiz-style questions make a quick round of five before a lesson ends, and the download button gives you a plain text file for a worksheet.</p>
+
+      <h2>Pro tips for getting a good conversation</h2>
+      <p>Ask one question at a time. Firing three prompts at a group makes people answer the easiest one. Answer the first question yourself before you pass it on: it sets the depth and shows that you are willing to go first. Skip anything that lands flat without apologising, and if a question sparks a story, stay with the story instead of rushing to the next prompt.</p>
+      <p>For journaling, keep a shortlist. Draw ten prompts, copy the three you like into your notes, and close the tab. A prompt works better when you revisit the same question a few days later and see how the answer changed.</p>
+
+      <h2>Common mistakes to avoid</h2>
+      <p>The biggest one is treating the list as a script. Questions are doors, not destinations. The second is asking something too personal too early, so save the deep pool for people who have already shared something. Third, do not read the whole draw out before people answer the first question, because it kills momentum. And finally, do not mistake a random prompt for a diagnosis, a personality test or professional advice. It is a nudge, nothing more.</p>
+
+      <h2>Frequently asked questions</h2>
+      <details class="rq-faq">
+        <summary>Are the questions the same every time?</summary>
+        <p>No. Each draw shuffles the pool, so repeated draws from the same category give different sets. Within a single draw you will never see the same question twice.</p>
+      </details>
+      <details class="rq-faq">
+        <summary>Can I use these questions commercially?</summary>
+        <p>Yes. Paste them into workshops, slides, newsletters or handouts. Attribution is welcome but not required.</p>
+      </details>
+      <details class="rq-faq">
+        <summary>Why did the generator refuse my request?</summary>
+        <p>Each pool has a fixed size, and the style filter narrows it further. If you ask for twenty short interview questions and only twelve fit, the tool says so rather than repeating itself. Lower the count or set the style back to no preference.</p>
+      </details>
+      <details class="rq-faq">
+        <summary>How many questions should I draw for a group?</summary>
+        <p>Six is a comfortable default for a dinner or a warm-up. For a workshop, draw twelve to twenty and keep the extras in reserve.</p>
+      </details>
+      <details class="rq-faq">
+        <summary>Do the questions work for remote teams?</summary>
+        <p>They do, especially the icebreaker and would-you-rather pools. Read the question in the chat and ask everyone to answer in one sentence, because typed answers often come faster than spoken ones.</p>
+      </details>
+      <details class="rq-faq">
+        <summary>Is anything stored or sent anywhere?</summary>
+        <p>No. The generator runs entirely in your browser with plain JavaScript. Nothing you draw is uploaded, tracked or saved between visits.</p>
+      </details>
+
+      <section class="rq-author">
+        <h2 class="rq-author-title">About the author</h2>
+        <p><strong>Written by the afretools editorial team.</strong> We build small, free browser tools and write the documentation that goes with them. Our question pools are assembled and reviewed by facilitators, teachers and hiring managers who use prompts in real rooms, and each pool is trimmed to the questions that actually start talk rather than the ones that only sound clever on paper. Suggestions for new prompts are always welcome.</p>
+      </section>
+
+      <p class="rq-disclaimer small text-muted"><strong>Disclaimer:</strong> This generator is provided for entertainment and educational use. Questions are neutral prompts, not professional advice on relationships, mental health, hiring decisions or legal matters. Use judgement about what suits your group, and respect anyone who prefers to pass.</p>
+    </article>
+  </main>
+
+  <footer class="rq-footer">
+    <div class="container">
+      <p class="mb-0 small text-muted">&copy; 2026 afretools. Free browser tools, no sign-up required.</p>
+    </div>
+  </footer>
+
+  <div class="rq-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

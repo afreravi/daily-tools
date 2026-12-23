@@ -138,3 +138,4 @@ Full build rules live in [GUIDELINES.md](GUIDELINES.md): Bootstrap 4.6, light th
 | 098 | half-life-calculator | Free half-life calculator: enter a starting amount, half-life and elapsed time to get the remaining quantity, percentage left, decay constant, a decay curve and a step-by-step table. |
 | 099 | random-story-idea-generator | Free random story idea generator: spin a genre, tone and audience into a story seed with a title, logline, protagonist, setting, conflict and twist, plus a live genre chart. |
 | 100 | blog-topic-generator | Free blog topic generator: name your niche, audience and post type to get ready-to-write blog ideas with angles, keywords and an angle-mix chart. |
+| 101 | random-question-generator | Free random question generator: draw icebreakers, deep conversation starters, would-you-rather dilemmas, journal prompts, interview questions or quiz questions, then copy or download the set. |

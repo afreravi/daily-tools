@@ -105,6 +105,6 @@
 [done] half-life calculator
 [done] Random Story Idea Generator
 [done] Blog Topic Generator
-Random Question Generator
+[done] Random Question Generator | 101-random-question-generator
 Random Icebreaker Generator
 Random Username Generator
