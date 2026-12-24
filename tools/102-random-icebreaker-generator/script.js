@@ -221,7 +221,7 @@
     var padTop = 18;
     var plotW = cssWidth - padLeft - 16;
     var plotH = cssHeight - padBottom - padTop;
-    var maxVal = Math.max(1, counts.light, counts.warm, counts.deep);
+    var maxVal = Math.ceil(Math.max(3, counts.light, counts.warm, counts.deep) / 3) * 3;
 
     ctx.strokeStyle = '#e6dbf2';
     ctx.lineWidth = 1;
