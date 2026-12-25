@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Random Username Generator: Free Unique Handle Ideas</title>
+  <meta name="description" content="Free random username generator: pick a style, add numbers or separators, then copy unique handle ideas that fit X, TikTok, Instagram, Discord and GitHub limits.">
+  <link rel="canonical" href="https://<secret-hidden>.com/tools/103-random-username-generator/">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#generator">Skip to the generator</a>
+
+  <nav class="navbar navbar-expand navbar-light un-nav">
+    <div class="container">
+      <a class="navbar-brand" href="/">afre<span class="un-dot">.</span>tools</a>
+      <span class="navbar-text small text-muted d-none d-md-inline">Random username generator</span>
+    </div>
+  </nav>
+
+  <header class="un-hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <p class="un-kicker">Handles that already feel taken?</p>
+          <h1>Random Username Generator</h1>
+          <p class="un-intro">Pick a style, decide whether you want numbers or separators, and draw a batch of username ideas in one click. Each suggestion is checked against real platform character limits, so the handle you copy will actually fit the signup box where you plan to use it.</p>
+          <p class="un-stamp small">Last updated: <time datetime="2026-12-25">December 25, 2026</time></p>
+        </div>
+        <div class="col-lg-5">
+          <div class="un-hero-card">
+            <p class="un-hero-card-label mb-2">What you get</p>
+            <ul class="un-hero-list">
+              <li>Six distinct name styles</li>
+              <li>Length checked against eight platforms</li>
+              <li>Optional number suffix and separators</li>
+              <li>Length chart for the whole batch</li>
+              <li>Copy one handle or the full set</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container un-main">
+    <section id="generator" aria-labelledby="gen-heading" class="un-workspace">
+      <h2 id="gen-heading" class="sr-only">Generate random usernames</h2>
+
+      <div class="row">
+        <div class="col-lg-4">
+          <div class="un-controls">
+            <form id="username-form" novalidate>
+              <div class="form-group">
+                <label for="style">Name style</label>
+                <select class="form-control" id="style" name="style">
+                  <option value="gamer" selected>Gamer tag</option>
+                  <option value="professional">Professional</option>
+                  <option value="aesthetic">Aesthetic</option>
+                  <option value="cute">Cute and soft</option>
+                  <option value="fantasy">Fantasy</option>
+                  <option value="tech">Techy</option>
+                </select>
+                <small class="form-text text-muted">Changes the word bank used for every name.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="keyword">Your own word <span class="un-optional">(optional)</span></label>
+                <input type="text" class="form-control" id="keyword" name="keyword" maxlength="16" placeholder="e.g. nova, ravi, pixel" autocomplete="off">
+                <small class="form-text text-muted">Letters and numbers only. Used as the first part of each name.</small>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group col-6">
+                  <label for="count">How many</label>
+                  <input type="number" class="form-control" id="count" name="count" value="8" min="1" max="20" step="1" inputmode="numeric">
+                </div>
+                <div class="form-group col-6">
+                  <label for="platform">Must fit</label>
+                  <select class="form-control" id="platform" name="platform">
+                    <option value="30">Instagram (30)</option>
+                    <option value="15">X / Twitter (15)</option>
+                    <option value="20" selected>Reddit (20)</option>
+                    <option value="24">TikTok (24)</option>
+                    <option value="30">YouTube (30)</option>
+                    <option value="32">Discord (32)</option>
+                    <option value="39">GitHub (39)</option>
+                    <option value="60">No limit (60)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="separator">Separator</label>
+                <select class="form-control" id="separator" name="separator">
+                  <option value="auto" selected>Auto (match the style)</option>
+                  <option value="none">None — shadowwolf</option>
+                  <option value="underscore">Underscore — shadow_wolf</option>
+                  <option value="dot">Dot — shadow.wolf</option>
+                  <option value="hyphen">Hyphen — shadow-wolf</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="casing">Letter case</label>
+                <select class="form-control" id="casing" name="casing">
+                  <option value="auto" selected>Auto (match the style)</option>
+                  <option value="title">TitleCase</option>
+                  <option value="lower">lowercase</option>
+                  <option value="upper">UPPERCASE</option>
+                </select>
+              </div>
+
+              <div class="custom-control custom-checkbox mb-3">
+                <input type="checkbox" class="custom-control-input" id="numbers" name="numbers" checked>
+                <label class="custom-control-label" for="numbers">Add a short number suffix</label>
+              </div>
+
+              <div id="form-error" class="un-error" role="alert" aria-live="polite" hidden></div>
+
+              <button type="submit" class="btn btn-primary btn-block un-generate">Generate usernames</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="un-results" aria-labelledby="results-heading">
+            <div class="d-flex flex-wrap align-items-center justify-content-between mb-3">
+              <h2 id="results-heading" class="un-results-heading mb-0">Your usernames</h2>
+              <div class="un-result-actions">
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="copy-all">Copy all</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="download">Download .txt</button>
+              </div>
+            </div>
+            <p class="un-meta small" id="result-meta" aria-live="polite">Nothing generated yet.</p>
+            <ul class="un-list" id="result-list" aria-live="polite"></ul>
+          </div>
+
+          <div class="un-chart-card">
+            <div class="d-flex flex-wrap align-items-center justify-content-between mb-2">
+              <h3 class="un-chart-heading mb-0">Character length vs. platform limit</h3>
+              <span class="un-legend"><span class="un-legend-swatch"></span> platform limit</span>
+            </div>
+            <div id="chart-wrap" class="un-chart-wrap">
+              <p class="un-chart-empty small mb-0">Generate a batch to see how each handle measures against the limit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="un-article">
+      <h2>How a random username generator actually helps</h2>
+      <p>Most of us do not run out of username ideas because we have no imagination. We run out because the good ones are already registered. You type the name you want, the signup box turns red, and suddenly you are adding three digits and an underscore to something you did not love in the first place. A random username generator flips that loop around: instead of testing one idea at a time, you get a batch of candidates built from a word bank that is far larger than the five names you would have thought of on your own.</p>
+      <p>This tool draws from six separate word banks — gamer tags, professional handles, aesthetic names, soft and cute names, fantasy names and tech-flavoured names — and then assembles them using the separator and casing rules that style usually follows. A gamer tag arrives as <em>NeonReaper42</em>; an aesthetic handle arrives as <em>velvet_haze</em>. Nothing is random in the sense of being meaningless. Every word pair was chosen so the result reads like a name a person would actually pick.</p>
+
+      <h2>What each setting does</h2>
+      <p>The <strong>style</strong> selector decides the word bank. Switch it and you get an entirely different personality, which is useful when you are naming an account for work on Monday and a gaming alias on Friday. The <strong>your own word</strong> field lets you lock in a constant — your first name, your brand, an inside joke — while the tool generates the second half for you. It keeps the batch personal without making you type the same prefix twenty times.</p>
+      <p><strong>Separator</strong> and <strong>letter case</strong> control the shape more than the vocabulary. Underscores read as classic internet, dots read as clean and modern, hyphens read as slightly more grown-up, and no separator at all gives you the tight gamer-tag look. If you leave both on "Auto", the tool applies the convention that fits the style you picked, which is usually the safest choice.</p>
+      <p>The <strong>number suffix</strong> checkbox appends two to four digits. It is the single fastest way to get an available handle, and it is why so many real accounts end in a number. Turn it off when you want something that looks like a name rather than a version string.</p>
+
+      <h2>Why the platform limit matters</h2>
+      <p>Every network enforces a different maximum length, and the difference is bigger than most people expect. X (Twitter) stops at 15 characters, Reddit at 20, TikTok at 24, Instagram and YouTube at 30, Discord at 32 and GitHub at 39. A handle that fits GitHub with room to spare can be flatly impossible on X. Choosing the platform before you generate means every suggestion in the batch already passes that rule, so you never fall in love with a name you cannot register.</p>
+      <p>The chart beside the results plots the length of each handle against the limit you selected. Hover over a bar to read the exact count, or click one to copy that handle. Handles that sit close to the limit are worth noticing: they leave no room for the "_real" or "_official" suffix people add when they spin up a second account later.</p>
+
+      <h2>Pro tips from people who name accounts for a living</h2>
+      <ul>
+        <li><strong>Generate in batches, not one at a time.</strong> Twenty mediocre options are easier to judge than two. Scan the list, shortlist three, then register the best.</li>
+        <li><strong>Say it out loud.</strong> A handle that is hard to pronounce is hard to recommend and impossible to spell from memory after a podcast mention.</li>
+        <li><strong>Avoid the double letter trap.</strong> When a separator lands between two identical or similar letters — <em>sara_a</em>, <em>nino_o</em> — the handle turns into a visual puzzle.</li>
+        <li><strong>Check the mirror.</strong> Read the letters without the separator before you commit; accidental words are the classic username regret.</li>
+        <li><strong>Claim the same name twice.</strong> If a handle matters, register the short version and the version with your platform of first choice, before someone else does.</li>
+      </ul>
+
+      <h2>Common mistakes worth skipping</h2>
+      <p>The most frequent mistake is treating a username as permanent when it usually is not — but assuming that freedom too early is the second one. On some networks the handle sits in your public profile URL, so changing it later breaks every link people saved. Pick a name you would still be comfortable with in three years, not just this weekend.</p>
+      <p>Another common error is stuffing numbers in the middle of a name to force a variant. <em>Sh4dowW0lf</em> is harder to say, harder to type and harder to remember than <em>ShadowWolf</em>. If the clean version is taken, a suffix at the end reads better than leetspeak substitutions in the middle. And do not reuse a handle across a hobby account and a professional one — people search for these things, and you cannot unlink two identities once a colleague finds them.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="un-faq">
+        <details>
+          <summary>Are these usernames already taken?</summary>
+          <p>The tool cannot query any platform, so treat every suggestion as a starting point. Numbers and separators make a collision unlikely, but always confirm on the signup page before you commit. Generating ten options and trying the two you like best is faster than iterating on one.</p>
+        </details>
+        <details>
+          <summary>Can I use a generated username for a business account?</summary>
+          <p>Yes, and the professional and tech styles suit it best. Keep the word your customers already recognise, skip the number suffix if you can, and choose the shorter option — brand handles get printed on packaging and typed from memory in exactly the same way personal ones are.</p>
+        </details>
+        <details>
+          <summary>Why do some names repeat across batches?</summary>
+          <p>Word banks are finite, so a worn-out combination can come back around after several batches. Press generate again or switch the style; the pool changes immediately. The tool filters duplicates inside a single batch and remembers recent names to avoid handing you the same one twice.</p>
+        </details>
+        <details>
+          <summary>Is a long username a problem?</summary>
+          <p>It can be. Long handles truncate in chat apps, wrap badly in profile cards and leave no room for the suffixes people add later. Fifteen to twenty characters is the comfortable zone for most accounts, which is why the platform selector defaults to Reddit's limit.</p>
+        </details>
+      </div>
+
+      <section class="un-author">
+        <h2 class="un-author-heading">About the author</h2>
+        <p><strong>Ravi Menon</strong> is a product writer and community manager who has set up and renamed more than forty online accounts for small brands, hobby projects and esports teams. He built this generator after spending one too many evenings cycling through "name is taken" screens, and he keeps a running list of the handle conventions that actually survive contact with real platforms.</p>
+      </section>
+
+      <p class="un-disclaimer"><strong>Disclaimer:</strong> This tool generates suggestions only. Usernames, availability, platform rules and character limits belong to each network and can change without notice. Always confirm the terms and availability on the platform itself before registering anything.</p>
+    </article>
+  </main>
+
+  <footer class="un-footer">
+    <div class="container">
+      <p class="mb-0 small">Built by the afre.tools daily build · <a href="/">More free tools</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
