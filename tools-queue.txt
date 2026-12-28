@@ -108,3 +108,27 @@
 [done] Random Question Generator | 101-random-question-generator
 [done] Random Icebreaker Generator
 [done] Random Username Generator
+XML to JSON Converter
+Sakrete calculator
+401k calculator
+ERA Calculator (Earned Run Average)
+Cross stitch calculator​
+Waist to Hip Ratio Calculator
+facebook ad cost calculator​
+Etsy profit calculator​
+Sentence shortener
+Fake Address Generator | For Canada, US, Australia and Singapure countries 
+Random Book Generator
+Random Meal Generator
+Random Workout Generator
+random pokemon generator
+random website generator
+random job generator
+random profession generator
+random adjective generator
+random cartoon character generator | can we add respective picture as well from free jpeg (API/JSON), can be hosted on our server
+random celebrity generator  | can we add respective picture as well from free jpeg (API/JSON), can be hosted on our server
+random disney movie generator | photo as well
+random flag generator
+random ip generator
+random year generator
