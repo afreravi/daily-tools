@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>XML to JSON Converter – Free Online XML Parser &amp; Formatter</title>
+<meta name="description" content="Convert XML to JSON free in your browser. Paste XML, choose attribute and text handling, then get pretty-printed JSON with stats, a tag chart and one-click copy.">
+<link rel="canonical" href="https://afreetools.com/tools/104-xml-to-json-converter/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../index.html">Afre<span>tools</span></a>
+    <p class="brand-tag">Free browser tools, no sign-up</p>
+  </div>
+</header>
+
+<main class="container py-4 py-md-5" id="main">
+  <div class="row">
+    <div class="col-lg-10 mx-auto">
+      <h1 class="page-title">XML to JSON Converter</h1>
+      <p class="lead text-muted">Paste XML, pick how attributes and text should be treated, and read the JSON instantly. Everything runs in your browser — nothing is uploaded.</p>
+      <p class="updated-line">Last updated: 29 December 2026</p>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-lg-6 mb-4">
+      <div class="card panel">
+        <div class="card-body">
+          <label for="xmlInput" class="field-label">XML input</label>
+          <textarea id="xmlInput" class="form-control code-area" rows="14" spellcheck="false" aria-describedby="xmlHelp" placeholder="&lt;catalog&gt;&#10;  &lt;book id=&quot;1&quot;&gt;&#10;    &lt;title&gt;Dune&lt;/title&gt;&#10;  &lt;/book&gt;&#10;&lt;/catalog&gt;"></textarea>
+          <small id="xmlHelp" class="form-text text-muted">Well-formed XML only. Paste a document, a fragment wrapped in one root, or an RSS feed.</small>
+
+          <div class="row mt-3">
+            <div class="col-sm-6 mb-2">
+              <label for="attrPrefix" class="field-label small">Attribute prefix</label>
+              <input type="text" id="attrPrefix" class="form-control form-control-sm" value="@" maxlength="3" aria-describedby="attrHelp">
+              <small id="attrHelp" class="form-text text-muted">Use <code>@</code> for JSON conventions or leave blank.</small>
+            </div>
+            <div class="col-sm-6 mb-2">
+              <label for="textKey" class="field-label small">Mixed text key</label>
+              <input type="text" id="textKey" class="form-control form-control-sm" value="#text" maxlength="12">
+              <small class="form-text text-muted">Holds text beside attributes.</small>
+            </div>
+          </div>
+
+          <div class="form-check mt-2">
+            <input class="form-check-input" type="checkbox" id="coerceTypes" checked>
+            <label class="form-check-label" for="coerceTypes">Convert numbers and booleans to JSON types</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="stripNs">
+            <label class="form-check-label" for="stripNs">Strip namespace prefixes from keys</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="keepEmpty">
+            <label class="form-check-label" for="keepEmpty">Keep empty elements as <code>""</code></label>
+          </div>
+
+          <div class="btn-row mt-4">
+            <button type="button" id="convertBtn" class="btn btn-primary">Convert to JSON</button>
+            <button type="button" id="sampleBtn" class="btn btn-outline-secondary">Load sample</button>
+            <button type="button" id="clearBtn" class="btn btn-link">Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6 mb-4">
+      <div class="card panel panel-output">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <label for="jsonOutput" class="field-label mb-0">JSON output</label>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Output format">
+              <button type="button" id="prettyBtn" class="btn btn-outline-primary active" aria-pressed="true">Pretty</button>
+              <button type="button" id="minifyBtn" class="btn btn-outline-primary" aria-pressed="false">Minify</button>
+            </div>
+          </div>
+          <textarea id="jsonOutput" class="form-control code-area output-area" rows="14" readonly spellcheck="false" aria-live="polite" placeholder="Converted JSON appears here."></textarea>
+          <div id="statusMsg" class="status-msg" role="alert" aria-live="polite"></div>
+          <div class="btn-row mt-3">
+            <button type="button" id="copyBtn" class="btn btn-primary btn-sm">Copy JSON</button>
+            <button type="button" id="downloadBtn" class="btn btn-outline-secondary btn-sm">Download .json</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-6 mb-4">
+      <div class="card panel h-100">
+        <div class="card-body">
+          <h2 class="h6 panel-title">Document statistics</h2>
+          <dl class="stat-grid" id="statGrid">
+            <div><dt>Elements</dt><dd id="statElements">—</dd></div>
+            <div><dt>Attributes</dt><dd id="statAttrs">—</dd></div>
+            <div><dt>Max depth</dt><dd id="statDepth">—</dd></div>
+            <div><dt>JSON size</dt><dd id="statSize">—</dd></div>
+          </dl>
+          <p class="text-muted small mb-0">Depth counts nested element levels. JSON size is the UTF-8 byte length of the generated output.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6 mb-4">
+      <div class="card panel h-100">
+        <div class="card-body">
+          <h2 class="h6 panel-title">Most repeated element names</h2>
+          <canvas id="nameChart" width="520" height="240" role="img" aria-label="Bar chart of the most frequent XML element names in your document"></canvas>
+          <p class="text-muted small mb-0" id="chartNote">Convert a document to see which tags dominate its structure.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-lg-10 mx-auto article">
+      <h2>What this XML to JSON converter does</h2>
+      <p>XML and JSON both describe structured data, but they were designed in different decades for different audiences. XML wraps values in verbose tags and lets you attach attributes to any element. JSON keeps objects and arrays lean. This converter reads a well-formed XML document in your browser, walks every element and attribute, and produces JSON you can paste straight into an API test, a config file or a database import.</p>
+      <p>Nothing leaves your machine. The parsing happens with the browser's own <code>DOMParser</code>, the conversion is plain JavaScript, and the result is rendered into a text area you can copy. That matters when the XML contains customer records, invoices, export files or anything else you would rather not send to an unknown server.</p>
+
+      <h2>How the conversion works</h2>
+      <p>Each XML element becomes a JSON key. If an element repeats, the converter turns that key into an array so no data is silently dropped. Leaf elements collapse to a simple value: <code>&lt;title&gt;Dune&lt;/title&gt;</code> becomes <code>"title": "Dune"</code>. Elements that carry attributes and text at the same time keep both, with the text stored under a key you control (default <code>#text</code>) and attributes prefixed with <code>@</code>. That pairing is the de facto standard used by tools such as xml2js, so the output looks familiar to most developers.</p>
+      <p>Four switches let you tune the shape of the result:</p>
+      <ul>
+        <li><strong>Attribute prefix</strong> — keep <code>@</code>, use <code>_</code>, or clear it entirely if your consumer expects flat keys.</li>
+        <li><strong>Type coercion</strong> — <code>"42"</code> becomes <code>42</code> and <code>"true"</code> becomes <code>true</code>. Turn it off when leading zeros, version strings or IDs must stay text.</li>
+        <li><strong>Namespace stripping</strong> — <code>soap:Body</code> becomes <code>Body</code>, which keeps JSON keys readable.</li>
+        <li><strong>Keep empty elements</strong> — emit <code>""</code> instead of dropping self-closing tags, useful for schema fidelity.</li>
+      </ul>
+
+      <h2>When you need XML to JSON</h2>
+      <p>Most modern APIs speak JSON, but a lot of important plumbing still speaks XML: SOAP services, RSS and Atom feeds, sitemaps, banking and payment files, SVG assets, and legacy exports from ERP or CRM systems. A typical task is testing a SOAP endpoint by hand — you get an XML envelope back and need to inspect one nested field. Converting to JSON gives you indentation, collapsible structure and something you can paste into Postman or a unit test fixture.</p>
+      <p>Data migration is the other common case. A sitemap with thousands of <code>&lt;url&gt;</code> entries becomes a JSON array you can load into a script in one line. An RSS feed becomes an object you can map over. A nightly XML export becomes a seed file for a document database.</p>
+
+      <h2>Pro tips from daily use</h2>
+      <p><strong>Wrap fragments.</strong> XML allows exactly one root element. If you paste three sibling tags, the parser will complain. Wrap them in a temporary <code>&lt;root&gt;</code> and delete that key afterwards.</p>
+      <p><strong>Watch repeated tags.</strong> A single <code>&lt;item&gt;</code> becomes an object, two become an array. Code that always expects an array should use a safe accessor rather than assuming the shape.</p>
+      <p><strong>Check depth before you ship.</strong> The statistics panel shows maximum nesting depth. Anything deeper than about eight levels usually means the schema is fighting you, and a flattened projection will be easier to query.</p>
+      <p><strong>Use the chart as a sanity check.</strong> The bar chart counts element names, so a document that should hold 500 line items but shows a single <code>item</code> bar has probably been truncated upstream.</p>
+
+      <h2>Common mistakes</h2>
+      <p>Turning off type coercion is the fix for ZIP codes such as <code>01234</code> turning into <code>1234</code>, and for long numeric IDs that lose precision in JavaScript once they pass 2<sup>53</sup>. Leaving namespace prefixes in place is the fix for keys like <code>ns2:Amount</code> that break property access in typed languages. And treating the output as a stable contract without checking the source is risky: attribute-heavy XML often needs a second pass before it matches the JSON schema your downstream service expects.</p>
+
+      <h2>Frequently asked questions</h2>
+      <p><strong>Is this converter free and private?</strong> Yes. There is no account, no quota and no upload; the conversion runs locally in your browser tab.</p>
+      <p><strong>Can it handle large files?</strong> It handles a few megabytes comfortably. Very large files are limited by browser memory, so split exports of hundreds of megabytes first.</p>
+      <p><strong>Why did my attribute disappear?</strong> Attributes are kept with the prefix you set. If you cleared the prefix and an attribute shares a name with a child element, the later value wins — restore <code>@</code> to keep both.</p>
+      <p><strong>Does it validate my XML?</strong> It reports malformed markup, but it does not check against a DTD or XSD schema.</p>
+      <p><strong>Can I convert JSON back to XML?</strong> Not on this page; this tool is deliberately one-directional so the mapping rules stay predictable.</p>
+
+      <h2>About the author</h2>
+      <p>This tool is maintained by the Afretools team, a small group of engineers who build browser-only utilities for data wrangling, text processing and quick calculations. The conversion rules follow the widely used xml2js conventions so output behaves the way most JavaScript developers expect, and each release is checked against real SOAP responses, RSS feeds and sitemap files before it ships.</p>
+
+      <p class="disclaimer"><strong>Disclaimer:</strong> This converter is provided for convenience. Always verify critical output before using it in production systems, and avoid pasting secrets or personal data into any third-party tool — even one that runs locally, since browser extensions can read page content.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="mb-0">Afretools — free utilities that run in your browser.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

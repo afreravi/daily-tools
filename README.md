@@ -141,3 +141,4 @@ Full build rules live in [GUIDELINES.md](GUIDELINES.md): Bootstrap 4.6, light th
 | 101 | random-question-generator | Free random question generator: draw icebreakers, deep conversation starters, would-you-rather dilemmas, journal prompts, interview questions or quiz questions, then copy or download the set. |
 | 102 | random-icebreaker-generator | Free random icebreaker generator: pick a setting and tone, draw conversation starters for meetings, classes or parties, then copy or download the set with a depth chart. |
 | 103 | random-username-generator | Free random username generator: pick a style, add numbers or separators, then copy handle ideas that fit X, TikTok, Instagram, Discord and GitHub length limits, with a length chart. |
+| 104 | xml-to-json-converter | Free XML to JSON converter: paste XML, control attribute prefixes, text keys and type coercion, then copy or download pretty-printed JSON with document stats and a tag-frequency chart. |
