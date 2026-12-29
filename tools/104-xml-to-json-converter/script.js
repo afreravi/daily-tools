@@ -77,7 +77,8 @@
     if (node.attributes) {
       for (var a = 0; a < node.attributes.length; a++) {
         var attr = node.attributes[a];
-        var attrName = el.stripNs.checked && attr.localName ? attr.localName : attr.name;
+        var isNsDecl = attr.name === 'xmlns' || attr.name.indexOf('xmlns:') === 0;
+        var attrName = !isNsDecl && el.stripNs.checked && attr.localName ? attr.localName : attr.name;
         obj[prefix + attrName] = coerceText(attr.value.trim());
         keyCount++;
       }
