@@ -109,7 +109,7 @@
 [done] Random Icebreaker Generator
 [done] Random Username Generator
 [done] XML to JSON Converter
-Sakrete calculator
+[done] Sakrete calculator
 401k calculator
 ERA Calculator (Earned Run Average)
 Cross stitch calculator​
