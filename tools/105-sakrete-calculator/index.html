@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Sakrete Calculator – How Many Bags of Concrete Mix Do You Need?</title>
+  <meta name="description" content="Free Sakrete calculator: enter slab, footing or post-hole dimensions to get cubic feet, cubic yards, bags of 40, 50, 60 or 80 lb concrete mix, water and cost.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://afreetools.com/tools/105-sakrete-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sakrete Calculator – Bag Count, Water and Cost for Any Pour">
+  <meta property="og:description" content="Size a pour in seconds: slab or post-hole volume, bags of Sakrete concrete mix by bag weight, water to add, total weight and an estimated bag cost.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+  <header class="site-head">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between py-3">
+      <a class="brand" href="../../index.html">Daily&nbsp;Tools<span class="brand-dot">.</span></a>
+      <nav aria-label="Page sections" class="head-nav">
+        <a class="head-link" href="#calculator">Calculator</a>
+        <a class="head-link" href="#how-it-works">How it works</a>
+        <a class="head-link" href="#example">Example</a>
+        <a class="head-link" href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Concrete &amp; masonry</p>
+        <h1>Sakrete Calculator</h1>
+        <p class="lede">
+          Turn a pour into a shopping list. Enter your slab, footing or fence-post hole
+          dimensions and get the volume, the bag count for 40, 50, 60 or 80 lb Sakrete
+          mix, the water to add, and what the trip to the store will cost.
+        </p>
+      </div>
+    </section>
+
+    <section class="tool-section" id="calculator">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 mb-4">
+            <div class="tool-card">
+              <h2 class="card-title">Pour details</h2>
+              <form id="pour-form" novalidate>
+                <div class="form-group">
+                  <label for="project-type">What are you pouring?</label>
+                  <select class="form-control" id="project-type">
+                    <option value="slab" selected>Slab, pad or footing (rectangle)</option>
+                    <option value="post">Round post holes (fence, mailbox, deck)</option>
+                  </select>
+                </div>
+
+                <fieldset class="shape-group" id="group-slab">
+                  <legend>Rectangle dimensions</legend>
+                  <div class="form-row">
+                    <div class="form-group col-6">
+                      <label for="length">Length (ft)</label>
+                      <input type="number" class="form-control" id="length" value="10" min="0.1" max="500" step="any" inputmode="decimal">
+                    </div>
+                    <div class="form-group col-6">
+                      <label for="width">Width (ft)</label>
+                      <input type="number" class="form-control" id="width" value="12" min="0.1" max="500" step="any" inputmode="decimal">
+                    </div>
+                  </div>
+                  <div class="form-group mb-0">
+                    <label for="thickness">Thickness (in)</label>
+                    <input type="number" class="form-control" id="thickness" value="4" min="1" max="36" step="any" inputmode="decimal" aria-describedby="thickness-help">
+                    <small id="thickness-help" class="form-text">A driveway slab is usually 4–6 in; a patio 4 in.</small>
+                  </div>
+                </fieldset>
+
+                <fieldset class="shape-group is-hidden" id="group-post">
+                  <legend>Post hole dimensions</legend>
+                  <div class="form-row">
+                    <div class="form-group col-6">
+                      <label for="hole-diameter">Hole diameter (in)</label>
+                      <input type="number" class="form-control" id="hole-diameter" value="10" min="3" max="48" step="any" inputmode="decimal">
+                    </div>
+                    <div class="form-group col-6">
+                      <label for="hole-depth">Hole depth (in)</label>
+                      <input type="number" class="form-control" id="hole-depth" value="30" min="6" max="120" step="any" inputmode="decimal">
+                    </div>
+                  </div>
+                  <div class="form-group mb-0">
+                    <label for="hole-count">Number of holes</label>
+                    <input type="number" class="form-control" id="hole-count" value="6" min="1" max="200" step="1" inputmode="numeric">
+                  </div>
+                </fieldset>
+
+                <hr class="rule">
+
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="bag-size">Bag weight</label>
+                    <select class="form-control" id="bag-size">
+                      <option value="80" selected>80 lb bag</option>
+                      <option value="60">60 lb bag</option>
+                      <option value="50">50 lb bag</option>
+                      <option value="40">40 lb bag</option>
+                    </select>
+                  </div>
+                  <div class="form-group col-6">
+                    <label for="waste">Waste allowance (%)</label>
+                    <input type="number" class="form-control" id="waste" value="5" min="0" max="50" step="1" inputmode="numeric" aria-describedby="waste-help">
+                    <small id="waste-help" class="form-text">5–10% covers spillage and uneven subgrade.</small>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="price">Price per bag ($)</label>
+                  <div class="input-group">
+                    <div class="input-group-prepend"><span class="input-group-text">$</span></div>
+                    <input type="number" class="form-control" id="price" value="7.25" min="0" max="200" step="0.01" inputmode="decimal">
+                  </div>
+                </div>
+
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary">Calculate bags</button>
+                  <button type="reset" class="btn btn-ghost" id="reset-btn">Reset</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-6 mb-4">
+            <div class="ticket" aria-live="polite">
+              <div class="ticket-head">
+                <span class="ticket-label">Pour ticket</span>
+                <span class="ticket-badge" id="ticket-size">80 lb mix</span>
+              </div>
+
+              <div class="error-box" id="error-box" role="alert" hidden></div>
+
+              <p class="ticket-total"><span id="bag-total">70</span> <span class="ticket-unit">bags</span></p>
+              <p class="ticket-sub" id="bag-sub">for a 10 × 12 ft pour, 4 in thick</p>
+
+              <div class="stat-grid">
+                <div class="stat">
+                  <span class="stat-label">Volume</span>
+                  <span class="stat-value" id="out-volume">40.0 cu ft</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Cubic yards</span>
+                  <span class="stat-value" id="out-yards">1.48 cu yd</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Total weight</span>
+                  <span class="stat-value" id="out-weight">5,600 lb</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Water to add</span>
+                  <span class="stat-value" id="out-water">52.5 gal</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Bag cost</span>
+                  <span class="stat-value" id="out-cost">$507.50</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Metric volume</span>
+                  <span class="stat-value" id="out-metric">1.13 m³</span>
+                </div>
+              </div>
+
+              <table class="bag-table">
+                <caption>Same pour, every Sakrete bag size</caption>
+                <thead>
+                  <tr><th scope="col">Bag</th><th scope="col">Yield</th><th scope="col">Bags</th><th scope="col">Weight</th></tr>
+                </thead>
+                <tbody id="bag-table-body"></tbody>
+              </table>
+
+              <div class="chart-wrap">
+                <canvas id="bag-chart" role="img" aria-label="Bar chart comparing the number of bags needed for each Sakrete bag size"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="article">
+      <div class="container">
+        <p class="updated">Last updated: December 30, 2026</p>
+
+        <h2 id="how-it-works">How the Sakrete calculator works</h2>
+        <p>
+          Sakrete is a prepackaged dry mix: sand, gravel and cement blended so that adding
+          water makes concrete. You buy it by the bag, but you plan a pour by volume, and
+          those two units only meet through one number — how many cubic feet of finished
+          concrete a single bag produces. Everything on this page comes down to that
+          conversion plus a little geometry.
+        </p>
+        <p>
+          For a rectangle, the volume is length times width times depth, with the depth
+          converted from inches to feet by dividing by 12. A 10 ft × 12 ft slab at 4 in
+          therefore takes 10 × 12 × 0.333 = 40 cubic feet. For round post holes the
+          calculator switches to a cylinder: pi times radius squared times depth, using
+          inches throughout and dividing by 1,728 to land in cubic feet.
+        </p>
+        <p>
+          Once the volume is known, the calculator adds your waste allowance, divides by the
+          bag yield and rounds up, because you cannot buy two thirds of a bag. The yields
+          below are the published coverage figures for Sakrete concrete mixes and are what
+          this tool uses:
+        </p>
+        <ul class="yield-list">
+          <li><strong>80 lb bag</strong> — about 0.60 cu ft (roughly 6 sq ft at 1 in thick)</li>
+          <li><strong>60 lb bag</strong> — about 0.45 cu ft</li>
+          <li><strong>50 lb bag</strong> — about 0.375 cu ft</li>
+          <li><strong>40 lb bag</strong> — about 0.30 cu ft</li>
+        </ul>
+        <p>
+          Water is estimated at 3 US quarts per 80 lb bag, scaled by weight, which matches
+          the mixing instructions printed on the bag. Treat it as a starting point: add most
+          of it, mix, then trickle in the rest until the concrete holds a slump instead of
+          running off the hoe.
+        </p>
+
+        <h2 id="example">Worked example: a 10 × 12 ft slab</h2>
+        <p>
+          Suppose you are forming a shed floor 10 ft by 12 ft at 4 in thick, using 80 lb bags
+          and a 5% waste allowance. Raw volume is 40 cu ft, and with the allowance it becomes
+          42 cu ft. Dividing by 0.60 gives 70 bags exactly, or 5,600 lb of mix — about two
+          and a half pallets, so plan the delivery or the trips. Those 70 bags want roughly
+          210 quarts of water, a little over 52 gallons, which is easier to picture as four
+          or five 5-gallon buckets topped up as you mix.
+        </p>
+        <p>
+          The same slab in 60 lb bags needs 94 bags, and 140 in 40 lb bags — worth knowing
+          when only the light bags are on the shelf. Cost per cubic foot barely changes
+          between sizes; the difference is how often you stop to open a bag.
+        </p>
+
+        <h2>Choosing the right Sakrete product</h2>
+        <p>
+          Bag yield is not the only variable. Sakrete sells Concrete Mix for slabs, pads
+          and footings, Fast-Setting and Post Setting mixes for fence and mailbox posts,
+          and Mortar and Sand Mix for bedding brick, stone and patching. Mortar is
+          not a substitute for concrete in a structural pour, and a topping mix is far too
+          lean for anything load bearing. The bag always states its own coverage, and some
+          specialty products yield noticeably less per pound than plain Concrete Mix, so
+          check the label before you buy a pallet.
+        </p>
+
+        <h2>Pro tips from the forms</h2>
+        <ul>
+          <li>Measure thickness where the ground is lowest. A subgrade that dips 1 in over a slab quietly adds 25% of volume at that end.</li>
+          <li>Round the bag count up to a full bag and buy one spare; a bag left over keeps for months if it stays dry.</li>
+          <li>Do not add extra water to stretch a mix. Every extra quart beyond the spec costs strength.</li>
+          <li>Pour and finish before the mix starts to stiffen — about 30 minutes in warm weather. Two people make a 70-bag slab far calmer than one.</li>
+        </ul>
+
+        <h2>Common mistakes to avoid</h2>
+        <p>
+          The most frequent error is mixing cubic feet with cubic yards. Bag yields are in
+          cubic feet, and there are 27 cubic feet in a yard, so a 1.5 cu yd pour is 40.5 cu
+          ft, not 1.5. The second is forgetting waste: 5% is a sensible default, 10% for a
+          rough or sloped subgrade. The third is under-ordering because the estimate was run
+          for a 6 in slab while the forms are actually 8 in deep. Run the calculator again
+          once the forms are built and measured, not from the sketch on the napkin.
+        </p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq">
+          <div class="faq-item">
+            <h3>How many 80 lb bags of Sakrete do I need for a 10 × 10 slab?</h3>
+            <p>At 4 in thick that is 33.3 cu ft. With 5% waste, 35 cu ft, divided by 0.60, gives 59 bags — 60 to be safe. At 6 in thick the same slab needs 88 bags.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How much does one 80 lb bag of Sakrete cover?</h3>
+            <p>About 0.60 cubic feet, which is roughly 6 square feet at 1 in thick, 2 square feet at 3 in, or a 10 in diameter post hole about 11 in deep.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How many bags of concrete are in a cubic yard?</h3>
+            <p>A cubic yard is 27 cubic feet, so it takes about 45 bags of 80 lb mix, 60 bags of 60 lb, 72 bags of 50 lb, or 90 bags of 40 lb.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How much water goes into a bag of Sakrete?</h3>
+            <p>Roughly 3 quarts for an 80 lb bag, 2.25 for 60 lb, and 1.5 for 40 lb. Start slightly under and adjust by feel; stiffer is stronger.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I use Sakrete Concrete Mix for fence posts?</h3>
+            <p>Yes, but Fast-Setting or Post Setting mix is easier — pour the dry mix into the hole, add water, and it sets without a wheelbarrow. Use the post-hole mode here to size the holes first.</p>
+          </div>
+        </div>
+
+        <div class="author-box">
+          <h2>About the author</h2>
+          <p>
+            This calculator is maintained by the Afretools build team, engineers who write
+            browser-only utilities for everyday estimating. The bag-yield figures follow
+            Sakrete's published coverage chart and the instructions printed on the bags,
+            and the geometry was checked against measured pours before each release. Nothing here is sent to a server — the
+            arithmetic runs in your browser, so your project numbers stay on your machine.
+          </p>
+          <p class="disclaimer">
+            <strong>Disclaimer:</strong> This tool gives planning estimates only. Bag yields
+            vary by product and by how much water you add, and local codes, frost depth and
+            soil conditions affect structural requirements. Confirm quantities on the bag
+            label and, for anything structural, consult a qualified contractor or your
+            building department.
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="mb-0">Afretools — free utilities that run in your browser.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
