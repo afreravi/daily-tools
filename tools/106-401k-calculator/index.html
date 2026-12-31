@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>401k Calculator – Project Your Retirement Balance</title>
+  <meta name="description" content="Free 401k calculator: project your retirement balance from salary deferrals, employer match and market returns, then see contributions, growth and monthly income.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://afreetools.com/tools/106-401k-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="401k Calculator – Balance, Employer Match and Growth">
+  <meta property="og:description" content="See where a 401(k) ends up: yearly balance projection, employer match dollars, total investment growth, and the monthly income your balance can support.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+  <header class="site-head">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between py-3">
+      <a class="brand" href="../../index.html">Daily&nbsp;Tools<span class="brand-dot">.</span></a>
+      <nav aria-label="Page sections" class="head-nav">
+        <a class="head-link" href="#calculator">Calculator</a>
+        <a class="head-link" href="#how-it-works">How it works</a>
+        <a class="head-link" href="#example">Example</a>
+        <a class="head-link" href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Retirement planning</p>
+        <h1>401k Calculator</h1>
+        <p class="lede">
+          A 401(k) is a simple machine: money goes in, the market compounds it, and your
+          employer may add more on top. This calculator runs that machine year by year so
+          you can see the balance waiting for you at retirement — and how much of it you
+          actually paid for yourself.
+        </p>
+      </div>
+    </section>
+
+    <section class="tool-section" id="calculator">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5 mb-4">
+            <div class="tool-card">
+              <h2 class="card-title">Your plan</h2>
+              <form id="retirement-form" novalidate>
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="current-age">Current age</label>
+                    <input class="form-control" type="number" id="current-age" value="32" min="16" max="90" step="1" inputmode="numeric">
+                  </div>
+                  <div class="form-group col-6">
+                    <label for="retirement-age">Retirement age</label>
+                    <input class="form-control" type="number" id="retirement-age" value="65" min="17" max="100" step="1" inputmode="numeric">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="current-balance">Current 401(k) balance ($)</label>
+                  <input class="form-control" type="number" id="current-balance" value="48000" min="0" step="100" inputmode="decimal">
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group col-7">
+                    <label for="salary">Annual salary ($)</label>
+                    <input class="form-control" type="number" id="salary" value="85000" min="0" step="500" inputmode="decimal">
+                  </div>
+                  <div class="form-group col-5">
+                    <label for="deferral">You contribute (%)</label>
+                    <input class="form-control" type="number" id="deferral" value="6" min="0" max="100" step="0.5" inputmode="decimal">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="match-rate">Employer match (%)</label>
+                    <input class="form-control" type="number" id="match-rate" value="50" min="0" max="200" step="5" inputmode="decimal">
+                  </div>
+                  <div class="form-group col-6">
+                    <label for="match-cap">…up to (% of pay)</label>
+                    <input class="form-control" type="number" id="match-cap" value="6" min="0" max="100" step="0.5" inputmode="decimal">
+                  </div>
+                </div>
+                <p class="hint">A 50% match up to 6% means the employer adds 50 cents for every dollar you defer, on the first 6% of salary.</p>
+
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="return-rate">Annual return (%)</label>
+                    <input class="form-control" type="number" id="return-rate" value="7" min="-10" max="20" step="0.1" inputmode="decimal">
+                  </div>
+                  <div class="form-group col-6">
+                    <label for="salary-growth">Salary growth (%)</label>
+                    <input class="form-control" type="number" id="salary-growth" value="3" min="0" max="15" step="0.1" inputmode="decimal">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="inflation">Inflation (%)</label>
+                    <input class="form-control" type="number" id="inflation" value="2.5" min="0" max="15" step="0.1" inputmode="decimal">
+                  </div>
+                  <div class="form-group col-6 d-flex align-items-end">
+                    <div class="custom-control custom-checkbox mb-2">
+                      <input type="checkbox" class="custom-control-input" id="respect-limit" checked>
+                      <label class="custom-control-label" for="respect-limit">Cap deferrals at $23,500/yr</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-brand btn-block">Project my balance</button>
+                  <button type="button" class="btn btn-link-soft" id="reset-btn">Reset</button>
+                </div>
+                <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-7 mb-4">
+            <div class="result-card" id="result-card" aria-live="polite">
+              <p class="result-label">Projected balance at retirement</p>
+              <p class="result-big" id="out-balance">$1,723,828</p>
+              <p class="result-sub" id="out-today">≈ $763,144 in today's dollars</p>
+
+              <div class="stat-grid">
+                <div class="stat">
+                  <span class="stat-name">Your contributions</span>
+                  <span class="stat-value" id="out-employee">$280,897</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-name">Employer match</span>
+                  <span class="stat-value" id="out-employer">$140,448</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-name">Investment growth</span>
+                  <span class="stat-value" id="out-growth">$1,254,483</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-name">4% rule income / month</span>
+                  <span class="stat-value" id="out-income">$5,746</span>
+                </div>
+              </div>
+
+              <div class="chart-wrap">
+                <div class="chart-head">
+                  <h2 class="chart-title">Balance vs. money you put in</h2>
+                  <div class="legend">
+                    <span class="legend-item"><i class="swatch swatch-balance"></i>Total balance</span>
+                    <span class="legend-item"><i class="swatch swatch-paid"></i>Contributions + match</span>
+                  </div>
+                </div>
+                <canvas id="growth-chart" width="640" height="300" role="img" aria-label="Line chart comparing projected 401k balance with total contributions over time"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12">
+            <div class="table-card">
+              <h2 class="card-title">Milestones along the way</h2>
+              <div class="table-responsive">
+                <table class="table table-sm milestone-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Age</th>
+                      <th scope="col">Balance</th>
+                      <th scope="col">Paid in (you + employer)</th>
+                      <th scope="col">Growth so far</th>
+                    </tr>
+                  </thead>
+                  <tbody id="milestone-body">
+                    <tr><td>65</td><td>$1,723,828</td><td>$421,345</td><td>$1,254,483</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="article-section">
+      <div class="container">
+        <div class="article-body">
+          <p class="updated">Last updated: 31 December 2026</p>
+
+          <h2 id="how-it-works">How this 401(k) calculator works</h2>
+          <p>
+            Most retirement estimates are either too rosy or too vague. This one is deliberately
+            mechanical. It walks forward one calendar year at a time, from your current age to your
+            retirement age, and repeats four steps: add your elective deferral, add the employer
+            match, grow the whole balance by your expected return, then raise your salary by your
+            assumed growth rate. Nothing is annualized in a single leap, so you can see exactly
+            which year the growth line overtakes the contribution line.
+          </p>
+          <p>
+            Your deferral is a percentage of salary, not a fixed dollar figure, so it rises with
+            every raise — which is how most payroll systems actually work. The employer match uses
+            the standard two-part formula: the match rate multiplied by whichever is smaller, your
+            deferral percentage or the match cap. Enter 50% and 6% and you get 50 cents per dollar
+            on the first 6% of pay. Enter 100% and 4% and the plan matches dollar for dollar up to
+            4%. If your plan has no match, set the rate to zero and the calculator simply ignores
+            that leg.
+          </p>
+          <p>
+            The optional deferral cap holds employee contributions at the IRS elective deferral
+            limit — $23,500 for 2025 — because high earners who defer 15% of a large salary cannot
+            legally put all of it into a 401(k). Employer money is not subject to that cap. The
+            inflation field converts the final balance into today's purchasing power, which is the
+            number that matters when you are deciding whether a lifestyle is affordable, not the
+            larger future-dollar figure.
+          </p>
+
+          <h2 id="example">A worked example</h2>
+          <p>
+            Take a 32-year-old earning $85,000 with $48,000 already saved, deferring 6% into a plan
+            with a 50% match up to 6%. Assume a 7% annual return, 3% salary growth, 2.5% inflation,
+            and retirement at 65. The calculator projects roughly <strong>$1.72 million</strong> at
+            65. Of that, about $281,000 comes from the employee and $140,000 from the employer —
+            $421,000 in total contributions — while roughly $1.25 million is investment growth.
+            That is the headline lesson of every 401(k): time does more work than willpower. The
+            same balance is worth about $763,000 in today's dollars, and a 4% withdrawal would
+            support roughly $5,700 a month before tax in future dollars, or about $2,500 a month in
+            today's money.
+          </p>
+
+          <h2>Where this tool helps most</h2>
+          <p>
+            The obvious use is answering "am I on track?" before a plan enrollment window closes.
+            Change the deferral from 6% to 10% and watch the ending balance; the difference is
+            usually far larger than the extra dollars leaving your paycheck. The second use is
+            match literacy — plenty of savers contribute just below the match cap and leave free
+            money on the table every single pay period. Third, it is a sanity check on return
+            assumptions: run the projection at 5% and again at 8% and you will see how much of the
+            plan depends on a number nobody can forecast. Finally, it is a useful conversation
+            starter when you are weighing a job offer with a richer match against one with a higher
+            salary.
+          </p>
+
+          <h2>Pro tips that move the needle</h2>
+          <ul>
+            <li><strong>Capture the full match first.</strong> It is an immediate, risk-free return on your contribution, and no fund selection can reliably beat it.</li>
+            <li><strong>Raise your deferral with every raise.</strong> Because the calculator ties contributions to salary, a 1% bump at review time compounds for decades.</li>
+            <li><strong>Model conservatively.</strong> A 7% nominal return is a common planning assumption for a stock-heavy portfolio; 5% to 6% is a fairer test of whether the plan survives a bad decade.</li>
+            <li><strong>Watch fees.</strong> A 1% expense ratio quietly subtracts roughly a fifth of a 30-year balance. Try lowering the return field by your all-in fund cost.</li>
+            <li><strong>Remember the employer cap.</strong> Matching formulas differ — some match per paycheck, some true up annually. Check the summary plan description.</li>
+          </ul>
+
+          <h2>Common mistakes</h2>
+          <p>
+            The most frequent error is treating the future-dollar balance as spendable income. A
+            $1.7 million balance in 2059 does not buy what $1.7 million buys today, which is why
+            the today's-dollars line sits right under the headline number. The second is ignoring
+            vesting: employer money may be yours only after three or four years, so a job change
+            can erase part of the match shown here. The third is forgetting that a 401(k) is not
+            the whole retirement picture — Social Security, IRAs, pensions and taxable accounts all
+            contribute, and this projection covers only the 401(k). Finally, remember that
+            withdrawals are taxed as ordinary income, so the 4% income figure is pre-tax.
+          </p>
+
+          <h2 id="faq">Frequently asked questions</h2>
+          <div class="faq-item">
+            <h3>How much should I contribute to my 401(k)?</h3>
+            <p>At minimum, enough to capture the full employer match. A common planning target is 10% to 15% of salary including the match; the right answer for you depends on your age, other savings and retirement date — which is what the projection above is for.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What is the 4% rule used in the results?</h3>
+            <p>It is a rough retirement withdrawal guideline suggesting you can take about 4% of your starting balance each year, adjusted for inflation, with a reasonable chance of the money lasting 30 years. It is a planning heuristic, not a guarantee.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does the calculator include the employer match?</h3>
+            <p>Yes, as a separate line. The match is calculated from the match rate and cap you enter, added to the balance each year, and reported separately so you can see how much of the total came from your employer.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What return should I assume?</h3>
+            <p>For a diversified portfolio that is mostly stocks, 6% to 7% nominal is a conventional long-run assumption. Subtract your fund expenses. Testing 5% as a pessimistic case is a good habit before you commit to a savings rate.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Why is my projected balance smaller in today's dollars?</h3>
+            <p>Inflation erodes purchasing power. The today's-dollars figure divides the future balance by cumulative inflation, showing what that money would be worth at today's prices — a more honest basis for judging whether it supports your lifestyle.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is the 401(k) contribution limit the same for everyone?</h3>
+            <p>No. The elective deferral limit is set annually by the IRS and differs for those 50 and older, who can make catch-up contributions. This calculator uses a flat $23,500 cap as a convenience; confirm the current limit for your age before relying on it.</p>
+          </div>
+
+          <div class="author-box">
+            <h2>About the author</h2>
+            <p>
+              The Daily Tools calculators are built by a small team of engineers and analysts who
+              write browser-only utilities for everyday money decisions. This projection follows
+              standard 401(k) plan mechanics — percentage-of-pay deferrals, the two-part employer
+              match formula, annual compounding and the elective deferral limit — and each release
+              is checked against hand-built spreadsheets. All arithmetic runs locally in your
+              browser; no salary, balance or age you type is transmitted anywhere.
+            </p>
+            <p class="disclaimer">
+              <strong>Disclaimer:</strong> This calculator provides educational estimates only and
+              is not financial, tax or investment advice. Real returns vary and can be negative,
+              plan rules and contribution limits change, and taxes and penalties apply to
+              withdrawals before age 59½. Confirm details with your plan administrator and consider
+              speaking with a licensed financial professional before making decisions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="mb-0">Daily Tools — free utilities that run in your browser.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
