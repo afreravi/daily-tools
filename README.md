@@ -144,3 +144,4 @@ Full build rules live in [GUIDELINES.md](GUIDELINES.md): Bootstrap 4.6, light th
 | 104 | xml-to-json-converter | Free XML to JSON converter: paste XML, control attribute prefixes, text keys and type coercion, then copy or download pretty-printed JSON with document stats and a tag-frequency chart. |
 | 105 | sakrete-calculator | Free Sakrete calculator: enter slab, footing or post-hole dimensions to get cubic feet, cubic yards, bags of 40, 50, 60 or 80 lb mix, water to add, total weight and bag cost. |
 | 106 | 401k-calculator | Free 401k calculator: project your retirement balance from salary deferrals, employer match and returns, with contribution split, growth, monthly income and a chart. |
+| 107 | era-calculator | Free ERA calculator: enter earned runs and innings pitched with outs to get earned run average instantly, plus WHIP, K/9, ERA+ and a league benchmark chart. |
