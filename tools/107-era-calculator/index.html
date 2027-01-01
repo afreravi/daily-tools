@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>ERA Calculator – Earned Run Average Calculator for Pitchers</title>
+  <meta name="description" content="Free ERA calculator: enter earned runs and innings pitched with outs to get earned run average instantly, plus WHIP, K/9, ERA+ and a league benchmark chart.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://afreetools.com/tools/107-era-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ERA Calculator – Earned Run Average, WHIP and K/9">
+  <meta property="og:description" content="Work out a pitcher's earned run average from earned runs and innings pitched, then compare it to league benchmarks with WHIP, K/9 and ERA+ on the same screen.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+  <header class="site-head">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between py-3">
+      <a class="brand" href="../../index.html">Daily&nbsp;Tools<span class="brand-dot">.</span></a>
+      <nav aria-label="Page sections" class="head-nav">
+        <a class="head-link" href="#calculator">Calculator</a>
+        <a class="head-link" href="#how-it-works">How it works</a>
+        <a class="head-link" href="#benchmarks">Benchmarks</a>
+        <a class="head-link" href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Pitching stats</p>
+        <h1>ERA Calculator</h1>
+        <p class="lede">
+          Earned run average answers one question: how many earned runs does this pitcher
+          surrender per nine innings of work? Enter the outs, not just whole innings, and
+          this calculator gives you an accurate ERA plus the supporting numbers scouts
+          actually check next.
+        </p>
+      </div>
+    </section>
+
+    <section class="tool-section" id="calculator">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5 mb-4">
+            <div class="tool-card">
+              <h2 class="card-title">Pitcher line</h2>
+              <form id="era-form" novalidate>
+                <div class="form-group">
+                  <label for="earned-runs">Earned runs (ER)</label>
+                  <input class="form-control" type="number" id="earned-runs" value="34" min="0" max="400" step="1" inputmode="numeric" aria-describedby="er-help">
+                  <small id="er-help" class="form-text">Runs scored without the help of an error, passed ball or fielder's choice.</small>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group col-7">
+                    <label for="innings">Innings pitched</label>
+                    <input class="form-control" type="number" id="innings" value="87" min="0" max="400" step="1" inputmode="numeric">
+                  </div>
+                  <div class="form-group col-5">
+                    <label for="outs">Extra outs</label>
+                    <select class="form-control" id="outs">
+                      <option value="0">0 outs</option>
+                      <option value="1">1 out</option>
+                      <option value="2" selected>2 outs</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="field-note">Innings are recorded in thirds. &ldquo;87.2&rdquo; means 87 innings and 2 outs &mdash; pick that here as 87 innings plus 2 extra outs.</p>
+
+                <h3 class="card-subtitle">Optional context</h3>
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="hits">Hits allowed</label>
+                    <input class="form-control" type="number" id="hits" value="78" min="0" max="600" step="1" inputmode="numeric">
+                  </div>
+                  <div class="form-group col-6">
+                    <label for="walks">Walks allowed</label>
+                    <input class="form-control" type="number" id="walks" value="24" min="0" max="600" step="1" inputmode="numeric">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="strikeouts">Strikeouts</label>
+                    <input class="form-control" type="number" id="strikeouts" value="96" min="0" max="800" step="1" inputmode="numeric">
+                  </div>
+                  <div class="form-group col-6">
+                    <label for="league-era">League ERA</label>
+                    <input class="form-control" type="number" id="league-era" value="4.10" min="0.5" max="12" step="0.01" inputmode="decimal">
+                  </div>
+                </div>
+
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary">Calculate ERA</button>
+                  <button type="button" class="btn btn-outline-secondary" id="reset-btn">Reset</button>
+                </div>
+              </form>
+              <p class="error-msg" id="error-msg" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="result-card" aria-live="polite">
+              <p class="result-label">Earned run average</p>
+              <p class="result-big" id="era-value">3.49</p>
+              <p class="result-band" id="era-band">Good &mdash; better than a league-average starter</p>
+
+              <div class="stat-grid">
+                <div class="stat">
+                  <span class="stat-label">Total innings</span>
+                  <span class="stat-value" id="ip-value">87.2</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">WHIP</span>
+                  <span class="stat-value" id="whip-value">1.16</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">K per 9</span>
+                  <span class="stat-value" id="k9-value">9.86</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">K / BB</span>
+                  <span class="stat-value" id="kbb-value">4.00</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">ERA+ (approx.)</span>
+                  <span class="stat-value" id="era-plus-value">117</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Earned runs per inning</span>
+                  <span class="stat-value" id="rpi-value">0.39</span>
+                </div>
+              </div>
+
+              <div class="chart-wrap" id="benchmarks">
+                <div class="chart-head">
+                  <h2 class="chart-title">Where this ERA sits</h2>
+                  <p class="chart-note">Bars show typical ERA bands; the dashed line is your number.</p>
+                </div>
+                <canvas id="era-chart" width="640" height="260" role="img" aria-label="Bar chart comparing your earned run average with league ERA bands from elite to poor"></canvas>
+                <p class="sr-only" id="chart-summary" aria-live="polite"></p>
+              </div>
+
+              <div class="table-wrap">
+                <h2 class="chart-title">Each earned run moves the ERA</h2>
+                <table class="table table-sm era-table">
+                  <caption class="sr-only">Earned run average for nearby earned run totals at the innings pitched you entered</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Earned runs</th>
+                      <th scope="col">ERA</th>
+                      <th scope="col">Change</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sensitivity-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="article-section">
+      <div class="container">
+        <div class="article-body">
+          <p class="updated">Last updated: <time datetime="2027-01-01">1 January 2027</time></p>
+
+          <h2 id="how-it-works">How earned run average works</h2>
+          <p>
+            Earned run average is baseball's oldest pitching rate stat and still the one most
+            fans quote first. It measures how many earned runs a pitcher allows for every nine
+            innings he throws. Nine innings is the length of a regulation game, so the number
+            reads as "runs this pitcher would give up if he finished a complete game."
+          </p>
+          <p>
+            The formula is short: <strong>ERA = (earned runs &times; 9) &divide; innings pitched</strong>.
+            Earned runs are the ones charged against the pitcher's own record &mdash; runs that score
+            because of hits, walks, hit batters and home runs he allowed. Runs that score after
+            what should have been the third out, after an error, or on a passed ball are unearned
+            and stay off his ledger. That distinction is the single biggest source of arguments
+            between scorekeepers, and it matters: an unearned run can turn a 3.00 ERA into a
+            4.50 one over a short season.
+          </p>
+
+          <h2>Why innings pitched are counted in thirds</h2>
+          <p>
+            Baseball records innings in thirds, written as 12.1, 12.2 or 12.3. That decimal is
+            not a fraction of ten &mdash; it is the number of outs recorded past a full inning. Two
+            outs means 12&#8532; innings, not 12.2 innings. This calculator handles it properly by
+            asking for whole innings and a separate outs count, then converting to a decimal
+            total before dividing. Plugging 12.2 straight into the formula as a decimal inflates
+            the ERA and is one of the most common pitching-math mistakes we see.
+          </p>
+
+          <h2>A worked example</h2>
+          <p>
+            Say a starter has allowed 34 earned runs across 87 innings and 2 outs. Convert the
+            innings: 87 + 2/3 = 87.667. Multiply earned runs by nine: 34 &times; 9 = 306. Divide:
+            306 &divide; 87.667 = <strong>3.49</strong>. In a league where the average ERA is 4.10, that
+            pitcher is roughly 17% better than average, which the ERA+ column shows as about 117.
+            His WHIP of 1.16 tells you he keeps traffic off the bases, and his 9.9 strikeouts per
+            nine suggest the low ERA is earned rather than lucky.
+          </p>
+
+          <h2>What ERA is good for &mdash; and what it hides</h2>
+          <p>
+            ERA is excellent for quick comparisons and for tracking a pitcher over a season. It is
+            poor at predicting the future, because a large share of runs allowed depends on things
+            the pitcher does not control: the defence behind him, the park he throws in, and the
+            sequencing of hits. A pitcher can strand runners all year, post an ERA a full run
+            better than his peripherals suggest, then regress hard.
+          </p>
+          <p>
+            That is why no serious evaluation stops at ERA. Pair it with WHIP to see how often
+            runners reach base, K/9 to see whether he misses bats, and K/BB to see whether his
+            control supports the results. When ERA and those supporting numbers disagree, the
+            supporting numbers usually win over a full season.
+          </p>
+
+          <h2>Practical uses for this calculator</h2>
+          <ul>
+            <li><strong>Fantasy baseball:</strong> check whether a hot waiver pickup is genuinely good or riding a low strand rate before you burn your FAAB budget.</li>
+            <li><strong>Coaching and scorekeeping:</strong> reconcile a scorebook after a messy game where earned and unearned runs were split between two pitchers.</li>
+            <li><strong>Player development:</strong> track a high school or college pitcher outing by outing to see the trend line rather than a single bad start.</li>
+            <li><strong>Cross-era comparisons:</strong> use the league ERA field to convert raw ERA into ERA+, so a 3.20 in a pitcher-friendly decade is not mistaken for a 3.20 in a slugging era.</li>
+          </ul>
+
+          <h2>Pro tips from the scorebook</h2>
+          <p>
+            Enter the league ERA for the correct season and level: a 3.90 ERA is mediocre in a
+            4.60 league and excellent in a 3.60 one. Remember that ERA stabilises slowly &mdash;
+            roughly 60 to 70 innings before it describes true talent rather than noise &mdash; and that
+            one bad outing can move a 30-inning relief ERA by more than a full run.
+          </p>
+
+          <h2>Common mistakes</h2>
+          <p>
+            Treating ".1" and ".2" as tenths of an inning tops the list. Close behind is charging
+            a pitcher for runs that scored after an error would have ended the inning &mdash; those are
+            unearned by rule. Third is comparing ERAs across eras without adjusting for the run
+            environment. Fourth is reading a tiny sample: three innings in April tells you almost
+            nothing about a pitcher's ability.
+          </p>
+
+          <h2 id="faq">Frequently asked questions</h2>
+          <div class="faq-item">
+            <h3>What is a good ERA in baseball?</h3>
+            <p>In modern MLB, anything under 3.00 is excellent, 3.00&ndash;3.99 is above average, 4.00&ndash;4.49 is roughly league average, and 4.50 or higher is below average for a starting pitcher. Relievers are held to a tighter standard, where an ERA near 3.50 is only ordinary.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does ERA include unearned runs?</h3>
+            <p>No. ERA counts earned runs only. A run that scores because of an error, a passed ball or a fielder's choice is unearned and excluded. Total runs allowed, including unearned runs, appear in a separate column of most stat lines.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do I calculate ERA from innings pitched?</h3>
+            <p>Multiply earned runs by nine and divide by total innings as a decimal. Convert thirds first: 45.1 innings is 45 + 1/3 = 45.333. So 20 earned runs in 45.1 innings is (20 &times; 9) &divide; 45.333 = 3.97.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What is the difference between ERA and WHIP?</h3>
+            <p>ERA counts runs. WHIP counts baserunners &mdash; walks plus hits, divided by innings pitched. WHIP is more stable over small samples because it does not depend on when hits cluster, so it is a better early-season signal of how a pitcher is actually throwing.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What does ERA+ mean?</h3>
+            <p>ERA+ adjusts ERA for league and park context: 100 is league average, 120 means 20% better than average, and 80 means 20% worse. This calculator's figure is a simplified version that divides the league ERA you enter by the pitcher's ERA.</p>
+          </div>
+
+          <div class="author-box">
+            <h2>About the author</h2>
+            <p>
+              Daily Tools builds browser-only calculators for sports, money and everyday
+              decisions. This ERA calculator was written by a contributor who has kept a
+              scorebook for a decade of amateur and college games, and it follows the official
+              scoring rules for earned versus unearned runs and third-based innings notation.
+              Every calculation runs locally in your browser &mdash; no stat line you type is sent
+              anywhere.
+            </p>
+            <p class="disclaimer">
+              <strong>Disclaimer:</strong> This tool is for educational and informational use.
+              Official ERAs are determined by the league's official scorer, and scoring judgments
+              on earned versus unearned runs can differ from your own. ERA+ here is a simplified
+              approximation, not the park-adjusted figure published by baseball reference sites.
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="mb-0">Daily Tools &mdash; free utilities that run in your browser.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
