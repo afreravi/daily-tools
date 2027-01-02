@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Cross Stitch Calculator – Fabric Size, Stitches and Floss Estimate</title>
+  <meta name="description" content="Free cross stitch calculator: turn a stitch count and fabric count into finished size, cut fabric size and floss skeins, with a strand-by-strand thread chart.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://afreetools.com/tools/108-cross-stitch-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cross Stitch Calculator – Fabric Size and Floss Estimator">
+  <meta property="og:description" content="Work out how big a cross stitch design will finish, how much fabric to cut with a comfortable margin, and how many skeins of floss the stitching will actually eat.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+  <header class="site-head">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between py-3">
+      <a class="brand" href="../../index.html">Daily&nbsp;Tools<span class="brand-dot">.</span></a>
+      <nav aria-label="Page sections" class="head-nav">
+        <a class="head-link" href="#calculator">Calculator</a>
+        <a class="head-link" href="#how-it-works">How it works</a>
+        <a class="head-link" href="#floss">Floss maths</a>
+        <a class="head-link" href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Needlework &amp; embroidery</p>
+        <h1>Cross Stitch Calculator</h1>
+        <p class="lede">
+          Enter the stitch count on the chart and the count of your fabric, and this cross stitch
+          calculator tells you the finished size of the design, the piece of fabric you actually need
+          to cut, and a realistic floss estimate in skeins.
+        </p>
+        <p class="last-updated">Last updated: <time datetime="2027-01-02">2 January 2027</time></p>
+      </div>
+    </section>
+
+    <section id="calculator" class="section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5 mb-4">
+            <div class="panel">
+              <h2 class="panel-title">Your design</h2>
+              <form id="calc-form" novalidate>
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="stitches-w">Width (stitches)</label>
+                    <input type="number" class="form-control" id="stitches-w" value="120" min="1" max="3000" step="1" inputmode="numeric" aria-describedby="stitches-hint">
+                  </div>
+                  <div class="form-group col-6">
+                    <label for="stitches-h">Height (stitches)</label>
+                    <input type="number" class="form-control" id="stitches-h" value="90" min="1" max="3000" step="1" inputmode="numeric">
+                  </div>
+                </div>
+                <p id="stitches-hint" class="field-hint">Copy the stitch count from the top of the chart, not the printed size in inches.</p>
+
+                <div class="form-group">
+                  <label for="fabric-count">Fabric count</label>
+                  <select class="form-control" id="fabric-count">
+                    <option value="11">11 count Aida</option>
+                    <option value="14" selected>14 count Aida</option>
+                    <option value="16">16 count Aida</option>
+                    <option value="18">18 count Aida</option>
+                    <option value="20">20 count Aida</option>
+                    <option value="22">22 count Aida</option>
+                    <option value="25">25 count evenweave</option>
+                    <option value="28">28 count evenweave / linen</option>
+                    <option value="32">32 count evenweave / linen</option>
+                    <option value="36">36 count linen</option>
+                    <option value="custom">Other (type a number)</option>
+                  </select>
+                </div>
+
+                <div class="form-group d-none" id="custom-count-wrap">
+                  <label for="custom-count">Custom fabric count (stitches per inch)</label>
+                  <input type="number" class="form-control" id="custom-count" value="14" min="5" max="50" step="0.5" inputmode="decimal">
+                </div>
+
+                <div class="custom-control custom-checkbox mb-3">
+                  <input type="checkbox" class="custom-control-input" id="over-two">
+                  <label class="custom-control-label" for="over-two">Stitch over 2 threads (evenweave or linen)</label>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group col-7">
+                    <label for="allowance">Margin per side (inches)</label>
+                    <input type="number" class="form-control" id="allowance" value="3" min="0" max="24" step="0.25" inputmode="decimal">
+                  </div>
+                  <div class="form-group col-5">
+                    <label for="strands">Floss strands</label>
+                    <select class="form-control" id="strands">
+                      <option value="1">1</option>
+                      <option value="2" selected>2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="d-flex flex-wrap">
+                  <button type="button" class="btn btn-brand mr-2 mb-2" id="reset-btn">Reset</button>
+                  <button type="button" class="btn btn-ghost mb-2" id="print-btn">Print results</button>
+                </div>
+              </form>
+              <p class="alert alert-danger mt-3 mb-0 d-none" id="error-box" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="col-lg-7 mb-4">
+            <div class="panel panel-results" aria-live="polite">
+              <h2 class="panel-title">What you need</h2>
+              <div class="result-grid">
+                <div class="result-card">
+                  <p class="result-label">Finished design</p>
+                  <p class="result-value" id="out-design">—</p>
+                  <p class="result-sub" id="out-design-cm">—</p>
+                </div>
+                <div class="result-card result-card--accent">
+                  <p class="result-label">Cut fabric size</p>
+                  <p class="result-value" id="out-cut">—</p>
+                  <p class="result-sub" id="out-cut-cm">—</p>
+                </div>
+                <div class="result-card">
+                  <p class="result-label">Total stitches</p>
+                  <p class="result-value" id="out-stitches">—</p>
+                  <p class="result-sub">width × height crosses</p>
+                </div>
+                <div class="result-card">
+                  <p class="result-label">Floss needed</p>
+                  <p class="result-value" id="out-floss">—</p>
+                  <p class="result-sub" id="out-floss-yd">—</p>
+                </div>
+              </div>
+
+              <div class="chart-wrap">
+                <h3 class="chart-title">Skeins needed by strand count</h3>
+                <p class="chart-note">One standard skein holds 8 yards (7.3 m) of six-strand floss.</p>
+                <canvas id="skein-chart" width="640" height="260" role="img" aria-label="Bar chart of floss skeins needed for one to six strands"></canvas>
+              </div>
+
+              <div class="table-wrap">
+                <h3 class="chart-title">Same design on other fabric counts</h3>
+                <div class="table-responsive">
+                  <table class="table table-sm fabric-table mb-0">
+                    <thead>
+                      <tr>
+                        <th scope="col">Count</th>
+                        <th scope="col">Finished</th>
+                        <th scope="col">Cut size</th>
+                        <th scope="col">Skeins</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fabric-rows"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section section-alt">
+      <div class="container article">
+        <h2>How the cross stitch calculator works</h2>
+        <p>
+          Every cross stitch chart is measured in stitches, and every piece of fabric is measured in
+          threads per inch — the <strong>count</strong>. The gap between the two is where stitching
+          projects go wrong, usually in the last week before a birthday. A design that looks small on
+          screen at 14 count becomes a third again wider at 11 count, and a frame that fits one will
+          not fit the other.
+        </p>
+        <p>
+          The arithmetic underneath this tool is deliberately plain. Finished size equals stitch count
+          divided by fabric count: a 120-stitch-wide design on 14 count Aida occupies 120 ÷ 14 = 8.57
+          inches. Cut size takes that finished size and adds a margin to every side — 3 inches per side
+          by default, which yields enough spare fabric for a 2-inch stretcher bar or embroidery hoop
+          plus a comfortable turn under the mount. The calculator also converts everything to
+          centimetres, because most modern charts list metric sizes and most fabric shops still sell
+          by the inch.
+        </p>
+        <p>
+          Total stitches are simply width × height. That number drives the floss estimate, which is the
+          part most stitchers guess at. The calculator assumes a standard cross consumes roughly twice
+          the stitch width of floss per strand — one diagonal on the front of the fabric, one on the
+          back — and divides the result into standard 8-yard skeins. You can compare 1 to 6 strands in
+          the chart beside the results before you commit to a pile of thread.
+        </p>
+
+        <h2>Worked example, ready to copy</h2>
+        <p>
+          Say the chart is 120 stitches wide and 90 high on 14 count Aida, stitched with 2 strands and a
+          3-inch margin. The design finishes at 8.57 × 6.43 inches, roughly 21.8 × 16.3 cm. The fabric
+          to cut is 14.57 × 12.43 inches — in practice you would cut a generous 15 × 13 inches, since
+          shops sell in quarter-yard increments and fabric shifts when you iron it. That piece holds
+          10,800 crosses, which needs about 343 yards of 2-strand floss, or 43 skeins of one colour.
+          A chart of that size in a single colour is unusual; the same 10,800 stitches spread across 18
+          colours averages out to two or three skeins per colour, which is a far more realistic shopping
+          list.
+        </p>
+
+        <h2>Why the fabric count changes everything</h2>
+        <p>
+          Aida has a visible woven block per stitch, so an 18 count Aida gives you exactly 18 blocks per
+          inch. Evenweave and linen are different: the threads per inch are higher — 25, 28, 32, 36 —
+          because you are meant to stitch across two threads of the weave. That is why the calculator
+          has a "stitch over 2 threads" option. Ticking it halves the effective count, so a 28 count
+          linen behaves exactly like 14 count Aida for sizing purposes, but with a softer, more
+          even-looking surface. Forget to tick it and the tool will tell you your design needs a piece
+          of fabric half the real size, which is the single most common sizing error in linen work.
+        </p>
+        <p>
+          Fabric count also controls the mood of a finished piece. Higher counts give finer detail and a
+          more heirloom feel, and they demand better light and more careful counting. Lower counts are
+          faster, blockier and far kinder to anyone stitching on a train. If you are converting a
+          photograph to a chart, go up a count or two rather than down; fine detail dissolves at 11.
+        </p>
+
+        <h2 id="floss">How the floss estimate is built</h2>
+        <p>
+          The 8-yard skein is the industry standard: DMC and Anchor both wind their six-strand cotton to
+          that length. Loosely packed stitches use less, tight stitches and lots of travel across the
+          back use more, so treat the skein figure as a floor rather than a ceiling. The widely quoted
+          figure of roughly 1,000 stitches per skein at 2 strands on 14 count falls straight out of the
+          same formula, which is a useful sanity check that the estimate is not drifting.
+        </p>
+        <p>
+          Three habits make the estimate go further. Railroading — laying the two strands side by side
+          with the needle between them — keeps them from twisting and uses noticeably less thread per
+          cross. Working from the centre outwards shortens the hops between colour blocks. And parking
+          the needle rather than carrying a thread across a large gap can save a full skein on a busy
+          design. Conversely, if your project is mostly confetti stitches with frequent colour changes,
+          add 15 to 20 per cent on top of the number here.
+        </p>
+
+        <h2>Common mistakes this tool helps you avoid</h2>
+        <p>
+          Cutting fabric before checking the margin, then discovering the piece is 2 inches too small for
+          the frame. Forgetting the 2-thread rule on linen. Buying floss by eye for a large one-colour
+          design and running out two thirds of the way down — dyelots never match perfectly, so buy all
+          the skeins of one colour at once. And stitching a design straight to the edge of the fabric,
+          which leaves no room for a hoop, a stretcher bar, or a framer's bite. Each of those is a
+          two-minute check with the calculator and an afternoon of regret without it.
+        </p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq">
+          <h3>How do I calculate fabric size for cross stitch?</h3>
+          <p>
+            Divide the stitch count by the fabric count to get the finished size, then add your margin
+            to both dimensions. A 200 × 150 chart on 14 count with a 3-inch margin needs
+            14.29 + 6 = 20.29 inches wide and 10.71 + 6 = 16.71 inches high, so cut 21 × 17 inches.
+          </p>
+          <h3>How much bigger should the fabric be than the design?</h3>
+          <p>
+            Three inches per side is the usual recommendation — 2 inches for framing or a hoop and an
+            inch to hold. Tiny ornaments can get away with 2 inches; large framed pieces benefit from 4.
+          </p>
+          <h3>How many skeins of floss do I need?</h3>
+          <p>
+            At 2 strands on 14 count, one 8-yard skein covers roughly 1,000 stitches. On 18 count it
+            covers about 1,300, and at 1 strand it doubles again. This calculator works it out for your
+            exact strand count and fabric.
+          </p>
+          <h3>Is 14 count or 16 count Aida better?</h3>
+          <p>
+            Neither is better, they are different scales. 14 count finishes larger and is easier on the
+            eyes; 16 count is about 14 per cent smaller and shows finer detail. Pick by the size of the
+            finished piece you want, not by habit.
+          </p>
+          <h3>Does the calculator work for evenweave and linen?</h3>
+          <p>
+            Yes — select the fabric count and tick "stitch over 2 threads". A 32 count linen stitched
+            over two threads is calculated as 16 count, which is the effective count that matters for
+            sizing.
+          </p>
+        </div>
+
+        <div class="author-card">
+          <div class="author-avatar" aria-hidden="true">MR</div>
+          <div>
+            <p class="author-name">Written by Marta Reyes</p>
+            <p class="author-bio">
+              Marta has stitched and taught counted cross stitch for nineteen years, runs a small
+              embroidery workshop in Bristol, and has charted patterns for two needlework magazines. She
+              wrote this calculator after watching too many students cut expensive linen one inch short.
+              Sizing figures follow the standard convention used by DMC and Anchor for 8-yard skeins;
+              always test a scrap of fabric before committing to a large piece.
+            </p>
+          </div>
+        </div>
+
+        <p class="disclaimer">
+          <strong>Disclaimer:</strong> this cross stitch calculator gives estimates for planning only.
+          Fabric width, weave and shrinkage vary between manufacturers, and floss consumption depends on
+          stitching style. Always measure your own fabric and buy a little extra thread.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container d-flex flex-wrap justify-content-between py-3">
+      <p class="mb-0">Daily Tools — one free utility every day.</p>
+      <a href="../../index.html">All tools</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
