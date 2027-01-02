@@ -169,12 +169,13 @@
     var chartW = cssWidth - padLeft - 12;
     var chartH = cssHeight - padBottom - padTop;
 
+    var totalStitches = d ? d.w * d.h : 0;
     var series = [];
     for (var i = 1; i <= 6; i += 1) {
       var value = 0;
       if (d) {
         var perSkein = stitchesPerSkein(d.count, i);
-        value = Math.max(1, Math.ceil(d.totalStitches / Math.max(1, perSkein)));
+        value = Math.max(1, Math.ceil(totalStitches / Math.max(1, perSkein)));
       }
       series.push({ strands: i, value: value });
     }
