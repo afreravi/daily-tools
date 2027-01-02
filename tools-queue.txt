@@ -112,7 +112,7 @@
 [done] Sakrete calculator
 [done] 401k calculator
 [done] ERA Calculator (Earned Run Average)
-Cross stitch calculator​
+[done] Cross stitch calculator
 Waist to Hip Ratio Calculator
 facebook ad cost calculator​
 Etsy profit calculator​
